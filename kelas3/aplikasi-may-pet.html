@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Bahasa Inggris Kelas 3 - My Pet</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1d4ed8, #0284c7);
+      color: white;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid #bae6fd;
+    }
+
+    .nav-btn {
+      border: none;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn:hover {
+      background: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-box {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .menu-tile {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.15);
+    }
+
+    .menu-tile .emoji {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .pet-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .pet-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+
+    .pet-art {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin: 6px 0 10px;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .pet-card:hover .pet-art {
+      transform: scale(1.1);
+    }
+
+    .word-en {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+
+    .word-phonetic {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .word-id {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #475569;
+      margin: 6px 0 12px;
+    }
+
+    .btn-speak {
+      background: var(--secondary);
+      color: #1e293b;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-speak:hover {
+      background: #d97706;
+      color: white;
+    }
+
+    .btn-speak:active {
+      transform: scale(0.96);
+    }
+
+    /* Color Section */
+    .color-preview-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .color-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .color-btn {
+      border: 3px solid transparent;
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.15s;
+    }
+
+    .color-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* Sentence Builder */
+    .formula-banner {
+      background: #eff6ff;
+      border-left: 6px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .formula-banner code {
+      background: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .builder-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .control-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .control-group select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      font-weight: 600;
+      background: white;
+    }
+
+    .sentence-stage {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .sentence-output {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #78350f;
+      margin: 12px 0 6px;
+    }
+
+    .sentence-translation {
+      font-size: 1rem;
+      color: #92400e;
+      margin-bottom: 16px;
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .quiz-prompt {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .quiz-visual {
+      font-size: 4.5rem;
+      text-align: center;
+      margin: 10px 0 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: #475569;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 My Lovely Pets — English Grade 3</h1>
+    <p>Multimedia Pembelajaran Interaktif (MPI) • Nama Hewan, Warna & Kalimat Sederhana</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" onclick="showSection('home', this)">🏠 Beranda</button>
+    <button class="nav-btn" onclick="showSection('pets', this)">🐶 1. Pet Names</button>
+    <button class="nav-btn" onclick="showSection('colors', this)">🎨 2. Pet Colors</button>
+    <button class="nav-btn" onclick="showSection('sentences', this)">💬 3. Sentences</button>
+    <button class="nav-btn" onclick="showSection('quiz', this)">🏆 4. Quiz Game</button>
+  </nav>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="home" class="section active">
+      <div class="card-box">
+        <h2>Selamat Datang di Kelas Bahasa Inggris! 👋</h2>
+        <p>Hari ini kita akan belajar mengenal hewan peliharaan (<strong>My Pet</strong>) dalam Bahasa Inggris dengan cara yang seru dan interaktif.</p>
+        <div class="formula-banner">
+          <strong>🎯 Tujuan Pembelajaran:</strong>
+          <ul>
+            <li>Mengenal dan melafalkan 8 nama hewan peliharaan (<em>Cat, Dog, Rabbit, Bird, Fish, Turtle, Hamster, Chicken</em>).</li>
+            <li>Mengenal 8 warna dalam Bahasa Inggris (<em>Brown, White, Black, Orange, Yellow, Green, Grey, Blue</em>).</li>
+            <li>Membuat kalimat sederhana menggunakan pola: <code>This is my ...</code> dan <code>My ... is ...</code></li>
+          </ul>
+        </div>
+
+        <div class="hero-grid">
+          <div class="menu-tile" onclick="goTab('pets')">
+            <span class="emoji">🐱</span>
+            <h3>1. Pet Names</h3>
+            <p>Kenali nama hewan peliharaan dan dengarkan cara membacanya.</p>
+          </div>
+          <div class="menu-tile" onclick="goTab('colors')">
+            <span class="emoji">🎨</span>
+            <h3>2. Pet Colors</h3>
+            <p>Belajar menyebutkan warna hewan peliharaanmu.</p>
+          </div>
+          <div class="menu-tile" onclick="goTab('sentences')">
+            <span class="emoji">🗣️</span>
+            <h3>3. Sentence Factory</h3>
+            <p>Rangkai kalimat <em>"This is my... My... is..."</em> sendiri!</p>
+          </div>
+          <div class="menu-tile" onclick="goTab('quiz')">
+            <span class="emoji">🌟</span>
+            <h3>4. Quiz Game</h3>
+            <p>Uji pemahamanmu dengan 10 soal latihan seru.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERI 1: PET NAMES -->
+    <section id="pets" class="section">
+      <div class="card-box">
+        <h2>🐶 Materi 1: Pet Names (Nama Hewan Peliharaan)</h2>
+        <p>Klik tombol <strong>🔊 Listen</strong> untuk mendengarkan pelafalan Bahasa Inggris yang benar!</p>
+        <div class="grid-cards" id="petCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- MATERI 2: PET COLORS -->
+    <section id="colors" class="section">
+      <div class="card-box">
+        <h2>🎨 Materi 2: Pet Colors (Warna Hewan)</h2>
+        <p>Klik salah satu tombol warna di bawah untuk mengubah warna kartu dan mendengarkan pengucapannya.</p>
+
+        <div class="color-preview-box" id="colorPreviewBox">
+          <div id="colorPreviewCircle" style="width:90px;height:90px;border-radius:50%;background:#92400e;border:4px solid #1e293b;display:flex;align-items:center;justify-content:center;font-size:2.8rem;">🐶</div>
+          <div>
+            <div class="word-en" id="colorEnLabel" style="font-size:1.8rem;">Brown</div>
+            <div class="word-id" id="colorIdLabel" style="margin:4px 0 10px;">Cokelat — "A brown dog"</div>
+            <button class="btn-speak" onclick="speakText(currentColorPhrase)">🔊 Listen Phrase</button>
+          </div>
+        </div>
+
+        <div class="color-swatch-grid" id="colorGrid"></div>
+      </div>
+    </section>
+
+    <!-- MATERI 3: SENTENCES -->
+    <section id="sentences" class="section">
+      <div class="card-box">
+        <h2>💬 Materi 3: Simple Sentences (Kalimat Sederhana)</h2>
+        <div class="formula-banner">
+          <strong>Pola Kalimat:</strong><br/>
+          1️⃣ <code>This is my [hewan].</code> → <em>Ini adalah [hewan] saya.</em><br/>
+          2️⃣ <code>My [hewan] is [warna].</code> → <em>[Hewan] saya berwarna [warna].</em>
+        </div>
+
+        <h3>Contoh Kalimat:</h3>
+        <div class="grid-cards" id="exampleSentencesContainer" style="margin-bottom:26px;"></div>
+
+        <hr style="border:none;border-top:2px dashed #cbd5e1;margin:24px 0;" />
+
+        <h3>🏭 Pabrik Kalimat Interaktif (Coba Buat Sendiri!)</h3>
+        <div class="builder-controls">
+          <div class="control-group">
+            <label for="selectPet">Pilih Hewan (Pet):</label>
+            <select id="selectPet" onchange="updateSentenceBuilder()"></select>
+          </div>
+          <div class="control-group">
+            <label for="selectColor">Pilih Warna (Color):</label>
+            <select id="selectColor" onchange="updateSentenceBuilder()"></select>
+          </div>
+        </div>
+
+        <div class="sentence-stage">
+          <div id="builderEmoji" style="font-size:4.2rem;">🐱</div>
+          <div class="sentence-output" id="builderSentenceEn">This is my cat. My cat is white.</div>
+          <div class="sentence-translation" id="builderSentenceId">Ini adalah kucing saya. Kucing saya berwarna putih.</div>
+          <button class="btn-speak" style="font-size:1rem;padding:10px 20px;" onclick="speakBuilder()">🔊 Dengarkan Kalimat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERI 4: QUIZ -->
+    <section id="quiz" class="section">
+      <div class="card-box" id="quizContainer">
+        <div class="quiz-header">
+          <span class="badge" id="quizProgress">Soal 1 / 10</span>
+          <span class="badge" style="background:#fef3c7;color:#92400e;" id="quizScoreBadge">Skor: 0</span>
+        </div>
+        <div class="quiz-visual" id="quizVisual">🐱</div>
+        <div class="quiz-prompt" id="quizQuestion">Memuat soal...</div>
+        <div class="options-grid" id="quizOptions"></div>
+        <div class="feedback-box" id="quizFeedback"></div>
+        <div style="text-align:center;">
+          <button class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">Soal Berikutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Media Pembelajaran Interaktif Bahasa Inggris Kelas 3 SD • Materi: My Pet
+  </footer>
+
+  <script>
+    const petsData = [
+      { en: "cat", title: "Cat", phonetic: "/kæt/", id: "Kucing", emoji: "🐱" },
+      { en: "dog", title: "Dog", phonetic: "/dɒɡ/", id: "Anjing", emoji: "🐶" },
+      { en: "rabbit", title: "Rabbit", phonetic: "/ˈræb.ɪt/", id: "Kelinci", emoji: "🐰" },
+      { en: "bird", title: "Bird", phonetic: "/bɜːd/", id: "Burung", emoji: "🐦" },
+      { en: "fish", title: "Fish", phonetic: "/fɪʃ/", id: "Ikan", emoji: "🐠" },
+      { en: "turtle", title: "Turtle", phonetic: "/ˈtɜː.təl/", id: "Kura-kura", emoji: "🐢" },
+      { en: "hamster", title: "Hamster", phonetic: "/ˈhæm.stər/", id: "Hamster", emoji: "🐹" },
+      { en: "chicken", title: "Chicken", phonetic: "/ˈtʃɪk.ɪn/", id: "Ayam", emoji: "🐔" }
+    ];
+
+    const colorsData = [
+      { en: "brown", title: "Brown", id: "Cokelat", hex: "#92400e", text: "#ffffff", samplePet: "🐶", phrase: "A brown dog" },
+      { en: "white", title: "White", id: "Putih", hex: "#ffffff", text: "#1e293b", samplePet: "🐰", phrase: "A white rabbit" },
+      { en: "black", title: "Black", id: "Hitam", hex: "#1e293b", text: "#ffffff", samplePet: "🐱", phrase: "A black cat" },
+      { en: "orange", title: "Orange", id: "Oranye", hex: "#f97316", text: "#ffffff", samplePet: "🐠", phrase: "An orange fish" },
+      { en: "yellow", title: "Yellow", id: "Kuning", hex: "#facc15", text: "#1e293b", samplePet: "🐤", phrase: "A yellow bird" },
+      { en: "green", title: "Green", id: "Hijau", hex: "#16a34a", text: "#ffffff", samplePet: "🐢", phrase: "A green turtle" },
+      { en: "grey", title: "Grey", id: "Abu-abu", hex: "#64748b", text: "#ffffff", samplePet: "🐹", phrase: "A grey hamster" },
+      { en: "blue", title: "Blue", id: "Biru", hex: "#2563eb", text: "#ffffff", samplePet: "🐦", phrase: "A blue bird" }
+    ];
+
+    const exampleSentences = [
+      { emoji: "🐱", en: "This is my cat. My cat is black.", id: "Ini adalah kucing saya. Kucing saya berwarna hitam." },
+      { emoji: "🐢", en: "This is my turtle. My turtle is green.", id: "Ini adalah kura-kura saya. Kura-kura saya berwarna hijau." },
+      { emoji: "🐰", en: "This is my rabbit. My rabbit is white.", id: "Ini adalah kelinci saya. Kelinci saya berwarna putih." },
+      { emoji: "🐠", en: "This is my fish. My fish is orange.", id: "Ini adalah ikan saya. Ikan saya berwarna oranye." }
+    ];
+
+    const quizQuestions = [
+      {
+        visual: "🐰",
+        q: "What animal is this? (Hewan apakah ini?)",
+        options: ["Cat", "Rabbit", "Turtle", "Fish"],
+        answer: "Rabbit"
+      },
+      {
+        visual: "🐢",
+        q: "What animal is this? (Hewan apakah ini?)",
+        options: ["Bird", "Dog", "Turtle", "Hamster"],
+        answer: "Turtle"
+      },
+      {
+        visual: "🐠",
+        q: "This is my ____. (Lengkapi kalimat sesuai gambar)",
+        options: ["fish", "chicken", "cat", "rabbit"],
+        answer: "fish"
+      },
+      {
+        visual: "🟩 🐢",
+        q: "My turtle is ____. (Kura-kura saya berwarna hijau)",
+        options: ["blue", "green", "yellow", "white"],
+        answer: "green"
+      },
+      {
+        visual: "🟫 🐶",
+        q: "My dog is ____. (Anjing saya berwarna cokelat)",
+        options: ["brown", "black", "grey", "orange"],
+        answer: "brown"
+      },
+      {
+        visual: "🐦",
+        q: "Manakah kalimat yang tepat untuk gambar burung biru?",
+        options: [
+          "This is my bird. My bird is blue.",
+          "This is my cat. My cat is blue.",
+          "This is my fish. My fish is green.",
+          "This is my dog. My dog is white."
+        ],
+        answer: "This is my bird. My bird is blue."
+      },
+      {
+        visual: "🐱",
+        q: "Arti kalimat 'This is my cat' adalah ...",
+        options: [
+          "Ini adalah anjing saya",
+          "Ini adalah kucing saya",
+          "Kucing saya berwarna putih",
+          "Ini adalah kelinci saya"
+        ],
+        answer: "Ini adalah kucing saya"
+      },
+      {
+        visual: "🐹",
+        q: "Susun kata acak berikut: is - my - This - hamster",
+        options: [
+          "My is This hamster",
+          "This is my hamster",
+          "Hamster is my This",
+          "This my is hamster"
+        ],
+        answer: "This is my hamster"
+      },
+      {
+        visual: "⬜ 🐰",
+        q: "Susun kata acak berikut: white - rabbit - is - My",
+        options: [
+          "My rabbit is white",
+          "White is my rabbit",
+          "My is white rabbit",
+          "Rabbit white is my"
+        ],
+        answer: "My rabbit is white"
+      },
+      {
+        visual: "🐔",
+        q: "What animal is this? (Hewan apakah ini?)",
+        options: ["Bird", "Fish", "Chicken", "Turtle"],
+        answer: "Chicken"
+      }
+    ];
+
+    let currentColorPhrase = "A brown dog";
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+
+    // Text-to-Speech Function
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Browser Anda tidak mendukung fitur suara otomatis.");
+      }
+    }
+
+    // Navigation
+    function showSection(sectionId, btnElement) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+    }
+
+    function goTab(sectionId) {
+      const buttons = document.querySelectorAll('.nav-btn');
+      const map = { home: 0, pets: 1, colors: 2, sentences: 3, quiz: 4 };
+      showSection(sectionId, buttons[map[sectionId]]);
+    }
+
+    // Render Pet Cards
+    function initPets() {
+      const container = document.getElementById('petCardsContainer');
+      container.innerHTML = petsData.map(pet => `
+        <div class="pet-card">
+          <div class="pet-art">${pet.emoji}</div>
+          <div class="word-en">${pet.title}</div>
+          <div class="word-phonetic">${pet.phonetic}</div>
+          <div class="word-id">${pet.id}</div>
+          <button class="btn-speak" onclick="speakText('${pet.title}')">🔊 Listen</button>
+        </div>
+      `).join('');
+    }
+
+    // Render Colors
+    function initColors() {
+      const grid = document.getElementById('colorGrid');
+      grid.innerHTML = colorsData.map((c, idx) => `
+        <button class="color-btn"
+          style="background:${c.hex};color:${c.text};border-color:${c.en === 'white' ? '#cbd5e1' : 'transparent'};"
+          onclick="selectColor(${idx})">
+          <span>${c.title}</span>
+          <span style="font-size:0.82rem;opacity:0.85;">(${c.id})</span>
+        </button>
+      `).join('');
+    }
+
+    function selectColor(idx) {
+      const c = colorsData[idx];
+      const circle = document.getElementById('colorPreviewCircle');
+      circle.style.background = c.hex;
+      circle.textContent = c.samplePet;
+      document.getElementById('colorEnLabel').textContent = c.title;
+      document.getElementById('colorIdLabel').textContent = `${c.id} — "${c.phrase}"`;
+      currentColorPhrase = c.phrase;
+      speakText(c.title);
+    }
+
+    // Render Sentences & Builder
+    function initSentences() {
+      const exContainer = document.getElementById('exampleSentencesContainer');
+      exContainer.innerHTML = exampleSentences.map(ex => `
+        <div class="pet-card">
+          <div class="pet-art" style="font-size:3rem;">${ex.emoji}</div>
+          <div class="word-en" style="font-size:1.05rem;">${ex.en}</div>
+          <div class="word-id" style="font-size:0.88rem;">${ex.id}</div>
+          <button class="btn-speak" onclick="speakText('${ex.en}')">🔊 Listen</button>
+        </div>
+      `).join('');
+
+      const petSelect = document.getElementById('selectPet');
+      petSelect.innerHTML = petsData.map((p, i) => `<option value="${i}">${p.emoji} ${p.title} (${p.id})</option>`).join('');
+
+      const colorSelect = document.getElementById('selectColor');
+      colorSelect.innerHTML = colorsData.map((c, i) => `<option value="${i}" ${c.en === 'white' ? 'selected' : ''}>${c.title} (${c.id})</option>`).join('');
+
+      updateSentenceBuilder();
+    }
+
+    function updateSentenceBuilder() {
+      const p = petsData[document.getElementById('selectPet').value];
+      const c = colorsData[document.getElementById('selectColor').value];
+
+      document.getElementById('builderEmoji').textContent = p.emoji;
+      document.getElementById('builderSentenceEn').textContent = `This is my ${p.en}. My ${p.en} is ${c.en}.`;
+      document.getElementById('builderSentenceId').textContent = `Ini adalah ${p.id.toLowerCase()} saya. ${p.id} saya berwarna ${c.id.toLowerCase()}.`;
+    }
+
+    function speakBuilder() {
+      const text = document.getElementById('builderSentenceEn').textContent;
+      speakText(text);
+    }
+
+    // Quiz Logic
+    function loadQuestion() {
+      answeredCurrent = false;
+      const qObj = quizQuestions[currentQuizIndex];
+      document.getElementById('quizProgress').textContent = `Soal ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizScoreBadge').textContent = `Skor: ${quizScore}`;
+      document.getElementById('quizVisual').textContent = qObj.visual;
+      document.getElementById('quizQuestion').textContent = qObj.q;
+
+      const feedback = document.getElementById('quizFeedback');
+      feedback.style.display = 'none';
+      document.getElementById('nextQuizBtn').style.display = 'none';
+
+      const optionsDiv = document.getElementById('quizOptions');
+      optionsDiv.innerHTML = qObj.options.map((opt, idx) => `
+        <button class="option-btn" onclick="checkAnswer(this, '${opt.replace(/'/g, "\\'")}')">
+          ${String.fromCharCode(65 + idx)}. ${opt}
+        </button>
+      `).join('');
+    }
+
+    function checkAnswer(btn, selected) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const qObj = quizQuestions[currentQuizIndex];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('quizFeedback');
+      feedback.style.display = 'block';
+
+      if (selected === qObj.answer) {
+        btn.classList.add('correct');
+        quizScore += 10;
+        document.getElementById('quizScoreBadge').textContent = `Skor: ${quizScore}`;
+        feedback.style.background = '#dcfce7';
+        feedback.style.color = '#14532d';
+        feedback.textContent = '🎉 Hebat! Jawabanmu benar! (+10 poin)';
+        speakText("Good job!");
+      } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => {
+          if (b.textContent.includes(qObj.answer)) b.classList.add('correct');
+        });
+        feedback.style.background = '#fee2e2';
+        feedback.style.color = '#7f1d1d';
+        feedback.textContent = `❌ Kurang tepat. Jawaban yang benar: ${qObj.answer}`;
+      }
+
+      const nextBtn = document.getElementById('nextQuizBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.textContent = currentQuizIndex < quizQuestions.length - 1 ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Akhir 🏆';
+    }
+
+    function nextQuestion() {
+      currentQuizIndex++;
+      if (currentQuizIndex < quizQuestions.length) {
+        loadQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      const container = document.getElementById('quizContainer');
+      const stars = quizScore >= 80 ? '⭐⭐⭐' : quizScore >= 50 ? '⭐⭐' : '⭐';
+      container.innerHTML = `
+        <div style="text-align:center;padding:20px 10px;">
+          <div style="font-size:4rem;">🏆</div>
+          <h2>Selamat! Kuis Selesai!</h2>
+          <div style="font-size:2.5rem;margin:10px 0;">${stars}</div>
+          <p style="font-size:1.3rem;font-weight:800;color:#1d4ed8;">Skor Akhir Kamu: ${quizScore} / 100</p>
+          <p>Terus berlatih melafalkan nama hewan dan kalimat <em>"This is my... My... is..."</em> ya!</p>
+          <button class="btn-primary" onclick="restartQuiz()">🔄 Ulangi Kuis</button>
+        </div>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quizContainer').innerHTML = `
+        <div class="quiz-header">
+          <span class="badge" id="quizProgress">Soal 1 / 10</span>
+          <span class="badge" style="background:#fef3c7;color:#92400e;" id="quizScoreBadge">Skor: 0</span>
+        </div>
+        <div class="quiz-visual" id="quizVisual">🐱</div>
+        <div class="quiz-prompt" id="quizQuestion"></div>
+        <div class="options-grid" id="quizOptions"></div>
+        <div class="feedback-box" id="quizFeedback"></div>
+        <div style="text-align:center;">
+          <button class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">Soal Berikutnya ➡️</button>
+        </div>
+      `;
+      loadQuestion();
+    }
+
+    // Initialize App
+    initPets();
+    initColors();
+    initSentences();
+    loadQuestion();
+  </script>
+</body>
+</html>
