@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Detektif Ide Pokok & Kalimat Utama - Bahasa Indonesia Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar Belakang Berpola Halus & Palet Cerah Estetik */
+        body {
+            background-color: #ECFEFF;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(165, 243, 252, 0.55) 0%, transparent 40%),
+                radial-gradient(circle at 80% 15%, rgba(253, 230, 138, 0.45) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(221, 214, 254, 0.45) 0%, transparent 45%),
+                radial-gradient(#99F6E4 1.8px, transparent 1.8px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Efek Tombol & Kartu 3D Lembut */
+        .btn-3d {
+            transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.14);
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.14);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.14);
+        }
+        .btn-3d:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Animasi Transisi Halaman */
+        .fade-slide-in {
+            animation: fadeSlideIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animasi Mengambang Lembut untuk Ilustrasi */
+        .float-slow {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+
+        /* Stabilo Kalimat Utama & Kalimat Penjelas */
+        .highlight-utama {
+            background: linear-gradient(120deg, #FEF08A 0%, #FDE047 100%);
+            border-bottom: 3px solid #EAB308;
+            color: #713F12;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 800;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-penjelas {
+            background: linear-gradient(120deg, #E0F2FE 0%, #BAE6FD 100%);
+            border-bottom: 3px solid #0284C7;
+            color: #0C4A6E;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .highlight-kunci {
+            background-color: #FFEDD5;
+            border: 2px dashed #F97316;
+            color: #9A3412;
+            padding: 1px 7px;
+            border-radius: 8px;
+            font-weight: 900;
+        }
+
+        /* Kartu Paragraf Klik di Arena Detektif */
+        .sentence-clickable {
+            transition: all 0.15s ease;
+            cursor: pointer;
+            border-radius: 10px;
+            padding: 3px 7px;
+            display: inline;
+            line-height: 2;
+        }
+        .sentence-clickable:hover {
+            background-color: #FEF9C3;
+            box-shadow: 0 0 0 2px #FACC15;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- =========================================================
+         1. HEADER NAVIGASI ATAS + LENCANA SKOR BINTANG + PROGRESS BAR
+    ========================================================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-teal-300 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Judul Modul -->
+                <button onclick="goToSection('beranda')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-400 via-sky-500 to-indigo-500 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        🔍
+                    </div>
+                    <div>
+                        <span class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-600">MPI Bahasa Indonesia • Kelas 4 SD</span>
+                        <h1 class="font-display font-bold text-sm sm:text-lg text-slate-800 leading-tight">Detektif Ide Pokok & Kalimat Utama</h1>
+                    </div>
+                </button>
+
+                <!-- Indikator Skor Lencana & Tombol Navigasi -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Lencana Bintang Siswa -->
+                    <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 shadow-inner" title="Bintang Detektif yang dikumpulkan dari Latihan">
+                        <span class="text-base sm:text-lg">⭐</span>
+                        <span class="text-xs sm:text-sm font-black text-amber-900">
+                            <span id="header-star-count">0</span>/6
+                        </span>
+                    </div>
+
+                    <!-- Tombol Beranda & Menu Cepat -->
+                    <button onclick="goToSection('beranda')" id="nav-beranda" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-500 text-white shadow transition flex items-center gap-1.5">
+                        <span>🏠</span><span>Beranda</span>
+                    </button>
+                    <button onclick="goToSection('materi')" id="nav-materi" class="nav-pill hidden sm:flex px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-800 transition items-center gap-1">
+                        <span>📖</span><span>Materi</span>
+                    </button>
+                    <button onclick="goToSection('latihan')" id="nav-latihan" class="nav-pill hidden sm:flex px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-orange-100 hover:text-orange-800 transition items-center gap-1">
+                        <span>🕵️</span><span>Latihan</span>
+                    </button>
+                    <button onclick="goToSection('kuis')" id="nav-kuis" class="nav-pill hidden sm:flex px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-800 transition items-center gap-1">
+                        <span>🏆</span><span>Kuis (10)</span>
+                    </button>
+
+                    <!-- Tombol Efek Suara -->
+                    <button onclick="toggleSound()" id="btn-sound" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 flex items-center justify-center text-base transition" title="Nyalakan / Matikan Suara">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Kemajuan Belajar -->
+            <div class="mt-2.5 flex items-center gap-3">
+                <div class="flex-grow bg-teal-100 h-2.5 rounded-full overflow-hidden border border-teal-200">
+                    <div id="learning-progress-bar" class="bg-gradient-to-r from-teal-400 via-sky-500 to-amber-400 h-full transition-all duration-500 rounded-full" style="width: 16%;"></div>
+                </div>
+                <span id="learning-progress-text" class="text-[11px] sm:text-xs font-extrabold text-teal-800 whitespace-nowrap">Bagian 1 dari 6</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         KONTEN UTAMA
+    ========================================================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =========================================================
+             2. HALAMAN BERANDA (SPLASH SCREEN)
+        ========================================================== -->
+        <section id="sec-beranda" class="page-section fade-slide-in">
+            <div class="bg-white rounded-[2rem] border-4 border-teal-300 shadow-xl overflow-hidden">
+                <!-- Hero Banner -->
+                <div class="bg-gradient-to-br from-teal-500 via-sky-500 to-indigo-600 p-6 sm:p-10 text-white relative overflow-hidden">
+                    <!-- Dekorasi Gelembung Cahaya -->
+                    <div class="absolute -top-12 -right-12 w-52 h-52 bg-white/15 rounded-full"></div>
+                    <div class="absolute -bottom-16 left-8 w-44 h-44 bg-amber-300/25 rounded-full"></div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-6 md:gap-9">
+                        <!-- Ilustrasi SVG Detektif Bacaan Anak SD (Bersih, tanpa teks menumpuk) -->
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 bg-white/20 backdrop-blur-md rounded-3xl p-3 flex items-center justify-center border-2 border-white/40 float-slow shadow-lg">
+                            <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow" aria-label="Ilustrasi Detektif Bacaan Kelas 4 SD">
+                                <!-- Latar Lingkaran Cerah -->
+                                <circle cx="120" cy="120" r="102" fill="#ECFEFF" />
+                                <circle cx="120" cy="120" r="88" fill="#CFFAFE" />
+
+                                <!-- Buku Terbuka Besar -->
+                                <path d="M42 152 Q80 142 120 156 L120 198 Q80 184 42 194 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="3" />
+                                <path d="M198 152 Q160 142 120 156 L120 198 Q160 184 198 194 Z" fill="#F8FAFC" stroke="#0284C7" stroke-width="3" />
+                                <!-- Garis Teks di Halaman Buku -->
+                                <line x1="56" y1="164" x2="106" y2="162" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+                                <line x1="56" y1="174" x2="102" y2="172" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+                                <line x1="56" y1="183" x2="96" y2="181" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+                                <line x1="134" y1="162" x2="184" y2="164" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+                                <line x1="134" y1="172" x2="180" y2="174" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+                                <line x1="134" y1="181" x2="172" y2="183" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+
+                                <!-- Badan Siswa SD (Seragam Putih & Rompi Biru Toska) -->
+                                <path d="M76 154 C76 122, 164 122, 164 154 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+                                <path d="M88 128 L104 154 L80 154 Z" fill="#0D9488" />
+                                <path d="M152 128 L136 154 L160 154 Z" fill="#0D9488" />
+                                <!-- Dasi Merah SD -->
+                                <polygon points="120,124 114,132 120,149 126,132" fill="#EF4444" />
+
+                                <!-- Leher & Kepala Anak SD -->
+                                <rect x="112" y="108" width="16" height="16" rx="6" fill="#FDBA74" />
+                                <circle cx="120" cy="82" r="31" fill="#FED7AA" />
+                                <!-- Rambut Anak -->
+                                <path d="M89 80 C89 47, 151 47, 151 80 C145 64, 132 60, 120 62 C106 60, 95 66, 89 80 Z" fill="#1E293B" />
+                                <!-- Mata Ceria & Senyum -->
+                                <circle cx="109" cy="82" r="3.5" fill="#1E293B" />
+                                <circle cx="131" cy="82" r="3.5" fill="#1E293B" />
+                                <circle cx="110" cy="81" r="1.2" fill="#FFFFFF" />
+                                <circle cx="132" cy="81" r="1.2" fill="#FFFFFF" />
+                                <ellipse cx="102" cy="90" rx="4" ry="2.2" fill="#FDA4AF" opacity="0.75" />
+                                <ellipse cx="138" cy="90" rx="4" ry="2.2" fill="#FDA4AF" opacity="0.75" />
+                                <path d="M111 93 Q120 102 129 93" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+
+                                <!-- Kaca Pembesar Detektif di Samping Buku -->
+                                <g transform="translate(152, 84) rotate(22)">
+                                    <rect x="18" y="42" width="10" height="32" rx="5" fill="#F97316" stroke="#9A3412" stroke-width="2" />
+                                    <circle cx="23" cy="24" r="21" fill="#FEF08A" fill-opacity="0.75" stroke="#EAB308" stroke-width="5" />
+                                    <path d="M13 15 Q20 10 28 15" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+                                </g>
+
+                                <!-- Bintang Kecil Berkilau -->
+                                <polygon points="56,64 59,71 67,72 61,77 63,85 56,81 49,85 51,77 45,72 53,71" fill="#FACC15" />
+                            </svg>
+                        </div>
+
+                        <!-- Judul & Ajakan Belajar -->
+                        <div class="text-center md:text-left">
+                            <div class="inline-flex items-center gap-2 bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-3">
+                                <span>📚</span>
+                                <span>Bahasa Indonesia • Kelas 4 SD • Kurikulum Merdeka</span>
+                            </div>
+                            <h2 class="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] leading-tight mb-3 drop-shadow">
+                                Misi Menemukan Ide Pokok & Kalimat Utama
+                            </h2>
+                            <p class="text-cyan-50 text-base sm:text-lg font-semibold max-w-xl leading-relaxed mb-6">
+                                Jadilah detektif bacaan yang hebat! Mari temukan inti cerita dari setiap paragraf dengan cara yang seru, mudah, dan penuh warna!
+                            </p>
+                            <button onclick="goToSection('tujuan')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-7 py-3.5 rounded-2xl text-base sm:text-lg inline-flex items-center gap-2.5 border-2 border-amber-500">
+                                <span>Mulai Misi Belajar</span>
+                                <span>🚀</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Tombol Kartu Navigasi 3D Berwarna Cerah -->
+                <div class="p-6 sm:p-8 bg-gradient-to-b from-cyan-50/70 to-white">
+                    <p class="text-center text-slate-600 font-extrabold mb-5 text-sm sm:text-base">
+                        👇 Pilih salah satu menu di bawah ini untuk memulai petualanganmu:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- 1. Petunjuk Belajar -->
+                        <button onclick="goToSection('petunjuk')" class="btn-3d bg-amber-300 hover:bg-amber-200 text-amber-950 rounded-2xl p-4 flex items-center gap-4 text-left border-2 border-amber-400">
+                            <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">🧭</div>
+                            <div>
+                                <div class="font-display font-bold text-base sm:text-lg">1. Petunjuk Belajar</div>
+                                <div class="text-xs font-bold text-amber-900/80">Panduan ikon & warna stabilo</div>
+                            </div>
+                        </button>
+
+                        <!-- 2. Tujuan Pembelajaran -->
+                        <button onclick="goToSection('tujuan')" class="btn-3d bg-emerald-300 hover:bg-emerald-200 text-emerald-950 rounded-2xl p-4 flex items-center gap-4 text-left border-2 border-emerald-400">
+                            <div class="w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">🎯</div>
+                            <div>
+                                <div class="font-display font-bold text-base sm:text-lg">2. Tujuan Pembelajaran</div>
+                                <div class="text-xs font-bold text-emerald-900/80">Target kemampuan kelas 4 SD</div>
+                            </div>
+                        </button>
+
+                        <!-- 3. Materi Interaktif -->
+                        <button onclick="goToSection('materi')" class="btn-3d bg-sky-300 hover:bg-sky-200 text-sky-950 rounded-2xl p-4 flex items-center gap-4 text-left border-2 border-sky-400">
+                            <div class="w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">📖</div>
+                            <div>
+                                <div class="font-display font-bold text-base sm:text-lg">3. Materi Interaktif</div>
+                                <div class="text-xs font-bold text-sky-950/80">Payung paragraf & Lab Bedah</div>
+                            </div>
+                        </button>
+
+                        <!-- 4. Arena Detektif Paragraf -->
+                        <button onclick="goToSection('latihan')" class="btn-3d bg-orange-300 hover:bg-orange-200 text-orange-950 rounded-2xl p-4 flex items-center gap-4 text-left border-2 border-orange-400">
+                            <div class="w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">🕵️</div>
+                            <div>
+                                <div class="font-display font-bold text-base sm:text-lg">4. Arena Detektif Paragraf</div>
+                                <div class="text-xs font-bold text-orange-950/80">Latihan klik kalimat & tebak ide</div>
+                            </div>
+                        </button>
+
+                        <!-- 5. Kuis Evaluasi (10 Soal) -->
+                        <button onclick="goToSection('kuis')" class="btn-3d bg-purple-300 hover:bg-purple-200 text-purple-950 rounded-2xl p-4 flex items-center gap-4 text-left border-2 border-purple-400 sm:col-span-2 lg:col-span-2">
+                            <div class="w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">🏆</div>
+                            <div>
+                                <div class="font-display font-bold text-base sm:text-lg">5. Kuis Evaluasi (10 Soal)</div>
+                                <div class="text-xs font-bold text-purple-950/80">Uji kemampuan detektifmu dengan 10 soal seru & lihat sertifikat nilaimu!</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. HALAMAN PETUNJUK BELAJAR
+        ========================================================== -->
+        <section id="sec-petunjuk" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-[2rem] border-4 border-amber-300 shadow-xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b-2 border-amber-100">
+                    <span class="text-4xl">🧭</span>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Panduan Detektif</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Petunjuk Belajar</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 font-semibold mb-6 text-base">
+                    Ikuti 4 langkah mudah berikut agar kamu bisa menemukan <strong>Kalimat Utama</strong> dan <strong>Ide Pokok</strong> dengan cepat!
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                    <!-- Langkah 1 -->
+                    <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-teal-500 text-white font-black text-lg flex items-center justify-center flex-shrink-0 shadow">1</div>
+                        <div>
+                            <h3 class="font-extrabold text-teal-950 text-base">Gunakan Tombol Navigasi</h3>
+                            <p class="text-sm text-slate-600 mt-1">Klik tombol <strong>Beranda</strong> di atas atau tombol <strong>Sebelumnya / Selanjutnya</strong> di bawah untuk berpindah halaman.</p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 2 -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white font-black text-lg flex items-center justify-center flex-shrink-0 shadow">2</div>
+                        <div>
+                            <h3 class="font-extrabold text-amber-950 text-base">Kenali Warna Stabilo</h3>
+                            <p class="text-sm text-slate-600 mt-1">
+                                <span class="highlight-utama text-xs">Kuning Emas</span> menandai <strong>Kalimat Utama</strong>, sedangkan <span class="highlight-penjelas text-xs">Biru Cerah</span> menandai <strong>Kalimat Penjelas</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 3 -->
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-500 text-white font-black text-lg flex items-center justify-center flex-shrink-0 shadow">3</div>
+                        <div>
+                            <h3 class="font-extrabold text-sky-950 text-base">Coba Lab & Dengarkan Bacaan</h3>
+                            <p class="text-sm text-slate-600 mt-1">Di bagian <strong>Lab Bedah Paragraf</strong>, tekan tombol <strong>Dengarkan Bacaan</strong> untuk mendengar teks dibacakan dengan suara jelas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 4 -->
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-500 text-white font-black text-lg flex items-center justify-center flex-shrink-0 shadow">4</div>
+                        <div>
+                            <h3 class="font-extrabold text-purple-950 text-base">Kumpulkan Bintang & Nilai</h3>
+                            <p class="text-sm text-slate-600 mt-1">Raih <strong>6 Bintang</strong> di Arena Detektif Paragraf, lalu selesaikan <strong>10 Soal Kuis Evaluasi</strong> untuk mendapatkan sertifikat hasil!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('tujuan')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold px-6 py-3 rounded-2xl text-base inline-flex items-center gap-2 border-2 border-amber-500">
+                        <span>Lanjut ke Tujuan Pembelajaran</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. HALAMAN TUJUAN PEMBELAJARAN
+        ========================================================== -->
+        <section id="sec-tujuan" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-[2rem] border-4 border-emerald-300 shadow-xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b-2 border-emerald-100">
+                    <span class="text-4xl">🎯</span>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Kurikulum Merdeka • Fase B (Kelas 4 SD)</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Tujuan Pembelajaran</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 font-semibold mb-6 text-base">
+                    Setelah mempelajari materi dan menyelesaikan misi di media ini, kamu diharapkan mampu:
+                </p>
+
+                <div class="space-y-4 mb-7">
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0 shadow">1</div>
+                        <div>
+                            <h3 class="font-extrabold text-amber-950 text-base sm:text-lg">Membedakan Kalimat Utama dan Kalimat Penjelas</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Mengenali mana kalimat yang menjadi inti pembicaraan paragraf dan mana kalimat yang bertugas menjelaskannya.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0 shadow">2</div>
+                        <div>
+                            <h3 class="font-extrabold text-sky-950 text-base sm:text-lg">Mengenali Letak Kalimat Utama (Awal & Akhir Paragraf)</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Menemukan kalimat utama yang berada di awal paragraf (<strong>deduktif</strong>) maupun di akhir paragraf (<strong>induktif</strong>).</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0 shadow">3</div>
+                        <div>
+                            <h3 class="font-extrabold text-emerald-950 text-base sm:text-lg">Menentukan Ide Pokok Paragraf dengan Tepat</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Menyimpulkan gagasan inti atau topik utama yang dibahas dalam sebuah paragraf bacaan sehari-hari.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('materi')" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold px-6 py-3.5 rounded-2xl text-base inline-flex items-center gap-2 border-2 border-emerald-600">
+                        <span>Masuk ke Materi Interaktif</span>
+                        <span>📖</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. HALAMAN MATERI INTERAKTIF (3 TAB)
+        ========================================================== -->
+        <section id="sec-materi" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-[2rem] border-4 border-sky-300 shadow-xl p-5 sm:p-8">
+                <!-- Header Materi & Tab -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-sky-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">📖</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Materi Inti</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Ide Pokok & Kalimat Utama</h2>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi 3 Tab Materi -->
+                    <div class="flex flex-wrap gap-1.5 bg-sky-50 p-1.5 rounded-2xl border border-sky-200">
+                        <button onclick="setMateriTab(1)" id="tab-materi-1" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-white shadow">
+                            1. Kenalan dengan Paragraf
+                        </button>
+                        <button onclick="setMateriTab(2)" id="tab-materi-2" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-800 hover:bg-sky-100">
+                            2. Letak Kalimat Utama
+                        </button>
+                        <button onclick="setMateriTab(3)" id="tab-materi-3" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-800 hover:bg-sky-100">
+                            3. Lab Bedah Paragraf
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     TAB 1: KENALAN DENGAN PARAGRAF + ANALOGI PAYUNG SVG
+                ================================================== -->
+                <div id="submateri-1" class="submateri-pane fade-slide-in">
+                    <!-- Analogi Visual Payung & Tetes Hujan -->
+                    <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-sky-50 border-2 border-amber-200 rounded-3xl p-5 mb-6">
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <!-- Ilustrasi SVG Payung (Kalimat Utama) & Tetes Hujan (Kalimat Penjelas) -->
+                            <div class="w-44 h-44 flex-shrink-0 bg-white rounded-3xl p-2.5 border-2 border-amber-200 shadow-sm flex items-center justify-center">
+                                <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="Analogi Payung Kalimat Utama dan Tetes Hujan Kalimat Penjelas">
+                                    <!-- Langit Lembut -->
+                                    <rect x="8" y="8" width="184" height="184" rx="22" fill="#F0F9FF" />
+                                    <!-- Gagang Payung -->
+                                    <path d="M100 84 L100 156 Q100 172 86 172 Q76 172 76 162" fill="none" stroke="#B45309" stroke-width="6" stroke-linecap="round" />
+                                    <!-- Kanopi Payung (Melambangkan Kalimat Utama / Payung Besar) -->
+                                    <path d="M24 88 C24 36, 176 36, 176 88 Q150 78 125 88 Q100 78 75 88 Q50 78 24 88 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="3" />
+                                    <path d="M75 88 C75 42, 125 42, 125 88 Q100 78 75 88 Z" fill="#FDE047" />
+                                    <!-- Ujung Atas Payung -->
+                                    <circle cx="100" cy="34" r="5" fill="#CA8A04" />
+
+                                    <!-- Tetes-tetes Air Hujan (Melambangkan Kalimat-kalimat Penjelas) -->
+                                    <path d="M44 108 Q50 118 44 124 Q38 118 44 108 Z" fill="#38BDF8" />
+                                    <path d="M68 122 Q74 132 68 138 Q62 132 68 122 Z" fill="#0284C7" />
+                                    <path d="M132 122 Q138 132 132 138 Q126 132 132 122 Z" fill="#0284C7" />
+                                    <path d="M156 108 Q162 118 156 124 Q150 118 156 108 Z" fill="#38BDF8" />
+                                    <path d="M52 146 Q58 156 52 162 Q46 156 52 146 Z" fill="#7DD3FC" />
+                                    <path d="M148 146 Q154 156 148 162 Q142 156 148 146 Z" fill="#7DD3FC" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <span class="inline-block bg-amber-400 text-amber-950 text-xs font-black px-3 py-1 rounded-full mb-2">
+                                    ☂️ Rahasia Mudah Memahami Paragraf
+                                </span>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mb-2">
+                                    Bayangkan Paragraf Seperti Payung & Tetes Hujan!
+                                </h3>
+                                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                                    <strong>Payung kuning yang besar</strong> adalah <span class="highlight-utama">Kalimat Utama</span> yang menaungi seluruh isi paragraf. Sedangkan <strong>tetes-tetes hujan biru</strong> di bawahnya adalah <span class="highlight-penjelas">Kalimat Penjelas</span> yang merinci cerita!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm font-extrabold text-slate-600 mb-3 flex items-center gap-2">
+                        <span>👆</span>
+                        <span>Klik setiap kartu konsep di bawah ini untuk membaca penjelasan lengkapnya:</span>
+                    </p>
+
+                    <!-- 3 Kartu Klik Interaktif -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <!-- Kartu 1: Kalimat Utama -->
+                        <div onclick="toggleConceptCard('konsep-ku')" class="cursor-pointer bg-amber-50 hover:bg-amber-100/80 border-3 border-amber-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-11 h-11 rounded-2xl bg-amber-400 text-amber-950 text-xl flex items-center justify-center shadow">☂️</span>
+                                    <div>
+                                        <h4 class="font-display font-bold text-base sm:text-lg text-amber-950">Kalimat Utama</h4>
+                                        <span class="text-xs font-bold text-amber-700">Klik untuk buka</span>
+                                    </div>
+                                </div>
+                                <span id="icon-konsep-ku" class="text-lg font-black text-amber-700">➕</span>
+                            </div>
+                            <div id="konsep-ku" class="hidden mt-4 pt-3 border-t-2 border-amber-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Kalimat Utama</strong> adalah kalimat yang berisi inti pembicaraan atau hal paling penting dalam satu paragraf.</p>
+                                <p class="bg-white p-2.5 rounded-xl border border-amber-200 text-xs">
+                                    💡 <strong>Ciri khas:</strong> Sifatnya masih umum dan dijelaskan oleh kalimat-kalimat lainnya.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 2: Kalimat Penjelas -->
+                        <div onclick="toggleConceptCard('konsep-kp')" class="cursor-pointer bg-sky-50 hover:bg-sky-100/80 border-3 border-sky-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-11 h-11 rounded-2xl bg-sky-500 text-white text-xl flex items-center justify-center shadow">💧</span>
+                                    <div>
+                                        <h4 class="font-display font-bold text-base sm:text-lg text-sky-950">Kalimat Penjelas</h4>
+                                        <span class="text-xs font-bold text-sky-700">Klik untuk buka</span>
+                                    </div>
+                                </div>
+                                <span id="icon-konsep-kp" class="text-lg font-black text-sky-700">➕</span>
+                            </div>
+                            <div id="konsep-kp" class="hidden mt-4 pt-3 border-t-2 border-sky-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Kalimat Penjelas</strong> adalah kalimat-kalimat pendukung yang memberikan rincian, contoh, alasan, atau keterangan tambahan untuk kalimat utama.</p>
+                                <p class="bg-white p-2.5 rounded-xl border border-sky-200 text-xs">
+                                    💡 <strong>Ciri khas:</strong> Biasanya lebih dari satu kalimat dan berisi contoh nyata.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 3: Ide Pokok -->
+                        <div onclick="toggleConceptCard('konsep-ip')" class="cursor-pointer bg-purple-50 hover:bg-purple-100/80 border-3 border-purple-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-11 h-11 rounded-2xl bg-purple-500 text-white text-xl flex items-center justify-center shadow">💡</span>
+                                    <div>
+                                        <h4 class="font-display font-bold text-base sm:text-lg text-purple-950">Ide Pokok</h4>
+                                        <span class="text-xs font-bold text-purple-700">Klik untuk buka</span>
+                                    </div>
+                                </div>
+                                <span id="icon-konsep-ip" class="text-lg font-black text-purple-700">➕</span>
+                            </div>
+                            <div id="konsep-ip" class="hidden mt-4 pt-3 border-t-2 border-purple-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Ide Pokok</strong> (gagasan utama) adalah inti sari singkat yang diambil dari <strong>Kalimat Utama</strong>.</p>
+                                <p class="bg-white p-2.5 rounded-xl border border-purple-200 text-xs">
+                                    💡 <strong>Cara mencari:</strong> Temukan dulu Kalimat Utamanya, lalu ambil inti pembicaraannya!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="setMateriTab(2)" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Lanjut ke Tab 2: Letak Kalimat Utama</span>
+                            <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     TAB 2: DI MANA LETAK KALIMAT UTAMA? (DEDUKTIF & INDUKTIF)
+                ================================================== -->
+                <div id="submateri-2" class="submateri-pane hidden fade-slide-in">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 mb-5">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-orange-950">Di Mana Saja Kalimat Utama Bersembunyi?</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 font-semibold">Untuk kelas 4 SD, kalimat utama paling sering berada di <strong>Awal</strong> atau di <strong>Akhir</strong> paragraf. Klik tombol di samping untuk melihat kata kuncinya!</p>
+                        </div>
+                        <button onclick="togglePositionClues()" id="btn-position-clue" class="btn-3d bg-orange-500 hover:bg-orange-400 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 self-start sm:self-auto whitespace-nowrap">
+                            <span>🔑</span>
+                            <span id="label-position-clue">Tunjukkan Kunci Posisi</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                        <!-- 1. Awal Paragraf (Deduktif) -->
+                        <div class="bg-amber-50/70 border-3 border-amber-300 rounded-3xl p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="bg-amber-400 text-amber-950 font-black px-3 py-1 rounded-xl text-xs sm:text-sm">1. Di Awal Paragraf (Deduktif)</span>
+                                    <span class="text-xs font-extrabold text-amber-800">Paling Sering Muncul</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-3">
+                                    Kalimat pertama berisi pernyataan umum, lalu kalimat-kalimat berikutnya menjelaskan contoh atau rinciannya.
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 text-sm sm:text-base leading-relaxed text-slate-800">
+                                <span id="pos-deduktif-ku" class="transition-all">
+                                    <span id="clue-deduktif" class="transition-all">Buah jeruk memiliki banyak manfaat bagi kesehatan tubuh kita.</span>
+                                </span>
+                                <span>
+                                    Buah ini kaya akan vitamin C yang menjaga daya tahan tubuh. Selain itu, rasanya yang segar juga membantu mengurangi rasa haus saat cuaca panas.
+                                </span>
+                            </div>
+                            <div id="note-deduktif" class="hidden mt-3 text-xs font-bold text-amber-900 bg-amber-100 p-2.5 rounded-xl">
+                                🔑 <strong>Kunci Posisi:</strong> Kalimat pertama bersifat umum ("banyak manfaat"), lalu dijelaskan oleh kalimat ke-2 dan ke-3.
+                            </div>
+                        </div>
+
+                        <!-- 2. Akhir Paragraf (Induktif) -->
+                        <div class="bg-purple-50/70 border-3 border-purple-300 rounded-3xl p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="bg-purple-500 text-white font-black px-3 py-1 rounded-xl text-xs sm:text-sm">2. Di Akhir Paragraf (Induktif)</span>
+                                    <span class="text-xs font-extrabold text-purple-800">Berupa Kesimpulan</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-3">
+                                    Cerita dimulai dari contoh-contoh khusus terlebih dahulu, lalu ditutup dengan kesimpulan di kalimat terakhir.
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 text-sm sm:text-base leading-relaxed text-slate-800">
+                                <span>
+                                    Setiap pagi Rani merapikan tempat tidurnya sendiri. Ia juga menyiapkan buku pelajaran tanpa perlu diingatkan orang tua. 
+                                </span>
+                                <span id="pos-induktif-ku" class="transition-all">
+                                    <span id="clue-induktif" class="font-extrabold">Oleh karena itu,</span> Rani dikenal sebagai anak yang sangat mandiri.
+                                </span>
+                            </div>
+                            <div id="note-induktif" class="hidden mt-3 text-xs font-bold text-purple-900 bg-purple-100 p-2.5 rounded-xl">
+                                🔑 <strong>Kunci Posisi:</strong> Perhatikan kata penghubung kesimpulan seperti <strong>"Oleh karena itu,"</strong>, <strong>"Jadi,"</strong>, atau <strong>"Dengan demikian,"</strong> di kalimat akhir!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="setMateriTab(1)" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>⬅️</span>
+                            <span>Sebelumnya</span>
+                        </button>
+                        <button onclick="setMateriTab(3)" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Lanjut ke Tab 3: Lab Bedah Paragraf</span>
+                            <span>🔬</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     TAB 3: LAB BEDAH PARAGRAF (3 TEKS BACAAN + TOMBOL SOROT & SUARA)
+                ================================================== -->
+                <div id="submateri-3" class="submateri-pane hidden fade-slide-in">
+                    <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4 mb-5">
+                        <p class="text-sm sm:text-base font-bold text-teal-950">
+                            🔬 Selamat datang di <strong>Lab Bedah Paragraf</strong>! Pilih salah satu bacaan anak di bawah ini, lalu gunakan tombol alat detektif untuk menyorot bagian paragraf atau mendengarkan bacaannya!
+                        </p>
+                    </div>
+
+                    <!-- Pilih 1 dari 3 Teks Bacaan Anak -->
+                    <div class="mb-5">
+                        <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">1. Pilih Judul Bacaan:</span>
+                        <div id="lab-passage-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <!-- Dirender via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Panel Tombol Alat Detektif -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-5">
+                        <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">2. Gunakan Alat Detektif Bacaan:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="toggleLabTool('utama')" id="tool-utama" class="btn-3d bg-amber-300 hover:bg-amber-200 text-amber-950 border border-amber-400 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                                <span>🖍️</span><span>Sorot Kalimat Utama</span>
+                            </button>
+                            <button onclick="toggleLabTool('penjelas')" id="tool-penjelas" class="btn-3d bg-sky-200 hover:bg-sky-300 text-sky-950 border border-sky-400 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                                <span>💧</span><span>Sorot Kalimat Penjelas</span>
+                            </button>
+                            <button onclick="toggleLabTool('ide')" id="tool-ide" class="btn-3d bg-purple-500 hover:bg-purple-400 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                                <span>💡</span><span>Tampilkan Ide Pokok</span>
+                            </button>
+                            <button onclick="speakLabPassage()" id="btn-lab-audio" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                                <span id="lab-audio-icon">🔊</span>
+                                <span id="lab-audio-label">Dengarkan Bacaan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Bacaan Utama di Lab -->
+                    <div class="bg-gradient-to-br from-amber-50/70 via-white to-sky-50/70 border-3 border-sky-200 rounded-3xl p-6 sm:p-8 shadow-inner mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 id="lab-passage-title" class="font-display font-bold text-xl sm:text-2xl text-slate-800"></h3>
+                            <span id="lab-passage-pos-badge" class="text-xs font-extrabold bg-teal-100 text-teal-900 px-3 py-1 rounded-full"></span>
+                        </div>
+
+                        <div id="lab-passage-body" class="text-base sm:text-lg leading-loose text-slate-800 font-medium">
+                            <!-- Dirender via JS -->
+                        </div>
+
+                        <!-- Kotak Ringkasan Ide Pokok (Muncul saat tombol diklik) -->
+                        <div id="lab-ide-pokok-box" class="hidden mt-6 bg-purple-100/90 border-2 border-purple-300 rounded-2xl p-4 sm:p-5 fade-slide-in">
+                            <div class="flex items-center gap-2 text-purple-900 font-black text-sm sm:text-base mb-1">
+                                <span>💡</span>
+                                <span>Ide Pokok Paragraf Ini:</span>
+                            </div>
+                            <p id="lab-ide-pokok-text" class="text-purple-950 font-extrabold text-base sm:text-lg"></p>
+                            <p id="lab-ide-pokok-reason" class="text-xs sm:text-sm text-purple-800 mt-1.5 font-semibold"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="setMateriTab(2)" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>⬅️</span>
+                            <span>Sebelumnya</span>
+                        </button>
+                        <button onclick="goToSection('latihan')" class="btn-3d bg-orange-500 hover:bg-orange-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Masuk ke Arena Detektif Paragraf!</span>
+                            <span>🕵️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. HALAMAN ARENA DETEKTIF PARAGRAF (LATIHAN INTERAKTIF)
+        ========================================================== -->
+        <section id="sec-latihan" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-[2rem] border-4 border-orange-300 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-orange-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🕵️</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Latihan Interaktif</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Arena Detektif Paragraf</h2>
+                        </div>
+                    </div>
+                    <div class="bg-amber-100 text-amber-950 font-extrabold px-4 py-2 rounded-2xl text-sm self-start sm:self-auto border-2 border-amber-300">
+                        Bintang Terkumpul: <span id="latihan-stars-display" class="text-orange-600 text-lg">0</span> / 6 ⭐
+                    </div>
+                </div>
+
+                <!-- AKTIVITAS 1: KLIK KALIMAT UTAMANYA! (3 PARAGRAF) -->
+                <div class="mb-8">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 mb-1.5 flex items-center gap-2">
+                        <span class="bg-orange-500 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm font-black">1</span>
+                        <span>Misi 1: Klik Kalimat Utamanya!</span>
+                    </h3>
+                    <p class="text-sm text-slate-600 font-semibold mb-4">
+                        Bacalah 3 paragraf di bawah ini dengan teliti, lalu <strong>klik langsung kalimat</strong> yang merupakan <strong>Kalimat Utama</strong>!
+                    </p>
+
+                    <div id="mission1-list" class="space-y-4">
+                        <!-- Dirender via JS -->
+                    </div>
+                </div>
+
+                <!-- AKTIVITAS 2: TEBAK IDE POKOK (3 KARTU STUDI KASUS) -->
+                <div class="bg-sky-50/80 border-2 border-sky-200 rounded-3xl p-5 mb-6">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-sky-950 mb-1.5 flex items-center gap-2">
+                        <span class="bg-sky-600 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm font-black">2</span>
+                        <span>Misi 2: Tebak Ide Pokok yang Tepat!</span>
+                    </h3>
+                    <p class="text-sm text-slate-600 font-semibold mb-4">
+                        Pilihlah <strong>Ide Pokok</strong> yang paling tepat merangkum isi setiap paragraf (hati-hati, jangan tertipu oleh kalimat penjelas!).
+                    </p>
+
+                    <div id="mission2-list" class="space-y-4">
+                        <!-- Dirender via JS -->
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="resetAllLatihan()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                        <span>🔄</span>
+                        <span>Ulangi Latihan</span>
+                    </button>
+
+                    <button onclick="goToSection('kuis')" class="btn-3d bg-purple-600 hover:bg-purple-500 text-white font-extrabold px-6 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2">
+                        <span>Lanjut ke Kuis Evaluasi (10 Soal)!</span>
+                        <span>🏆</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. HALAMAN KUIS EVALUASI (10 SOAL PILIHAN GANDA)
+        ========================================================== -->
+        <section id="sec-kuis" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-[2rem] border-4 border-purple-300 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-purple-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🏆</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Evaluasi Akhir • 10 Soal</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Ujian Detektif Ide Pokok</h2>
+                        </div>
+                    </div>
+                    <div id="quiz-progress-badge" class="hidden bg-purple-100 text-purple-950 font-extrabold px-4 py-2 rounded-2xl text-sm border border-purple-200">
+                        Terjawab: <span id="quiz-answered-count">0</span> / 10 Soal
+                    </div>
+                </div>
+
+                <!-- LAYAR PEMBUKA KUIS (INPUT NAMA SISWA OPSIONAL) -->
+                <div id="quiz-intro-box" class="text-center py-4 sm:py-6 max-w-lg mx-auto">
+                    <div class="w-20 h-20 rounded-3xl bg-purple-100 text-purple-600 text-4xl flex items-center justify-center mx-auto mb-4 shadow-inner">
+                        🎖️
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mb-2">Siap Mengikuti Ujian Detektif?</h3>
+                    <p class="text-sm sm:text-base text-slate-600 mb-5">
+                        Terdapat <strong>10 soal pilihan ganda</strong> tentang kalimat utama, kalimat penjelas, dan ide pokok. Setiap jawaban benar bernilai <strong>10 poin</strong> (total nilai maksimal <strong>100</strong>).
+                    </p>
+
+                    <div class="mb-5 text-left">
+                        <label for="student-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-1.5">
+                            Nama Lengkap Siswa (Untuk Sertifikat Hasil, boleh dikosongkan):
+                        </label>
+                        <input type="text" id="student-name-input" placeholder="Contoh: Zahra Putri" maxlength="45" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-300 focus:border-purple-500 focus:outline-none font-bold text-slate-800 bg-purple-50/40">
+                    </div>
+
+                    <button onclick="startQuiz()" class="btn-3d bg-purple-600 hover:bg-purple-500 text-white font-black px-8 py-3.5 rounded-2xl text-base inline-flex items-center gap-2 border-2 border-purple-700">
+                        <span>Mulai Kuis 10 Soal</span>
+                        <span>🚀</span>
+                    </button>
+                </div>
+
+                <!-- TAMPILAN SOAL KUIS AKTIF (NAVIGASI 1 - 10) -->
+                <div id="quiz-active-box" class="hidden">
+                    <!-- Peta Navigasi Nomor 1 sampai 10 -->
+                    <div class="mb-5">
+                        <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Pilih Nomor Soal (1 - 10):</span>
+                        <div id="quiz-number-pills" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2">
+                            <!-- Dirender via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Kotak Bacaan Soal -->
+                    <div class="bg-purple-50/90 border-2 border-purple-200 rounded-2xl p-4 sm:p-5 mb-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-block bg-purple-200 text-purple-950 text-xs font-extrabold px-3 py-1 rounded-lg">
+                                Bacaan Soal Nomor <span id="quiz-current-num">1</span>
+                            </span>
+                        </div>
+                        <p id="quiz-passage" class="text-slate-800 text-sm sm:text-base leading-relaxed font-semibold"></p>
+                    </div>
+
+                    <!-- Pertanyaan & Opsi Jawaban -->
+                    <h3 id="quiz-question" class="font-display font-bold text-lg sm:text-xl text-slate-800 mb-4"></h3>
+
+                    <div id="quiz-options" class="space-y-3 mb-6">
+                        <!-- Dirender via JS -->
+                    </div>
+
+                    <!-- Tombol Sebelumnya, Berikutnya, dan Selesai -->
+                    <div class="flex flex-wrap justify-between items-center gap-3 pt-2 border-t-2 border-slate-100">
+                        <button onclick="prevQuizQuestion()" id="btn-quiz-prev" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5" disabled>
+                            <span>⬅️</span>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="nextQuizQuestion()" id="btn-quiz-next" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                                <span>Berikutnya</span>
+                                <span>➡️</span>
+                            </button>
+
+                            <button onclick="tryFinishQuiz()" id="btn-quiz-finish" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                                <span>Selesai & Lihat Nilai</span>
+                                <span>🏁</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Peringatan Ramah Jika Masih Ada Soal Belum Dijawab -->
+                    <div id="quiz-unanswered-warning" class="hidden mt-4 bg-amber-100 border-2 border-amber-300 text-amber-950 p-3.5 rounded-2xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span id="quiz-warning-text">⚠️ Masih ada soal yang belum kamu jawab!</span>
+                        <button onclick="forceFinishQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap">
+                            Tetap Kumpulkan Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAMPILAN SERTIFIKAT HASIL & PEMBAHASAN 10 SOAL -->
+                <div id="quiz-result-box" class="hidden fade-slide-in">
+                    <!-- Kartu Sertifikat Nilai -->
+                    <div class="bg-gradient-to-br from-teal-500 via-sky-600 to-indigo-600 text-white rounded-3xl p-6 sm:p-8 text-center mb-6 shadow-lg border-4 border-amber-300 relative overflow-hidden">
+                        <div class="inline-block bg-amber-300 text-amber-950 text-xs font-black uppercase tracking-widest px-4 py-1 rounded-full mb-3">
+                            Sertifikat Detektif Bacaan • Kelas 4 SD
+                        </div>
+                        <div id="result-badge-emoji" class="text-6xl mb-2 float-slow">👑</div>
+                        <h3 id="result-rank-title" class="font-display font-bold text-2xl sm:text-3xl mb-1">Detektif Utama!</h3>
+                        <p id="result-student-name" class="text-cyan-100 font-extrabold text-base sm:text-lg mb-4"></p>
+
+                        <div class="inline-flex items-center gap-6 bg-white text-slate-800 rounded-3xl px-8 py-4 shadow-md mb-4">
+                            <div>
+                                <span class="block text-xs font-extrabold uppercase text-slate-400">Skor Akhir</span>
+                                <span id="result-score-value" class="font-display font-bold text-5xl text-indigo-600">100</span>
+                            </div>
+                            <div class="h-12 w-0.5 bg-slate-200"></div>
+                            <div class="text-left">
+                                <span class="block text-xs font-extrabold text-emerald-600">Benar: <span id="result-correct-count">10</span> soal</span>
+                                <span class="block text-xs font-extrabold text-rose-500">Salah: <span id="result-wrong-count">0</span> soal</span>
+                            </div>
+                        </div>
+
+                        <p id="result-motivation" class="font-bold text-sm sm:text-base max-w-xl mx-auto text-amber-200"></p>
+                    </div>
+
+                    <!-- Rincian Pembahasan Semua 10 Soal -->
+                    <div class="mb-6">
+                        <h4 class="font-display font-bold text-xl text-slate-800 mb-3 flex items-center gap-2">
+                            <span>📋</span>
+                            <span>Pembahasan Lengkap 10 Soal</span>
+                        </h4>
+                        <div id="quiz-review-list" class="space-y-3">
+                            <!-- Dirender via JS -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="restartQuiz()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold px-6 py-3 rounded-2xl text-base flex items-center gap-2 border-2 border-amber-500">
+                            <span>🔄</span>
+                            <span>Ulangi Kuis 10 Soal</span>
+                        </button>
+                        <button onclick="goToSection('beranda')" class="btn-3d bg-teal-500 hover:bg-teal-400 text-white font-extrabold px-6 py-3 rounded-2xl text-base flex items-center gap-2 border-2 border-teal-600">
+                            <span>🏠</span>
+                            <span>Kembali ke Beranda</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER NAVIGASI KONSISTEN
+    ========================================================== -->
+    <footer class="bg-white border-t-4 border-teal-200 py-4 px-4 mt-8">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button onclick="navigatePrevSection()" id="footer-btn-prev" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>⬅️</span>
+                    <span>Sebelumnya</span>
+                </button>
+                <button onclick="goToSection('beranda')" class="btn-3d bg-teal-100 hover:bg-teal-200 text-teal-900 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>🏠</span>
+                    <span>Beranda</span>
+                </button>
+                <button onclick="navigateNextSection()" id="footer-btn-next" class="btn-3d bg-teal-500 hover:bg-teal-400 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>Selanjutnya</span>
+                    <span>➡️</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500 font-bold text-center sm:text-right">
+                MPI Bahasa Indonesia Kelas 4 SD • Kurikulum Merdeka
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT LOGIKA INTERAKTIF, AUDIO & 10 SOAL EVALUASI
+    ========================================================== -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. EFEK SUARA RINGAN (WEB AUDIO API)
+        // ---------------------------------------------------------
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(540, now);
+                    osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                    osc.start(now);
+                    osc.stop(now + 0.36);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(185, now + 0.22);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                }
+            } catch (e) {
+                // Abaikan jika browser membatasi audio
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ---------------------------------------------------------
+        // 2. NAVIGASI HALAMAN & PROGRESS BAR
+        // ---------------------------------------------------------
+        const sectionsOrder = ['beranda', 'petunjuk', 'tujuan', 'materi', 'latihan', 'kuis'];
+        let currentSection = 'beranda';
+
+        function goToSection(sectionId) {
+            playSound('click');
+            stopLabAudio();
+            currentSection = sectionId;
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('sec-' + sectionId);
+            if (target) target.classList.remove('hidden');
+
+            // Perbarui gaya tombol pill header
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                pill.classList.remove('bg-teal-500', 'text-white', 'shadow');
+                pill.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activePill = document.getElementById('nav-' + sectionId);
+            if (activePill) {
+                activePill.classList.remove('bg-slate-100', 'text-slate-600');
+                activePill.classList.add('bg-teal-500', 'text-white', 'shadow');
+            }
+
+            // Update Progress Bar & Tombol Footer
+            const idx = sectionsOrder.indexOf(sectionId);
+            const pct = Math.round(((idx + 1) / sectionsOrder.length) * 100);
+            document.getElementById('learning-progress-bar').style.width = pct + '%';
+            document.getElementById('learning-progress-text').textContent = `Bagian ${idx + 1} dari ${sectionsOrder.length}`;
+
+            document.getElementById('footer-btn-prev').disabled = (idx <= 0);
+            document.getElementById('footer-btn-next').disabled = (idx >= sectionsOrder.length - 1);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigatePrevSection() {
+            const idx = sectionsOrder.indexOf(currentSection);
+            if (idx > 0) goToSection(sectionsOrder[idx - 1]);
+        }
+
+        function navigateNextSection() {
+            const idx = sectionsOrder.indexOf(currentSection);
+            if (idx < sectionsOrder.length - 1) goToSection(sectionsOrder[idx + 1]);
+        }
+
+        // ---------------------------------------------------------
+        // 3. MATERI INTERAKTIF (3 TAB, KARTU KONSEP, KUNCI POSISI, LAB BEDAH PARAGRAF)
+        // ---------------------------------------------------------
+        function setMateriTab(tabNum) {
+            playSound('click');
+            stopLabAudio();
+
+            for (let i = 1; i <= 3; i++) {
+                const pane = document.getElementById('submateri-' + i);
+                const btn = document.getElementById('tab-materi-' + i);
+                if (i === tabNum) {
+                    pane.classList.remove('hidden');
+                    btn.classList.remove('text-sky-800', 'hover:bg-sky-100');
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow');
+                } else {
+                    pane.classList.add('hidden');
+                    btn.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                    btn.classList.add('text-sky-800', 'hover:bg-sky-100');
+                }
+            }
+        }
+
+        function toggleConceptCard(id) {
+            playSound('click');
+            const box = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                icon.textContent = '➖';
+            } else {
+                box.classList.add('hidden');
+                icon.textContent = '➕';
+            }
+        }
+
+        // Tab 2: Tunjukkan Kunci Posisi
+        let isPositionClueOn = false;
+        function togglePositionClues() {
+            playSound('click');
+            isPositionClueOn = !isPositionClueOn;
+
+            const dedKu = document.getElementById('pos-deduktif-ku');
+            const indKu = document.getElementById('pos-induktif-ku');
+            const clueInd = document.getElementById('clue-induktif');
+            const noteDed = document.getElementById('note-deduktif');
+            const noteInd = document.getElementById('note-induktif');
+            const labelBtn = document.getElementById('label-position-clue');
+
+            if (isPositionClueOn) {
+                dedKu.classList.add('highlight-utama');
+                indKu.classList.add('highlight-utama');
+                clueInd.classList.add('highlight-kunci');
+                noteDed.classList.remove('hidden');
+                noteInd.classList.remove('hidden');
+                labelBtn.textContent = 'Sembunyikan Kunci Posisi';
+            } else {
+                dedKu.classList.remove('highlight-utama');
+                indKu.classList.remove('highlight-utama');
+                clueInd.classList.remove('highlight-kunci');
+                noteDed.classList.add('hidden');
+                noteInd.classList.add('hidden');
+                labelBtn.textContent = 'Tunjukkan Kunci Posisi';
+            }
+        }
+
+        // Tab 3: Data Lab Bedah Paragraf (3 Bacaan Anak SD)
+        const labPassages = [
+            {
+                title: "Manfaat Menanam Pohon di Sekolah",
+                positionInfo: "Kalimat Utama di Awal (Deduktif)",
+                sentences: [
+                    { text: "Menanam pohon di halaman sekolah memberikan banyak manfaat bagi warga sekolah.", type: "utama" },
+                    { text: "Pohon yang rindang membuat udara di sekitar kelas terasa sejuk dan segar.", type: "penjelas" },
+                    { text: "Akar pohon juga membantu menyerap air hujan sehingga halaman tidak mudah becek.", type: "penjelas" },
+                    { text: "Selain itu, burung-burung kecil sering datang bertengger sehingga suasana sekolah menjadi asri.", type: "penjelas" }
+                ],
+                idePokok: "Manfaat menanam pohon di halaman sekolah.",
+                reason: "Kalimat pertama menjelaskan manfaat menanam pohon secara umum, sedangkan kalimat kedua hingga keempat merinci contoh-contoh manfaatnya."
+            },
+            {
+                title: "Keunikan Hewan Bunglon",
+                positionInfo: "Kalimat Utama di Awal (Deduktif)",
+                sentences: [
+                    { text: "Bunglon memiliki kemampuan unik untuk melindungi dirinya dari musuh.", type: "utama" },
+                    { text: "Hewan ini dapat mengubah warna kulitnya sesuai dengan tempat ia hinggap.", type: "penjelas" },
+                    { text: "Saat berada di batang pohon cokelat, kulit bunglon akan berubah menjadi kecokelatan.", type: "penjelas" },
+                    { text: "Kemampuan mengubah warna kulit ini disebut mimikri.", type: "penjelas" }
+                ],
+                idePokok: "Kemampuan unik bunglon untuk melindungi diri dari musuh.",
+                reason: "Kalimat pertama menyampaikan gagasan utama tentang keunikan bunglon, lalu dijelaskan lebih rinci melalui cara kerja mimikri."
+            },
+            {
+                title: "Budaya Gotong Royong di Kampung",
+                positionInfo: "Kalimat Utama di Akhir (Induktif)",
+                sentences: [
+                    { text: "Pada hari Minggu pagi, warga Kampung Melati berkumpul membawa sapu dan cangkul.", type: "penjelas" },
+                    { text: "Bapak-bapak membersihkan selokan yang tersumbat daun kering, sedangkan ibu-ibu menyiapkan minuman hangat.", type: "penjelas" },
+                    { text: "Anak-anak pun ikut membantu memungut sampah plastik di sekitar lapangan.", type: "penjelas" },
+                    { text: "Dengan demikian, pekerjaan membersihkan lingkungan menjadi cepat selesai berkat budaya gotong royong.", type: "utama" }
+                ],
+                idePokok: "Pekerjaan membersihkan lingkungan cepat selesai berkat gotong royong.",
+                reason: "Kalimat pertama sampai ketiga menceritakan contoh kegiatan warga, lalu disimpulkan di kalimat terakhir dengan kata 'Dengan demikian,'."
+            }
+        ];
+
+        let selectedLabPassageIdx = 0;
+        let labToolsState = { utama: true, penjelas: false, ide: false };
+
+        function renderLabPassageTabs() {
+            const wrap = document.getElementById('lab-passage-tabs');
+            wrap.innerHTML = labPassages.map((item, idx) => {
+                const isSelected = (idx === selectedLabPassageIdx);
+                const cls = isSelected
+                    ? 'bg-teal-500 text-white border-teal-600 shadow'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-teal-50';
+                return `
+                    <button onclick="selectLabPassage(${idx})" class="p-3 rounded-2xl border-2 text-left font-extrabold text-xs sm:text-sm transition ${cls}">
+                        📖 ${item.title}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectLabPassage(idx) {
+            playSound('click');
+            stopLabAudio();
+            selectedLabPassageIdx = idx;
+            renderLabPassageTabs();
+            renderLabPassageContent();
+        }
+
+        function toggleLabTool(tool) {
+            playSound('click');
+            labToolsState[tool] = !labToolsState[tool];
+            updateLabToolButtons();
+            renderLabPassageContent();
+        }
+
+        function updateLabToolButtons() {
+            const btnUtama = document.getElementById('tool-utama');
+            const btnPenjelas = document.getElementById('tool-penjelas');
+            const btnIde = document.getElementById('tool-ide');
+
+            btnUtama.classList.toggle('ring-4', labToolsState.utama);
+            btnUtama.classList.toggle('ring-amber-400/50', labToolsState.utama);
+
+            btnPenjelas.classList.toggle('ring-4', labToolsState.penjelas);
+            btnPenjelas.classList.toggle('ring-sky-400/50', labToolsState.penjelas);
+
+            btnIde.classList.toggle('ring-4', labToolsState.ide);
+            btnIde.classList.toggle('ring-purple-400/50', labToolsState.ide);
+        }
+
+        function renderLabPassageContent() {
+            const data = labPassages[selectedLabPassageIdx];
+            document.getElementById('lab-passage-title').textContent = data.title;
+            document.getElementById('lab-passage-pos-badge').textContent = data.positionInfo;
+
+            const bodyEl = document.getElementById('lab-passage-body');
+            bodyEl.innerHTML = data.sentences.map(s => {
+                let cls = 'transition-all duration-200 ';
+                if (s.type === 'utama' && labToolsState.utama) {
+                    cls += 'highlight-utama';
+                } else if (s.type === 'penjelas' && labToolsState.penjelas) {
+                    cls += 'highlight-penjelas';
+                }
+                return `<span class="${cls}">${s.text}</span> `;
+            }).join('');
+
+            const ideBox = document.getElementById('lab-ide-pokok-box');
+            if (labToolsState.ide) {
+                ideBox.classList.remove('hidden');
+                document.getElementById('lab-ide-pokok-text').textContent = `"${data.idePokok}"`;
+                document.getElementById('lab-ide-pokok-reason').textContent = `Alasan: ${data.reason}`;
+            } else {
+                ideBox.classList.add('hidden');
+            }
+        }
+
+        // Web Speech API untuk Lab Bedah Paragraf
+        let isLabAudioPlaying = false;
+        function speakLabPassage() {
+            playSound('click');
+            if (isLabAudioPlaying) {
+                stopLabAudio();
+                return;
+            }
+
+            const data = labPassages[selectedLabPassageIdx];
+            const fullText = `${data.title}. ` + data.sentences.map(s => s.text).join(' ');
+
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(fullText);
+                    utter.lang = 'id-ID';
+                    utter.rate = 0.92;
+
+                    utter.onstart = () => {
+                        isLabAudioPlaying = true;
+                        document.getElementById('lab-audio-icon').textContent = '⏹️';
+                        document.getElementById('lab-audio-label').textContent = 'Hentikan Bacaan';
+                    };
+                    utter.onend = () => stopLabAudio();
+                    utter.onerror = () => stopLabAudio();
+
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {
+                    stopLabAudio();
+                }
+            }
+        }
+
+        function stopLabAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isLabAudioPlaying = false;
+            const icon = document.getElementById('lab-audio-icon');
+            const lbl = document.getElementById('lab-audio-label');
+            if (icon) icon.textContent = '🔊';
+            if (lbl) lbl.textContent = 'Dengarkan Bacaan';
+        }
+
+        // ---------------------------------------------------------
+        // 4. ARENA DETEKTIF PARAGRAF (LATIHAN INTERAKTIF: 3 + 3 = 6 BINTANG)
+        // ---------------------------------------------------------
+        let earnedStarsSet = new Set();
+
+        function updateStarsCounterUI() {
+            const count = earnedStarsSet.size;
+            document.getElementById('header-star-count').textContent = count;
+            document.getElementById('latihan-stars-display').textContent = count;
+        }
+
+        // Misi 1: Klik Kalimat Utamanya (3 Paragraf)
+        const mission1Data = [
+            {
+                id: 'm1_1',
+                sentences: [
+                    "Olahraga bersepeda sangat menyenangkan sekaligus menyehatkan badan.",
+                    "Saat mengayuh sepeda, otot-otot kaki kita menjadi lebih kuat.",
+                    "Selain itu, bersepeda di pagi hari membuat kita menghirup udara segar."
+                ],
+                correctSentenceIdx: 0,
+                explanation: "Tepat sekali! Kalimat pertama adalah Kalimat Utama yang menjelaskan manfaat olahraga bersepeda secara umum."
+            },
+            {
+                id: 'm1_2',
+                sentences: [
+                    "Dina selalu menyisihkan sebagian uang jajannya untuk dimasukkan ke celengan.",
+                    "Ia juga tidak pernah membeli mainan yang tidak diperlukan.",
+                    "Jadi, Dina merupakan anak yang sangat gemar menabung."
+                ],
+                correctSentenceIdx: 2,
+                explanation: "Hebat! Kalimat terakhir diawali kata 'Jadi,' yang merupakan kesimpulan atau Kalimat Utama paragraf ini."
+            },
+            {
+                id: 'm1_3',
+                sentences: [
+                    "Perpustakaan SD Nusantara memiliki koleksi buku yang sangat lengkap.",
+                    "Di rak sebelah kiri terdapat berbagai buku cerita rakyat dan dongeng.",
+                    "Di rak sebelah kanan tersusun rapi ensiklopedia sains dan kamus bahasa."
+                ],
+                correctSentenceIdx: 0,
+                explanation: "Benar! Kalimat pertama menyatakan kelengkapan koleksi buku perpustakaan, lalu dirinci pada kalimat berikutnya."
+            }
+        ];
+
+        function renderMission1() {
+            const container = document.getElementById('mission1-list');
+            container.innerHTML = mission1Data.map((item, pIdx) => `
+                <div class="bg-orange-50/70 border-2 border-orange-200 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black uppercase tracking-wider text-orange-700">Paragraf ${pIdx + 1} (Klik kalimat utamanya):</span>
+                        <span id="m1-badge-${item.id}" class="text-xs font-extrabold text-slate-400">Belum terjawab</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-orange-200 text-sm sm:text-base text-slate-800 font-medium">
+                        ${item.sentences.map((sent, sIdx) => `
+                            <span onclick="checkMission1Click('${item.id}', ${sIdx})" id="m1-sent-${item.id}-${sIdx}" class="sentence-clickable">${sent}</span> 
+                        `).join('')}
+                    </div>
+                    <div id="m1-fb-${item.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkMission1Click(itemId, clickedIdx) {
+            const item = mission1Data.find(d => d.id === itemId);
+            const fbEl = document.getElementById('m1-fb-' + itemId);
+            const badgeEl = document.getElementById('m1-badge-' + itemId);
+
+            fbEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            // Reset gaya sementara pada kalimat di paragraf ini
+            item.sentences.forEach((_, idx) => {
+                const el = document.getElementById(`m1-sent-${itemId}-${idx}`);
+                el.classList.remove('bg-rose-200', 'text-rose-950');
+            });
+
+            if (clickedIdx === item.correctSentenceIdx) {
+                playSound('correct');
+                const correctEl = document.getElementById(`m1-sent-${itemId}-${clickedIdx}`);
+                correctEl.classList.add('highlight-utama');
+
+                fbEl.classList.add('bg-emerald-100', 'text-emerald-900');
+                fbEl.textContent = `⭐ ${item.explanation}`;
+                badgeEl.textContent = '✅ Selesai (+1 ⭐)';
+                badgeEl.className = 'text-xs font-black text-emerald-700';
+
+                earnedStarsSet.add(itemId);
+                updateStarsCounterUI();
+            } else {
+                playSound('wrong');
+                const wrongEl = document.getElementById(`m1-sent-${itemId}-${clickedIdx}`);
+                wrongEl.classList.add('bg-rose-200', 'text-rose-950');
+
+                fbEl.classList.add('bg-rose-100', 'text-rose-900');
+                fbEl.textContent = '❌ Kalimat yang kamu klik masih berupa kalimat penjelas/rincian. Coba klik kalimat lain yang menjadi inti paragraf!';
+            }
+        }
+
+        // Misi 2: Tebak Ide Pokok (3 Studi Kasus)
+        const mission2Data = [
+            {
+                id: 'm2_1',
+                passage: '"Lebah madu merupakan serangga yang sangat rajin dan bermanfaat. Setiap hari lebah terbang dari satu bunga ke bunga lain untuk mengumpulkan nektar. Nektar tersebut kemudian diolah menjadi madu yang manis dan bergizi bagi manusia."',
+                options: [
+                    "Cara lebah terbang dari bunga ke bunga",
+                    "Lebah madu sebagai serangga yang rajin dan bermanfaat",
+                    "Rasa madu yang manis dan berwarna kuning"
+                ],
+                correctIdx: 1,
+                explanation: "Betul! Kalimat utamanya ada di awal paragraf, sehingga ide pokoknya adalah tentang lebah madu sebagai serangga yang rajin dan bermanfaat."
+            },
+            {
+                id: 'm2_2',
+                passage: '"Sebelum berangkat sekolah, Edo selalu sarapan sepiring nasi dan telur. Di sekolah, ia juga rajin minum air putih dan makan buah saat istirahat. Oleh karena itu, Edo selalu bersemangat mengikuti pelajaran hingga siang hari."',
+                options: [
+                    "Edo makan nasi dan telur setiap pagi",
+                    "Edo selalu bersemangat belajar karena pola makan sehat",
+                    "Minum air putih saat jam istirahat sekolah"
+                ],
+                correctIdx: 1,
+                explanation: "Tepat! Kalimat terakhir menyimpulkan alasan Edo selalu bersemangat mengikuti pelajaran."
+            },
+            {
+                id: 'm2_3',
+                passage: '"Hutan bakau di tepi pantai memiliki peran penting bagi lingkungan. Akar-akar pohon bakau menahan ombak besar agar tidak mengikis daratan. Selain itu, hutan bakau menjadi rumah yang aman bagi ikan-ikan kecil dan kepiting."',
+                options: [
+                    "Peran penting hutan bakau bagi lingkungan pantai",
+                    "Kepiting dan ikan kecil tinggal di laut dalam",
+                    "Ombak besar yang datang pada malam hari"
+                ],
+                correctIdx: 0,
+                explanation: "Luar biasa! Ide pokoknya diambil dari kalimat pertama, yaitu peran penting hutan bakau bagi lingkungan."
+            }
+        ];
+
+        function renderMission2() {
+            const container = document.getElementById('mission2-list');
+            container.innerHTML = mission2Data.map((item, idx) => `
+                <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black uppercase tracking-wider text-sky-700">Kasus Ide Pokok ${idx + 1}:</span>
+                        <span id="m2-badge-${item.id}" class="text-xs font-extrabold text-slate-400">Belum terjawab</span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-800 font-semibold bg-sky-50/70 p-3.5 rounded-xl border border-sky-100 mb-3">
+                        ${item.passage}
+                    </p>
+                    <div class="grid grid-cols-1 gap-2" id="m2-opts-${item.id}">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkMission2Option('${item.id}', ${oIdx})" class="text-left px-4 py-2.5 rounded-xl border-2 border-slate-200 hover:bg-sky-50 hover:border-sky-300 text-xs sm:text-sm font-extrabold text-slate-700 transition">
+                                ${String.fromCharCode(65 + oIdx)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="m2-fb-${item.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkMission2Option(itemId, chosenIdx) {
+            const item = mission2Data.find(d => d.id === itemId);
+            const fbEl = document.getElementById('m2-fb-' + itemId);
+            const badgeEl = document.getElementById('m2-badge-' + itemId);
+            const optsWrap = document.getElementById('m2-opts-' + itemId);
+
+            fbEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (chosenIdx === item.correctIdx) {
+                playSound('correct');
+                fbEl.classList.add('bg-emerald-100', 'text-emerald-900');
+                fbEl.textContent = `⭐ ${item.explanation}`;
+                badgeEl.textContent = '✅ Selesai (+1 ⭐)';
+                badgeEl.className = 'text-xs font-black text-emerald-700';
+
+                earnedStarsSet.add(itemId);
+                updateStarsCounterUI();
+
+                Array.from(optsWrap.children).forEach((btn, idx) => {
+                    btn.disabled = true;
+                    if (idx === chosenIdx) {
+                        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                    } else {
+                        btn.classList.add('opacity-45');
+                    }
+                });
+            } else {
+                playSound('wrong');
+                fbEl.classList.add('bg-rose-100', 'text-rose-900');
+                fbEl.textContent = '❌ Pilihan itu masih berupa rincian kecil (kalimat penjelas). Coba pilih gagasan yang mencakup seluruh isi paragraf!';
+            }
+        }
+
+        function resetAllLatihan() {
+            playSound('click');
+            earnedStarsSet.clear();
+            updateStarsCounterUI();
+            renderMission1();
+            renderMission2();
+        }
+
+        // ---------------------------------------------------------
+        // 5. KUIS EVALUASI AKHIR (10 SOAL PILIHAN GANDA + SERTIFIKAT + PEMBAHASAN)
+        // ---------------------------------------------------------
+        const quizQuestions10 = [
+            {
+                passage: "Air bersih sangat dibutuhkan oleh semua makhluk hidup. Manusia membutuhkan air bersih untuk minum, memasak, dan mandi. Hewan serta tumbuhan juga memerlukan air agar dapat tumbuh dengan baik.",
+                question: "Kalimat utama pada paragraf di atas terdapat pada...",
+                options: [
+                    "Kalimat pertama (awal paragraf)",
+                    "Kalimat kedua (tengah paragraf)",
+                    "Kalimat ketiga (akhir paragraf)",
+                    "Semua kalimat adalah kalimat penjelas"
+                ],
+                correctIndex: 0,
+                explanation: "Kalimat pertama ('Air bersih sangat dibutuhkan oleh semua makhluk hidup') merupakan pernyataan umum yang dijelaskan oleh kalimat kedua dan ketiga."
+            },
+            {
+                passage: "Air bersih sangat dibutuhkan oleh semua makhluk hidup. Manusia membutuhkan air bersih untuk minum, memasak, dan mandi. Hewan serta tumbuhan juga memerlukan air agar dapat tumbuh dengan baik.",
+                question: "Ide pokok dari paragraf tentang air bersih di atas adalah...",
+                options: [
+                    "Cara manusia memasak dan mandi setiap hari",
+                    "Manfaat air bersih bagi semua makhluk hidup",
+                    "Tumbuhan yang layu karena kekurangan air",
+                    "Jenis-jenis hewan yang hidup di dalam air"
+                ],
+                correctIndex: 1,
+                explanation: "Ide pokok diambil dari inti kalimat utama, yaitu manfaat atau pentingnya air bersih bagi semua makhluk hidup."
+            },
+            {
+                passage: "Setiap hari Jumat, siswa kelas 4 SD Merdeka membawa botol minum sendiri dari rumah. Mereka juga membawa kotak bekal makanan agar tidak menghasilkan sampah plastik. Dengan demikian, siswa kelas 4 SD Merdeka turut menjaga kebersihan lingkungan sekolah.",
+                question: "Letak kalimat utama pada paragraf tersebut berada di...",
+                options: [
+                    "Awal paragraf (deduktif)",
+                    "Tengah paragraf",
+                    "Akhir paragraf (induktif)",
+                    "Judul bacaan"
+                ],
+                correctIndex: 2,
+                explanation: "Kalimat terakhir diawali kata penghubung kesimpulan 'Dengan demikian,' sehingga letak kalimat utamanya ada di akhir paragraf (induktif)."
+            },
+            {
+                passage: "Batik merupakan salah satu warisan budaya Indonesia yang membanggakan. Setiap daerah di Indonesia memiliki motif batik yang khas, seperti batik Mega Mendung dari Cirebon dan batik Parang dari Yogyakarta. Banyak wisatawan mancanegara yang menyukai keindahan kain batik Indonesia.",
+                question: "Manakah yang termasuk kalimat penjelas pada paragraf di atas?",
+                options: [
+                    "Batik merupakan salah satu warisan budaya Indonesia yang membanggakan.",
+                    "Setiap daerah di Indonesia memiliki motif batik yang khas.",
+                    "Warisan budaya bangsa Indonesia.",
+                    "Keindahan kain batik warisan nenek moyang."
+                ],
+                correctIndex: 1,
+                explanation: "Kalimat kedua merinci contoh motif batik dari berbagai daerah untuk menjelaskan kalimat pertama."
+            },
+            {
+                passage: "Kucing peliharaan Nabila memiliki bulu yang sangat lembut dan bersih. Warna bulunya putih bersih dengan bintik cokelat di bagian telinga. Nabila rutin menyisir bulu kucingnya setiap sore agar tidak kusut.",
+                question: "Ide pokok yang paling tepat untuk paragraf di atas adalah...",
+                options: [
+                    "Nabila menyisir bulu kucing pada sore hari",
+                    "Bintik cokelat pada telinga kucing",
+                    "Keadaan bulu kucing peliharaan Nabila yang lembut dan bersih",
+                    "Makanan kesukaan kucing peliharaan Nabila"
+                ],
+                correctIndex: 2,
+                explanation: "Seluruh kalimat dalam paragraf membahas tentang kondisi bulu kucing peliharaan Nabila yang lembut dan bersih."
+            },
+            {
+                passage: "Membaca buku cerita memiliki banyak keuntungan bagi anak-anak. Melalui buku cerita, kosakata kita akan bertambah banyak. Selain itu, daya imajinasi dan kemampuan memahami bacaan juga semakin terlatih.",
+                question: "Pernyataan yang sesuai dengan kalimat utama paragraf di atas adalah...",
+                options: [
+                    "Anak-anak hanya boleh membaca buku cerita bergambar",
+                    "Membaca buku cerita memberikan banyak keuntungan bagi anak-anak",
+                    "Kosakata bertambah hanya dengan menonton televisi",
+                    "Buku cerita sangat mahal harganya di toko buku"
+                ],
+                correctIndex: 1,
+                explanation: "Kalimat utama terdapat di awal paragraf: 'Membaca buku cerita memiliki banyak keuntungan bagi anak-anak.'"
+            },
+            {
+                passage: "Gajah Sumatera memiliki tubuh yang sangat besar dan belalai yang panjang. Belalai tersebut digunakan gajah untuk mengambil makanan dan menyemprotkan air ke tubuhnya. Telinga gajah yang lebar juga membantu mendinginkan tubuhnya saat cuaca panas.",
+                question: "Tugas kalimat kedua dan ketiga pada paragraf di atas adalah sebagai...",
+                options: [
+                    "Kalimat utama",
+                    "Kalimat kesimpulan",
+                    "Kalimat penjelas",
+                    "Judul paragraf"
+                ],
+                correctIndex: 2,
+                explanation: "Kalimat kedua dan ketiga menjelaskan fungsi belalai dan telinga gajah secara rinci, sehingga berfungsi sebagai kalimat penjelas."
+            },
+            {
+                passage: "Sebelum menyeberang jalan raya, pejalan kaki harus menengok ke kanan dan ke kiri. Kita juga sebaiknya menyeberang melalui jembatan penyeberangan atau zebra cross. Jadi, mematuhi aturan lalu lintas sangat penting demi keselamatan diri sendiri.",
+                question: "Kata kunci yang menandakan kalimat utama berada di akhir paragraf tersebut adalah...",
+                options: [
+                    "Sebelum menyeberang",
+                    "Jembatan penyeberangan",
+                    "Jadi,",
+                    "Kanan dan ke kiri"
+                ],
+                correctIndex: 2,
+                explanation: "Kata 'Jadi,' merupakan kata penghubung penarik kesimpulan yang menandai kalimat utama di akhir paragraf."
+            },
+            {
+                passage: "Pasar tradisional di dekat rumahku selalu ramai dikunjungi pembeli pada pagi hari. Para pedagang menjual berbagai sayuran segar, buah-buahan, ikan, dan bumbu dapur. Harga barang-barang di pasar tradisional juga cukup terjangkau.",
+                question: "Ide pokok paragraf tersebut adalah...",
+                options: [
+                    "Suasana pasar tradisional yang selalu ramai pada pagi hari",
+                    "Jenis-jenis bumbu dapur yang dijual pedagang",
+                    "Cara menawar harga ikan di pasar tradisional",
+                    "Pasar tradisional tutup pada siang hari"
+                ],
+                correctIndex: 0,
+                explanation: "Kalimat utama berada di kalimat pertama yang menceritakan keramaian pasar tradisional pada pagi hari."
+            },
+            {
+                passage: "Perhatikan ciri-ciri kalimat dalam sebuah paragraf berikut ini!",
+                question: "Manakah pernyataan yang BENAR mengenai perbedaan kalimat utama dan kalimat penjelas?",
+                options: [
+                    "Kalimat utama selalu berada di tengah paragraf, sedangkan kalimat penjelas di awal",
+                    "Kalimat utama berisi inti pembicaraan paragraf, sedangkan kalimat penjelas berisi rincian atau contoh pendukung",
+                    "Dalam satu paragraf terdapat banyak kalimat utama dan hanya satu kalimat penjelas",
+                    "Kalimat penjelas tidak memiliki hubungan dengan kalimat utama"
+                ],
+                correctIndex: 1,
+                explanation: "Dalam satu paragraf terdapat satu kalimat utama sebagai inti gagasan, dan beberapa kalimat penjelas yang merinci gagasan tersebut."
+            }
+        ];
+
+        let studentName = "";
+        let currentQuizIdx = 0;
+        let userQuizAnswers = new Array(quizQuestions10.length).fill(null);
+
+        function startQuiz() {
+            playSound('click');
+            const inputEl = document.getElementById('student-name-input');
+            studentName = inputEl ? inputEl.value.trim() : "";
+
+            document.getElementById('quiz-intro-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            document.getElementById('quiz-progress-badge').classList.remove('hidden');
+
+            renderQuizNumberPills();
+            renderQuizQuestion();
+        }
+
+        function renderQuizNumberPills() {
+            const container = document.getElementById('quiz-number-pills');
+            container.innerHTML = quizQuestions10.map((_, idx) => {
+                const isCurrent = (idx === currentQuizIdx);
+                const isAnswered = (userQuizAnswers[idx] !== null);
+
+                let style = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-purple-50';
+                if (isCurrent) {
+                    style = 'bg-purple-600 text-white border-purple-800 shadow scale-105';
+                } else if (isAnswered) {
+                    style = 'bg-emerald-100 text-emerald-900 border-emerald-400';
+                }
+
+                return `
+                    <button onclick="jumpToQuizQuestion(${idx})" class="py-2 rounded-xl border-2 font-black text-xs sm:text-sm transition ${style}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const answeredCount = userQuizAnswers.filter(ans => ans !== null).length;
+            document.getElementById('quiz-answered-count').textContent = answeredCount;
+        }
+
+        function jumpToQuizQuestion(idx) {
+            playSound('click');
+            currentQuizIdx = idx;
+            document.getElementById('quiz-unanswered-warning').classList.add('hidden');
+            renderQuizNumberPills();
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions10[currentQuizIdx];
+            document.getElementById('quiz-current-num').textContent = currentQuizIdx + 1;
+            document.getElementById('quiz-passage').textContent = q.passage;
+            document.getElementById('quiz-question').textContent = `${currentQuizIdx + 1}. ${q.question}`;
+
+            const optionsWrap = document.getElementById('quiz-options');
+            optionsWrap.innerHTML = q.options.map((opt, idx) => {
+                const isSelected = (userQuizAnswers[currentQuizIdx] === idx);
+                const cardCls = isSelected
+                    ? 'bg-purple-600 border-purple-800 text-white shadow-md'
+                    : 'bg-white border-purple-200 hover:bg-purple-50 text-slate-800';
+                const badgeCls = isSelected
+                    ? 'bg-white text-purple-700'
+                    : 'bg-purple-100 text-purple-800';
+
+                return `
+                    <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center gap-3 ${cardCls}">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm flex-shrink-0 ${badgeCls}">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('btn-quiz-prev').disabled = (currentQuizIdx === 0);
+            document.getElementById('btn-quiz-next').disabled = (currentQuizIdx === quizQuestions10.length - 1);
+        }
+
+        function selectQuizOption(optIdx) {
+            playSound('click');
+            userQuizAnswers[currentQuizIdx] = optIdx;
+            document.getElementById('quiz-unanswered-warning').classList.add('hidden');
+            renderQuizNumberPills();
+            renderQuizQuestion();
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuizIdx > 0) {
+                playSound('click');
+                currentQuizIdx--;
+                renderQuizNumberPills();
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < quizQuestions10.length - 1) {
+                playSound('click');
+                currentQuizIdx++;
+                renderQuizNumberPills();
+                renderQuizQuestion();
+            }
+        }
+
+        function tryFinishQuiz() {
+            const unansweredCount = userQuizAnswers.filter(ans => ans === null).length;
+            if (unansweredCount > 0) {
+                playSound('wrong');
+                const warnBox = document.getElementById('quiz-unanswered-warning');
+                const warnTxt = document.getElementById('quiz-warning-text');
+                warnTxt.textContent = `⚠️ Masih ada ${unansweredCount} soal yang belum kamu jawab (berwarna abu-abu di atas).`;
+                warnBox.classList.remove('hidden');
+                return;
+            }
+            forceFinishQuiz();
+        }
+
+        function forceFinishQuiz() {
+            playSound('correct');
+            let correctCount = 0;
+            quizQuestions10.forEach((q, idx) => {
+                if (userQuizAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = quizQuestions10.length - correctCount;
+            const finalScore = correctCount * 10;
+
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            document.getElementById('quiz-progress-badge').classList.add('hidden');
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+
+            document.getElementById('result-score-value').textContent = finalScore;
+            document.getElementById('result-correct-count').textContent = correctCount;
+            document.getElementById('result-wrong-count').textContent = wrongCount;
+
+            const nameEl = document.getElementById('result-student-name');
+            nameEl.textContent = studentName
+                ? `Diberikan kepada: ${studentName}`
+                : 'Diberikan kepada: Detektif Bacaan Kelas 4 SD';
+
+            const emojiEl = document.getElementById('result-badge-emoji');
+            const rankEl = document.getElementById('result-rank-title');
+            const motEl = document.getElementById('result-motivation');
+
+            if (finalScore >= 90) {
+                emojiEl.textContent = '👑';
+                rankEl.textContent = 'Predikat: Detektif Utama!';
+                motEl.textContent = 'Luar biasa! Kamu sangat teliti menemukan kalimat utama, kalimat penjelas, dan ide pokok bacaan!';
+            } else if (finalScore >= 70) {
+                emojiEl.textContent = '🌟';
+                rankEl.textContent = 'Predikat: Detektif Hebat!';
+                motEl.textContent = 'Bagus sekali! Pemahamanmu sudah sangat baik. Yuk, periksa pembahasan di bawah agar makin sempurna!';
+            } else {
+                emojiEl.textContent = '💪';
+                rankEl.textContent = 'Predikat: Detektif Semangat!';
+                motEl.textContent = 'Terus berlatih ya! Pelajari pembahasan tiap nomor di bawah dan coba ulangi kuisnya untuk meraih nilai lebih tinggi!';
+            }
+
+            // Render Pembahasan Lengkap 10 Soal
+            const reviewList = document.getElementById('quiz-review-list');
+            reviewList.innerHTML = quizQuestions10.map((q, idx) => {
+                const userAns = userQuizAnswers[idx];
+                const isRight = (userAns === q.correctIndex);
+                const userText = (userAns !== null) ? q.options[userAns] : '(Tidak dijawab)';
+
+                return `
+                    <div class="p-4 rounded-2xl border-2 ${isRight ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="font-extrabold text-slate-800 text-sm sm:text-base">Soal ${idx + 1}: ${q.question}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-black flex-shrink-0 ${isRight ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                                ${isRight ? 'Benar (+10)' : 'Belum Tepat'}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mb-1">
+                            <strong>Jawabanmu:</strong> ${userText}
+                        </p>
+                        ${!isRight ? `<p class="text-xs sm:text-sm text-emerald-800 font-bold mb-1"><strong>Jawaban Benar:</strong> ${q.options[q.correctIndex]}</p>` : ''}
+                        <p class="text-xs sm:text-sm text-slate-600 bg-white/90 p-2.5 rounded-xl border border-slate-200 mt-2">
+                            💡 <strong>Pembahasan:</strong> ${q.explanation}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            currentQuizIdx = 0;
+            userQuizAnswers = new Array(quizQuestions10.length).fill(null);
+            document.getElementById('quiz-unanswered-warning').classList.add('hidden');
+
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            document.getElementById('quiz-progress-badge').classList.remove('hidden');
+
+            renderQuizNumberPills();
+            renderQuizQuestion();
+        }
+
+        // ---------------------------------------------------------
+        // INISIALISASI SAAT HALAMAN SIAP
+        // ---------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            goToSection('beranda');
+            renderLabPassageTabs();
+            updateLabToolButtons();
+            renderLabPassageContent();
+            renderMission1();
+            renderMission2();
+        });
+    </script>
+</body>
+</html>
