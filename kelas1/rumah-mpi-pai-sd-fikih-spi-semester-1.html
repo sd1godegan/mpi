@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Rumah MPI PAI SD — Fikih & SPI Semester 1</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #cbd5e1;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+      line-height: 1.55;
+    }
+
+    /* Bingkai Ponsel Potret */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Header Atas */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 60px;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.95);
+    }
+
+    .topbar-title-wrap {
+      min-width: 0;
+    }
+
+    .topbar-subtitle {
+      font-size: 11px;
+      opacity: 0.9;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .star-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Area Konten Utama */
+    .viewport {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      padding: 16px 16px 92px;
+    }
+
+    /* Hero Beranda */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      border-radius: 20px;
+      padding: 18px;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner svg.bg-pattern {
+      position: absolute;
+      right: -12px;
+      bottom: -16px;
+      width: 120px;
+      height: 120px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner h2 {
+      font-size: 18px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 13px;
+      opacity: 0.94;
+    }
+
+    /* Grid Pemilihan Kelas */
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grade-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .grade-card:active {
+      transform: scale(0.97);
+      border-color: var(--primary);
+    }
+
+    .grade-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grade-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .fase-a { background: #dcfce7; color: #166534; }
+    .fase-b { background: #e0f2fe; color: #075985; }
+    .fase-c { background: #fef3c7; color: #92400e; }
+
+    .grade-stars {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .grade-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .grade-topics {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .reset-wrap {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .btn-reset-link {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    /* Filter Pills Materi */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Kartu Materi */
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .elem-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .badge-fikih {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .badge-spi {
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    .btn-tts {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+    }
+
+    .btn-tts.speaking {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .study-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .study-card p {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .arabic-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .arabic-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      direction: rtl;
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+
+    .arabic-translit {
+      font-size: 12.5px;
+      font-style: italic;
+      color: #334155;
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .point-list li {
+      font-size: 13.5px;
+      color: #1e293b;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .point-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .wisdom-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .wisdom-box strong {
+      color: #92400e;
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Praktik / Gim Interaktif */
+    .game-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .game-tab-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .game-tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .game-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-instruction {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Tap-to-Order Slots & Pool */
+    .order-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .slot-row.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .slot-row.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .slot-row.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .slot-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .slot-text {
+      flex: 1;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slot-remove {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .pool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pool-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .pool-btn:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Tap-Sort Card */
+    .sort-progress {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sort-prompt-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sort-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-sort {
+      min-height: 54px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: none;
+      font-size: 12.5px;
+      line-height: 1.25;
+      word-break: break-word;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn-sort:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-sort-a { background: var(--primary); }
+    .btn-sort-b { background: var(--accent); }
+    .btn-sort:not(:disabled):active { transform: scale(0.97); }
+
+    /* Tombol Aksi Utama */
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .feedback-banner {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .fb-ok { background: var(--success-soft); color: var(--success); }
+    .fb-err { background: var(--danger-soft); color: var(--danger); }
+
+    /* Evaluasi / Kuis */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-question {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .result-card {
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    .result-score {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .breakdown-item {
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .breakdown-item strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Bilah Navigasi Bawah (Thumb Zone) */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px;
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Atas -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnBack" class="btn-icon hidden" aria-label="Kembali ke Menu Kelas" onclick="goHome()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="topbar-title-wrap">
+          <div id="topbarSub" class="topbar-subtitle">Kurikulum PAI SD • Sem. 1</div>
+          <div id="topbarTitle" class="topbar-title">Rumah MPI Fikih & SPI</div>
+        </div>
+      </div>
+      <div class="star-pill" title="Total Bintang Capaian">
+        <span>★</span>
+        <span id="totalStars">0/18</span>
+      </div>
+    </header>
+
+    <!-- Area Konten Utama -->
+    <main id="viewport" class="viewport"></main>
+
+    <!-- Bilah Navigasi Bawah -->
+    <nav id="bottomNav" class="bottom-nav hidden" aria-label="Navigasi Pembelajaran">
+      <button class="nav-item active" data-tab="materi" onclick="switchTab('materi')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Materi</span>
+      </button>
+      <button class="nav-item" data-tab="praktik" onclick="switchTab('praktik')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Praktik</span>
+      </button>
+      <button class="nav-item" data-tab="evaluasi" onclick="switchTab('evaluasi')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Evaluasi</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       BASIS DATA KURIKULUM TERINTEGRASI FIKIH & SPI SEMESTER 1 (KELAS I - VI)
+       Diselaraskan dengan SK Kakanwil Kemenag DIY No. 522 Tahun 2026 (CP 020/2026)
+       ========================================================================== */
+    const CURRICULUM = [
+      {
+        id: 1,
+        kelas: "Kelas I",
+        fase: "Fase A",
+        faseClass: "fase-a",
+        ringkasanTopik: "Syahadatain, Rukun Islam & Nabi Adam a.s.",
+        materi: [
+          {
+            elemen: "fikih",
+            judul: "Dua Kalimat Syahadat (Syahadatain)",
+            ringkas: "Syahadatain adalah dua kalimat persaksian yang menjadi tanda utama seseorang memeluk agama Islam. Syahadatain dibaca saat salat (tasyahud) dan dalam seruan azan.",
+            arab: "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ",
+            translit: "Asyhadu an lā ilāha illallāh, wa asyhadu anna Muḥammadar Rasūlullāh",
+            poin: [
+              "Syahadat Tauhid: 'Asyhadu an lā ilāha illallāh' artinya aku bersaksi bahwa tidak ada Tuhan selain Allah.",
+              "Syahadat Rasul: 'Wa asyhadu anna Muḥammadar Rasūlullāh' artinya dan aku bersaksi bahwa Nabi Muhammad adalah utusan Allah.",
+              "Penerapan sehari-hari: hanya berdoa dan memohon pertolongan kepada Allah Swt. serta meneladani sifat jujur dan santun Nabi Muhammad saw."
+            ],
+            hikmah: "Mengucapkan syahadatain meneguhkan hati untuk mencintai Allah Swt. dan Rasul-Nya dalam setiap perbuatan."
+          },
+          {
+            elemen: "fikih",
+            judul: "Lima Rukun Islam dalam Keseharian",
+            ringkas: "Rukun Islam adalah lima tiang utama ajaran agama Islam yang wajib diyakini dan diamalkan oleh setiap muslim secara berurutan.",
+            poin: [
+              "1. Mengucapkan dua kalimat syahadat sebagai dasar keimanan.",
+              "2. Mendirikan salat lima waktu sehari semalam dengan tertib.",
+              "3. Menunaikan zakat untuk menyucikan harta dan membantu fakir miskin.",
+              "4. Berpuasa pada bulan suci Ramadan dari terbit fajar hingga terbenam matahari.",
+              "5. Menunaikan ibadah haji ke Baitullah di Makkah bagi yang mampu."
+            ],
+            hikmah: "Rukun Islam melatih kedisiplinan beribadah kepada Allah Swt. sekaligus kepedulian kepada sesama manusia."
+          },
+          {
+            elemen: "spi",
+            judul: "Kisah Keteladanan Nabi Adam a.s.",
+            ringkas: "Nabi Adam a.s. adalah manusia pertama sekaligus nabi pertama yang diciptakan Allah Swt. dari tanah dan dianugerahi akal serta ilmu pengetahuan.",
+            arab: "رَبَّنَا ظَلَمْنَآ اَنْفُسَنَا وَاِنْ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُوْنَنَّ مِنَ الْخٰسِرِيْنَ",
+            translit: "Rabbanā ẓalamnā anfusanā wa in lam tagfir lanā wa tarḥamnā lanakūnanna minal-khāsirīn",
+            poin: [
+              "Allah Swt. memerintahkan malaikat bersujud penghormatan kepada Nabi Adam a.s., tetapi iblis menolak karena sombong merasa lebih mulia dari api.",
+              "Nabi Adam a.s. dan Hawa tinggal di surga dengan penuh kenikmatan, namun dilarang mendekati sebuah pohon terlarang (yang oleh iblis disebut pohon khuldi).",
+              "Karena terbujuk rayuan iblis, keduanya memakan buah terlarang tersebut sehingga Allah Swt. menurunkan mereka ke bumi.",
+              "Nabi Adam a.s. segera menyesal, mengakui kesalahannya, dan berdoa memohon ampunan hingga Allah Swt. menerima tobatnya."
+            ],
+            hikmah: "Keteladanan Nabi Adam a.s. adalah berani mengakui kesalahan, tidak menyalahkan orang lain, dan segera memohon ampun."
+          }
+        ],
+        praktik: [
+          {
+            tipe: "order",
+            label: "Gim 1: Fikih",
+            instruksi: "Ketuk pilihan di bawah secara berurutan untuk menyusun 5 Rukun Islam dari pertama hingga kelima!",
+            items: [
+              "Mengucapkan dua kalimat syahadat",
+              "Mendirikan salat lima waktu",
+              "Menunaikan zakat",
+              "Berpuasa pada bulan Ramadan",
+              "Menunaikan ibadah haji bagi yang mampu"
+            ]
+          },
+          {
+            tipe: "order",
+            label: "Gim 2: SPI",
+            instruksi: "Susun urutan peristiwa kisah Nabi Adam a.s. dari awal penciptaan hingga tobatnya diterima!",
+            items: [
+              "Allah Swt. menciptakan Nabi Adam a.s. dari tanah",
+              "Iblis menolak hormat kepada Nabi Adam karena sombong",
+              "Nabi Adam dan Hawa tergoda memakan buah terlarang di surga",
+              "Allah Swt. menurunkan Nabi Adam dan Hawa ke bumi",
+              "Nabi Adam bertobat dengan tulus dan diampuni Allah Swt."
+            ]
+          }
+        ],
+        evaluasi: [
+          {
+            elemen: "Fikih",
+            tanya: "Kalimat 'Asyhadu an lā ilāha illallāh' merupakan bunyi dari ....",
+            opsi: ["Syahadat Tauhid", "Syahadat Rasul", "Bacaan rukuk", "Doa berbuka puasa"],
+            benar: 0,
+            bahas: "Syahadat Tauhid berisi persaksian bahwa tidak ada Tuhan yang berhak disembah selain Allah Swt."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Rukun Islam yang kedua dan wajib dikerjakan lima kali sehari semalam adalah ....",
+            opsi: ["Zakat", "Puasa", "Salat", "Haji"],
+            benar: 2,
+            bahas: "Urutan Rukun Islam adalah syahadat, salat, zakat, puasa Ramadan, dan haji bagi yang mampu."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Ibadah Rukun Islam keempat yang dilaksanakan pada bulan suci Ramadan adalah ....",
+            opsi: ["Berpuasa", "Membayar zakat", "Pergi haji", "Membaca syahadat"],
+            benar: 0,
+            bahas: "Berpuasa di bulan Ramadan menempati urutan keempat dalam Rukun Islam."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Menunaikan ibadah haji ke Baitullah Makkah diwajibkan bagi umat Islam yang ....",
+            opsi: ["Masih anak-anak", "Mampu secara fisik dan biaya", "Tinggal di dekat masjid", "Sudah menghafal semua surah"],
+            benar: 1,
+            bahas: "Ibadah haji diwajibkan satu kali seumur hidup bagi muslim yang mampu (istitha'ah)."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Makhluk yang menolak perintah Allah Swt. untuk memberi hormat kepada Nabi Adam a.s. karena sifat sombong adalah ....",
+            opsi: ["Malaikat Jibril", "Iblis", "Malaikat Mikail", "Burung Hud-hud"],
+            benar: 1,
+            bahas: "Iblis merasa dirinya lebih mulia karena diciptakan dari api, sedangkan Nabi Adam dari tanah."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Sikap terpuji Nabi Adam a.s. setelah melanggar larangan di surga adalah ....",
+            opsi: ["Menyalahkan makhluk lain", "Segera bertobat dan memohon ampun", "Bersembunyi dari malaikat", "Berputus asa dari rahmat Allah"],
+            benar: 1,
+            bahas: "Nabi Adam a.s. segera mengakui kekhilafan dan memohon ampunan kepada Allah Swt."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Allah Swt. menciptakan manusia pertama kali dari bahan ....",
+            opsi: ["Cahaya", "Api", "Tanah", "Angin"],
+            benar: 2,
+            bahas: "Nabi Adam a.s. diciptakan Allah Swt. dari tanah dan dianugerahi akal serta ilmu pengetahuan."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Jika kita tidak sengaja melakukan kesalahan kepada teman di sekolah, sikap meneladani Nabi Adam a.s. adalah ....",
+            opsi: ["Diam saja agar tidak ketahuan", "Meminta maaf dengan tulus dan tidak mengulanginya", "Menyalahkan teman lain", "Pura-pura lupa"],
+            benar: 1,
+            bahas: "Meneladani Nabi Adam a.s. berarti berani mengakui kesalahan dan segera memperbaiki diri."
+          }
+        ]
+      },
+      {
+        id: 2,
+        kelas: "Kelas II",
+        fase: "Fase A",
+        faseClass: "fase-a",
+        ringkasanTopik: "Tata Cara Salat Fardu & Nabi Ibrahim–Ismail a.s.",
+        materi: [
+          {
+            elemen: "fikih",
+            judul: "Ketentuan Waktu dan Rakaat Salat Fardu",
+            ringkas: "Salat fardu adalah ibadah wajib lima waktu sehari semalam dengan total 17 rakaat yang dimulai dengan takbiratulihram dan diakhiri dengan salam.",
+            poin: [
+              "Subuh: 2 rakaat (waktu terbit fajar hingga sebelum matahari terbit).",
+              "Zuhur: 4 rakaat (waktu tengah hari setelah matahari condong ke barat).",
+              "Asar: 4 rakaat (waktu sore hari hingga menjelang matahari terbenam).",
+              "Magrib: 3 rakaat (setelah matahari terbenam hingga hilangnya mega merah).",
+              "Isya: 4 rakaat (setelah hilangnya mega merah hingga menjelang fajar)."
+            ],
+            hikmah: "Salat tepat waktu melatih kedisiplinan dan menjaga hubungan dekat dengan Allah Swt."
+          },
+          {
+            elemen: "fikih",
+            judul: "Urutan Gerakan Salat Fardu Secara Tertib",
+            ringkas: "Salat wajib dilaksanakan secara tertib (berurutan) dan tumakninah (tenang sejenak pada setiap gerakan).",
+            poin: [
+              "1. Berdiri tegak menghadap kiblat, lalu Takbiratulihram mengangkat kedua tangan sambil berniat di dalam hati.",
+              "2. Bersedekap membaca doa iftitah (sunah), Surah Al-Fatihah (rukun setiap rakaat), dan surah pendek (sunah pada rakaat ke-1 dan ke-2).",
+              "3. Rukuk dengan punggung rata dan tangan memegang lutut disertai tumakninah.",
+              "4. Iktidal (bangkit dari rukuk berdiri tegak) disertai tumakninah.",
+              "5. Sujud pertama dengan tujuh anggota sujud menempel lantai, duduk di antara dua sujud, lalu sujud kedua.",
+              "6. Duduk tasyahud awal pada rakaat kedua (untuk salat 3 dan 4 rakaat).",
+              "7. Duduk tasyahud akhir pada rakaat terakhir, membaca selawat Nabi, lalu salam menoleh ke kanan (rukun) dan ke kiri (sunah)."
+            ],
+            hikmah: "Tumakninah dan tertib membuat salat menjadi sah, khusyuk, dan menenangkan jiwa."
+          },
+          {
+            elemen: "spi",
+            judul: "Keteladanan Nabi Ibrahim a.s. dan Nabi Ismail a.s.",
+            ringkas: "Nabi Ibrahim a.s. dan putranya, Nabi Ismail a.s., adalah teladan keteguhan iman, kesabaran, dan ketaatan mutlak kepada perintah Allah Swt.",
+            poin: [
+              "Nabi Ibrahim a.s. mengajak kaumnya meninggalkan penyembahan berhala dan tetap teguh beriman meski dibakar Raja Namrud hingga Allah Swt. menyelamatkannya.",
+              "Atas perintah Allah, Nabi Ibrahim menempatkan Siti Hajar dan bayi Ismail di lembah tandus Makkah; saat Siti Hajar berlari antara Shafa dan Marwah mencari air, memancarlah mata air Zamzam.",
+              "Ketika menerima wahyu lewat mimpi untuk menyembelih putranya, Nabi Ismail a.s. menjawab dengan ikhlas agar ayahnya melaksanakan perintah Allah Swt.",
+              "Allah Swt. mengganti Nabi Ismail a.s. dengan seekor domba sembelihan, lalu keduanya bekerja sama meninggikan fondasi Ka'bah."
+            ],
+            hikmah: "Ketaatan kepada Allah Swt. dan bakti anak kepada orang tua selalu mendatangkan pertolongan dan kemuliaan."
+          }
+        ],
+        praktik: [
+          {
+            tipe: "order",
+            label: "Gim 1: Fikih",
+            instruksi: "Susun urutan gerakan salat fardu berikut secara tertib mulai dari awal salat hingga sujud kedua!",
+            items: [
+              "Takbiratulihram sambil berniat di dalam hati",
+              "Bersedekap membaca Surah Al-Fatihah",
+              "Rukuk dengan punggung rata",
+              "Iktidal bangkit berdiri tegak",
+              "Sujud pertama, duduk di antara dua sujud, lalu sujud kedua"
+            ]
+          },
+          {
+            tipe: "sort",
+            label: "Gim 2: SPI",
+            instruksi: "Kelompokkan peristiwa berikut sesuai tokoh teladannya: Nabi Ibrahim a.s. atau Nabi Ismail a.s.!",
+            catA: "Nabi Ibrahim a.s.",
+            catB: "Nabi Ismail a.s.",
+            cards: [
+              { text: "Mengajak kaumnya meninggalkan penyembahan berhala di Babilonia", ans: "A" },
+              { text: "Bayi yang kakinya menghentak tanah hingga memancar air Zamzam", ans: "B" },
+              { text: "Menerima wahyu lewat mimpi untuk mengurbankan putranya", ans: "A" },
+              { text: "Menjawab dengan ikhlas: 'Wahai Ayahku, kerjakanlah perintah Allah'", ans: "B" },
+              { text: "Diselamatkan Allah Swt. saat dibakar oleh Raja Namrud", ans: "A" },
+              { text: "Membantu ayahnya mengangkat batu saat membangun Ka'bah", ans: "B" }
+            ]
+          }
+        ],
+        evaluasi: [
+          {
+            elemen: "Fikih",
+            tanya: "Jumlah seluruh rakaat salat fardu dalam sehari semalam adalah ....",
+            opsi: ["15 rakaat", "17 rakaat", "19 rakaat", "20 rakaat"],
+            benar: 1,
+            bahas: "Subuh (2) + Zuhur (4) + Asar (4) + Magrib (3) + Isya (4) = 17 rakaat."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Gerakan bangkit dari rukuk dengan posisi berdiri tegak kembali disebut ....",
+            opsi: ["Sujud", "Iktidal", "Tasyahud", "Takbiratulihram"],
+            benar: 1,
+            bahas: "Iktidal adalah gerakan berdiri tegak setelah rukuk sebelum turun bersujud."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Sikap tenang sejenak pada setiap pergantian gerakan salat disebut ....",
+            opsi: ["Tumakninah", "Istikharah", "Tadarus", "Munajat"],
+            benar: 0,
+            bahas: "Tumakninah merupakan salah satu rukun salat agar gerakan tidak tergesa-gesa."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Salat fardu yang dikerjakan sebanyak 3 rakaat setelah matahari terbenam adalah ....",
+            opsi: ["Subuh", "Asar", "Magrib", "Isya"],
+            benar: 2,
+            bahas: "Salat Magrib berjumlah 3 rakaat dan dilaksanakan setelah terbenam matahari."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Mata air penuh berkah di dekat Ka'bah yang muncul pada masa kecil Nabi Ismail a.s. bernama ....",
+            opsi: ["Telaga Kautsar", "Air Zamzam", "Sungai Nil", "Mata air Salsabil"],
+            benar: 1,
+            bahas: "Air Zamzam memancar atas izin Allah Swt. saat Siti Hajar berusaha mencari air untuk Nabi Ismail a.s."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Sikap Nabi Ismail a.s. ketika mendengar perintah Allah Swt. melalui mimpi ayahnya adalah ....",
+            opsi: ["Menolak dengan keras", "Ikhlas dan patuh melaksanakan perintah Allah", "Meminta ditunda hingga dewasa", "Pergi meninggalkan ayahnya"],
+            benar: 1,
+            bahas: "Nabi Ismail a.s. menunjukkan ketaatan luar biasa kepada Allah Swt. dan bakti kepada orang tua."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Bangunan suci kiblat umat Islam di Makkah yang ditinggikan kembali fondasinya oleh Nabi Ibrahim a.s. dan Nabi Ismail a.s. adalah ....",
+            opsi: ["Masjidil Aqsa", "Ka'bah", "Masjid Nabawi", "Masjid Quba"],
+            benar: 1,
+            bahas: "Nabi Ibrahim a.s. dan Nabi Ismail a.s. bekerja sama meninggikan bangunan Ka'bah di Makkah."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Peristiwa kesediaan Nabi Ibrahim a.s. dan Nabi Ismail a.s. menjalankan perintah Allah diperingati umat Islam melalui ibadah ....",
+            opsi: ["Zakat fitrah", "Penyembelihan hewan kurban", "Puasa Syawal", "Salat Gerhana"],
+            benar: 1,
+            bahas: "Ibadah kurban pada Hari Raya Iduladha meneladani keikhlasan Nabi Ibrahim a.s. dan Nabi Ismail a.s."
+          }
+        ]
+      },
+      {
+        id: 3,
+        kelas: "Kelas III",
+        fase: "Fase B",
+        faseClass: "fase-b",
+        ringkasanTopik: "Azan & Ikamah serta Kelahiran Nabi Muhammad saw.",
+        materi: [
+          {
+            elemen: "fikih",
+            judul: "Ketentuan dan Urutan Lafal Azan",
+            ringkas: "Azan adalah seruan tanda telah masuknya waktu salat fardu yang dikumandangkan oleh seorang muazin dengan menghadap kiblat dan suara lantang.",
+            arab: "اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+            translit: "Aṣ-ṣalātu khairum minan-naūm (Tambahan khusus azan Subuh 2x)",
+            poin: [
+              "Urutan lafal azan: Takbir (4x lafal / 2x pasangan), Syahadat Tauhid (2x), Syahadat Rasul (2x), Hayya 'alas-salah (2x), Hayya 'alal-falah (2x), Takbir (2x), dan Tahlil (1x).",
+              "Khusus azan Subuh, setelah 'Hayya 'alal-falah' (2x) ditambahkan bacaan 'As-salatu khairum minan-naum' (2x) artinya salat itu lebih baik daripada tidur.",
+              "Adab mendengar azan: menghentikan kegiatan sejenak, menjawab lafal azan (saat Hayya 'alas-salah dan Hayya 'alal-falah dijawab 'La haula wa la quwwata illa billah'), serta membaca doa sesudah azan."
+            ],
+            hikmah: "Azan mengingatkan umat Islam untuk segera meninggalkan kesibukan dunia dan memenuhi panggilan salat."
+          },
+          {
+            elemen: "fikih",
+            judul: "Ketentuan dan Lafal Ikamah",
+            ringkas: "Ikamah adalah seruan yang menandakan bahwa salat berjamaah akan segera dimulai dan jemaah diminta berdiri meluruskan saf.",
+            arab: "قَدْ قَامَتِ الصَّلَاةُ ، قَدْ قَامَتِ الصَّلَاةُ",
+            translit: "Qad qāmatiṣ-ṣalāh (2x) — Jawaban: Aqāmahallāhu wa adāmahā",
+            poin: [
+              "Setiap lafal ikamah dibaca satu kali secara cepat dan tegas, kecuali lafal takbir (awal dan akhir) serta 'Qad qamatis-salah' yang dibaca dua kali.",
+              "Urutan ikamah: Takbir (2x), Syahadat Tauhid (1x), Syahadat Rasul (1x), Hayya 'alas-salah (1x), Hayya 'alal-falah (1x), Qad qamatis-salah (2x), Takbir (2x), Tahlil (1x).",
+              "Saat mendengar 'Qad qamatis-salah', jemaah menjawab 'Aqamahallahu wa adamaha' (Semoga Allah menegakkan dan mengekalkan salat ini)."
+            ],
+            hikmah: "Ikamah menertibkan barisan (saf) agar salat berjamaah berlangsung rapi, rapat, dan serentak."
+          },
+          {
+            elemen: "spi",
+            judul: "Kelahiran dan Masa Kecil Nabi Muhammad saw.",
+            ringkas: "Nabi Muhammad saw. lahir di Makkah pada hari Senin, 12 Rabiulawal Tahun Gajah, dalam keadaan yatim karena ayahnya (Abdullah) wafat sebelum beliau lahir.",
+            poin: [
+              "Dinamakan Tahun Gajah karena bertepatan dengan serangan pasukan bergajah pimpinan Raja Abrahah yang hendak merobohkan Ka'bah namun dihancurkan Allah melalui burung Ababil.",
+              "Bayi Muhammad disusui dan diasuh oleh Halimah as-Sa'diyah di perkampungan Bani Sa'ad yang berudara bersih dan berbahasa Arab fasih.",
+              "Pada usia 6 tahun, ibundanya (Siti Aminah) wafat di Abwa. Beliau kemudian diasuh kakeknya (Abdul Muthalib) hingga usia 8 tahun, lalu diasuh pamannya (Abu Thalib).",
+              "Sejak kecil beliau gemar membantu paman menggembala kambing, jujur, penyayang, dan tidak pernah mengikuti perbuatan buruk kaum jahiliah."
+            ],
+            hikmah: "Kemandirian, kesabaran menghadapi ujian sejak yatim piatu, dan kejujuran sejak kecil membentuk pribadi agung Rasulullah saw."
+          }
+        ],
+        praktik: [
+          {
+            tipe: "order",
+            label: "Gim 1: Fikih",
+            instruksi: "Susun urutan lafal azan berikut mulai dari awal hingga akhir secara tepat!",
+            items: [
+              "Allahu Akbar, Allahu Akbar (Takbir 4x / 2 pasangan)",
+              "Asyhadu an la ilaha illallah (2x)",
+              "Asyhadu anna Muhammadar Rasulullah (2x)",
+              "Hayya 'alas-salah (2x) dan Hayya 'alal-falah (2x)",
+              "Allahu Akbar, Allahu Akbar (2x), La ilaha illallah (1x)"
+            ]
+          },
+          {
+            tipe: "order",
+            label: "Gim 2: SPI",
+            instruksi: "Urutkan peristiwa kelahiran dan masa kecil Nabi Muhammad saw. secara kronologis!",
+            items: [
+              "Pasukan bergajah Abrahah gagal menghancurkan Ka'bah",
+              "Nabi Muhammad saw. lahir pada 12 Rabiulawal Tahun Gajah",
+              "Diasuh oleh Halimah as-Sa'diyah di desa Bani Sa'ad",
+              "Ibunda Siti Aminah wafat di Abwa saat usia beliau 6 tahun",
+              "Diasuh kakek Abdul Muthalib, lalu paman Abu Thalib"
+            ]
+          }
+        ],
+        evaluasi: [
+          {
+            elemen: "Fikih",
+            tanya: "Tambahan lafal khusus pada azan Subuh setelah 'Hayya 'alal-falah' adalah ....",
+            opsi: ["Qad qamatis-salah", "As-salatu khairum minan-naum", "Subhanallah walhamdulillah", "La haula wa la quwwata illa billah"],
+            benar: 1,
+            bahas: "'As-salatu khairum minan-naum' artinya salat itu lebih baik daripada tidur, dibaca dua kali pada azan Subuh."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Ketika muazin mengumandangkan 'Hayya 'alas-salah', pendengar azan disunahkan menjawab dengan bacaan ....",
+            opsi: ["Allahu Akbar", "La haula wa la quwwata illa billah", "Alhamdulillah", "Astaghfirullah"],
+            benar: 1,
+            bahas: "Lafal ajakan salat dan kemenangan dijawab dengan 'La haula wa la quwwata illa billah'."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Bacaan 'Qad qamatis-salah' sebanyak dua kali hanya terdapat pada lafal ....",
+            opsi: ["Azan Jumat", "Azan Subuh", "Ikamah", "Takbir hari raya"],
+            benar: 2,
+            bahas: "Ikamah menandakan salat segera didirikan dengan lafal 'Qad qamatis-salah' sebanyak dua kali."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Orang yang bertugas mengumandangkan azan dan ikamah di masjid disebut ....",
+            opsi: ["Imam", "Makmum", "Muazin", "Khatib"],
+            benar: 2,
+            bahas: "Muazin adalah sebutan bagi orang yang menyerukan azan."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Tahun kelahiran Nabi Muhammad saw. dikenal sebagai Tahun Gajah karena ....",
+            opsi: ["Banyak gajah dipelihara di Makkah", "Pasukan bergajah Raja Abrahah menyerang Ka'bah", "Nabi Muhammad menunggang gajah", "Penduduk Makkah berdagang gading gajah"],
+            benar: 1,
+            bahas: "Raja Abrahah dari Yaman memimpin pasukan bergajah untuk merobohkan Ka'bah, namun digagalkan Allah Swt."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Ibu susuan Nabi Muhammad saw. yang mengasuh beliau di perkampungan Bani Sa'ad adalah ....",
+            opsi: ["Siti Khadijah", "Halimah as-Sa'diyah", "Ummu Aiman", "Fatimah binti Asad"],
+            benar: 1,
+            bahas: "Halimah as-Sa'diyah menyusui dan merawat Nabi Muhammad saw. di pedesaan Bani Sa'ad."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Setelah kakeknya Abdul Muthalib wafat saat Nabi Muhammad berusia 8 tahun, pengasuhan beliau dilanjutkan oleh pamannya yang bernama ....",
+            opsi: ["Abu Lahab", "Abu Thalib", "Hamzah", "Abbas"],
+            benar: 1,
+            bahas: "Abu Thalib mengasuh dan melindungi Nabi Muhammad saw. dengan penuh kasih sayang sejak usia 8 tahun."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Pekerjaan yang ditekuni Nabi Muhammad saw. pada masa kecil untuk membantu meringankan beban pamannya adalah ....",
+            opsi: ["Membuat pedang", "Menggembala kambing", "Menjadi juru tulis", "Membangun perahu"],
+            benar: 1,
+            bahas: "Nabi Muhammad saw. menggembala kambing penduduk Makkah dengan penuh tanggung jawab dan kejujuran."
+          }
+        ]
+      },
+      {
+        id: 4,
+        kelas: "Kelas IV",
+        fase: "Fase B",
+        faseClass: "fase-b",
+        ringkasanTopik: "Tanda Balig (Taklif) & Dakwah Periode Makkah",
+        materi: [
+          {
+            elemen: "fikih",
+            judul: "Tanda-Tanda Balig Menurut Ilmu Fikih dan Biologi",
+            ringkas: "Balig secara bahasa berarti sampai. Menurut syariat, balig adalah kedewasaan seseorang yang menandai berlakunya kewajiban hukum agama (mukalaf).",
+            poin: [
+              "Tanda balig menurut ilmu fikih: (1) Mimpi basah (ihtilam) bagi anak laki-laki (dan dapat pula dialami perempuan), (2) Haid (menstruasi) bagi anak perempuan setelah usia minimal 9 tahun hijriah, atau (3) Mencapai usia sempurna 15 tahun hijriah jika belum mengalami keduanya.",
+              "Tanda perkembangan biologi/fisik: suara memberat, tumbuh jakun, dan bidang dada melebar pada laki-laki; pinggul membesar dan suara lebih lembut pada perempuan.",
+              "Jika mengalami mimpi basah atau selesai masa haid, seseorang berada dalam keadaan hadas besar sehingga wajib mandi wajib sebelum melaksanakan salat."
+            ],
+            hikmah: "Mengenali tanda balig membantu siswa menjaga kebersihan diri dan bersiap menjalankan tanggung jawab ibadah."
+          },
+          {
+            elemen: "fikih",
+            judul: "Kewajiban Taklif Setelah Memasuki Usia Balig",
+            ringkas: "Anak yang telah balig dan berakal sehat disebut mukalaf, artinya setiap amal perbuatannya mulai dicatat malaikat Raqib dan Atid serta dipertanggungjawabkan sendiri.",
+            poin: [
+              "Wajib mendirikan salat fardu lima waktu tanpa boleh ditinggalkan.",
+              "Wajib menjalankan puasa pada bulan Ramadan.",
+              "Wajib menutup aurat (laki-laki antara pusar hingga lutut; perempuan seluruh tubuh kecuali wajah dan telapak tangan).",
+              "Wajib menuntut ilmu, menjaga adab pergaulan dengan lawan jenis, dan berbakti kepada orang tua."
+            ],
+            hikmah: "Status mukalaf mendorong remaja muslim menjadi pribadi mandiri, berakhlak mulia, dan taat aturan agama."
+          },
+          {
+            elemen: "spi",
+            judul: "Wahyu Pertama dan Dakwah Nabi di Makkah",
+            ringkas: "Pada usia 40 tahun (17 Ramadan), Nabi Muhammad saw. menerima wahyu pertama di Gua Hira melalui Malaikat Jibril, yaitu Surah Al-'Alaq ayat 1–5.",
+            poin: [
+              "Dakwah sembunyi-sembunyi (sirriyah) selama ±3 tahun dimulai setelah turun QS. Al-Muddatstsir ayat 1–7: mengajak keluarga dan sahabat dekat. Orang pertama masuk Islam disebut As-Sabiqunal Awwalun (Siti Khadijah, Ali bin Abi Thalib, Zaid bin Haritsah, dan Abu Bakar as-Siddiq).",
+              "Dakwah terang-terangan (jahriyah) dimulai setelah turun QS. Al-Hijr ayat 94 dengan menyeru penduduk Makkah secara terbuka di Bukit Shafa.",
+              "Tantangan kaum kafir Quraisy: penghinaan, penyiksaan sahabat (seperti Bilal bin Rabah), hingga pemboikotan Bani Hasyim selama 3 tahun, namun Rasulullah saw. tetap berdakwah dengan sabar dan santun."
+            ],
+            hikmah: "Kesabaran, strategi bertahap, dan keteguhan memegang kebenaran menjadi kunci keberhasilan dakwah Rasulullah saw."
+          }
+        ],
+        praktik: [
+          {
+            tipe: "sort",
+            label: "Gim 1: Fikih",
+            instruksi: "Pilah pernyataan berikut apakah termasuk tanda balig menurut Ilmu Fikih atau tanda perkembangan Fisik/Biologi!",
+            catA: "Tanda Ilmu Fikih",
+            catB: "Tanda Fisik / Biologi",
+            cards: [
+              { text: "Mengalami mimpi basah (ihtilam)", ans: "A" },
+              { text: "Suara menjadi lebih berat dan tumbuh jakun", ans: "B" },
+              { text: "Mengalami haid (menstruasi) bagi anak perempuan", ans: "A" },
+              { text: "Pertumbuhan tinggi badan meningkat pesat", ans: "B" },
+              { text: "Mencapai usia genap 15 tahun berdasarkan kalender hijriah", ans: "A" },
+              { text: "Tumbuh rambut halus di area tertentu pada tubuh", ans: "B" }
+            ]
+          },
+          {
+            tipe: "sort",
+            label: "Gim 2: SPI",
+            instruksi: "Kelompokkan peristiwa berikut ke dalam tahap Dakwah Sembunyi-sembunyi atau Dakwah Terang-terangan di Makkah!",
+            catA: "Sembunyi-sembunyi",
+            catB: "Terang-terangan",
+            cards: [
+              { text: "Dilakukan selama kurang lebih 3 tahun kepada keluarga dan sahabat dekat", ans: "A" },
+              { text: "Rasulullah saw. mengumpulkan penduduk Makkah di Bukit Shafa", ans: "B" },
+              { text: "Berpusat secara rahasia di rumah sahabat Arqam bin Abil Arqam", ans: "A" },
+              { text: "Dimulai setelah turun perintah Allah dalam QS. Al-Hijr ayat 94", ans: "B" },
+              { text: "Lahirnya golongan pemeluk Islam pertama (As-Sabiqunal Awwalun)", ans: "A" },
+              { text: "Mendapat tantangan keras dan pemboikotan dari pemuka kafir Quraisy", ans: "B" }
+            ]
+          }
+        ],
+        evaluasi: [
+          {
+            elemen: "Fikih",
+            tanya: "Seseorang yang telah mencapai usia balig dan berakal sehat sehingga wajib menjalankan hukum syariat disebut ....",
+            opsi: ["Muazin", "Mukalaf", "Mustahik", "Muhajir"],
+            benar: 1,
+            bahas: "Mukalaf adalah muslim yang telah balig dan berakal sehat sehingga dibebani kewajiban syariat."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Apabila seorang anak laki-laki atau perempuan belum mengalami mimpi basah maupun haid, maka ia dinyatakan balig pada usia ....",
+            opsi: ["10 tahun masehi", "12 tahun hijriah", "15 tahun hijriah", "17 tahun masehi"],
+            benar: 2,
+            bahas: "Batas usia maksimal penetapan balig dalam ilmu fikih adalah 15 tahun hijriah."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Batas aurat laki-laki yang wajib ditutup setelah memasuki masa balig adalah ....",
+            opsi: ["Seluruh tubuh tanpa kecuali", "Antara pusar sampai lutut", "Dari leher sampai mata kaki", "Kepala dan kedua tangan"],
+            benar: 1,
+            bahas: "Aurat laki-laki dalam syariat Islam adalah bagian tubuh antara pusar hingga lutut."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Kewajiban bersuci yang harus dilakukan setelah selesai masa haid atau mengalami mimpi basah sebelum salat adalah ....",
+            opsi: ["Tayamum", "Mandi wajib", "Istinjak saja", "Mencuci wajah"],
+            benar: 1,
+            bahas: "Hadas besar akibat haid atau mimpi basah wajib disucikan dengan mandi wajib (mandi junub)."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Wahyu pertama yang diterima Nabi Muhammad saw. di Gua Hira adalah ....",
+            opsi: ["QS. Al-Fatihah ayat 1–7", "QS. Al-'Alaq ayat 1–5", "QS. Al-Ma'un ayat 1–7", "QS. Al-Kafirun ayat 1–6"],
+            benar: 1,
+            bahas: "QS. Al-'Alaq ayat 1–5 turun pada malam 17 Ramadan di Gua Hira sebagai wahyu pertama."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Golongan orang-orang yang pertama kali memeluk Islam pada masa dakwah sembunyi-sembunyi disebut ....",
+            opsi: ["Khulafaurasyidin", "As-Sabiqunal Awwalun", "Kaum Ansar", "Ashabul Kahfi"],
+            benar: 1,
+            bahas: "As-Sabiqunal Awwalun meliputi Siti Khadijah, Ali bin Abi Thalib, Zaid bin Haritsah, dan Abu Bakar as-Siddiq."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Tempat yang digunakan Rasulullah saw. dan para sahabat untuk belajar agama secara sembunyi-sembunyi di Makkah adalah rumah ....",
+            opsi: ["Abu Jahal", "Arqam bin Abil Arqam", "Umar bin Khattab", "Abu Sufyan"],
+            benar: 1,
+            bahas: "Darul Arqam (rumah Arqam bin Abil Arqam) menjadi pusat pembinaan iman secara rahasia."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Pesan utama yang terkandung dalam wahyu pertama (QS. Al-'Alaq ayat 1–5) bagi pelajar muslim adalah perintah untuk ....",
+            opsi: ["Berdagang ke negeri jauh", "Membaca dan menuntut ilmu dengan nama Allah", "Membangun benteng kota", "Mengumpulkan harta benda"],
+            benar: 1,
+            bahas: "Kata pertama wahyu adalah 'Iqra' (bacalah), menekankan tradisi literasi dan keilmuan."
+          }
+        ]
+      },
+      {
+        id: 5,
+        kelas: "Kelas V",
+        fase: "Fase C",
+        faseClass: "fase-c",
+        ringkasanTopik: "Puasa Wajib & Sunah serta Periode Madinah",
+        materi: [
+          {
+            elemen: "fikih",
+            judul: "Ketentuan Puasa Wajib Ramadan",
+            ringkas: "Puasa adalah menahan diri dari makan, minum, dan segala hal yang membatalkan mulai terbit fajar (Subuh) hingga terbenam matahari (Magrib) disertai niat.",
+            poin: [
+              "Syarat wajib puasa: beragama Islam, balig, berakal sehat, dan mampu (kuat) berpuasa. Syarat sah puasa: Islam, mumayyiz, suci dari haid/nifas, dan bukan pada hari yang diharamkan berpuasa.",
+              "Rukun puasa ada dua: (1) Niat pada malam hari sebelum fajar, dan (2) Menahan diri dari segala pembatal puasa sejak terbit fajar hingga terbenam matahari.",
+              "Hal yang membatalkan puasa: makan dan minum dengan sengaja, muntah dengan sengaja, keluar darah haid/nifas, dan hilang akal. (Makan/minum karena benar-benar lupa tidak membatalkan puasa).",
+              "Amalan sunah puasa: mengakhirkan makan sahur, menyegerakan berbuka saat Magrib tiba, tadarus Al-Qur'an, dan memperbanyak sedekah."
+            ],
+            hikmah: "Puasa Ramadan membentuk ketakwaan, melatih pengendalian diri, dan menumbuhkan empati kepada kaum duafa."
+          },
+          {
+            elemen: "fikih",
+            judul: "Macam-Macam Puasa Sunah",
+            ringkas: "Selain puasa wajib Ramadan, umat Islam dianjurkan mengerjakan puasa sunah untuk menambah pahala dan menyempurnakan ibadah.",
+            poin: [
+              "Puasa Senin dan Kamis: dikerjakan setiap pekan meneladani kebiasaan Rasulullah saw.",
+              "Puasa Syawal: dikerjakan selama 6 hari pada bulan Syawal setelah Idulfitri.",
+              "Puasa Arafah: dikerjakan pada tanggal 9 Zulhijah bagi umat Islam yang tidak sedang wukuf haji.",
+              "Puasa Asyura: dikerjakan pada tanggal 10 Muharam (dianjurkan disertai tanggal 9 Muharam/Tasu'a).",
+              "Puasa Ayyamul Bidh: dikerjakan setiap pertengahan bulan hijriah (tanggal 13, 14, dan 15)."
+            ],
+            hikmah: "Puasa sunah menjaga kesehatan jasmani serta memelihara kepekaan spiritual sepanjang tahun."
+          },
+          {
+            elemen: "spi",
+            judul: "Membangun Masyarakat Madani di Madinah",
+            ringkas: "Setibanya di Madinah (dahulu Yatsrib) setelah peristiwa hijrah, Nabi Muhammad saw. meletakkan fondasi masyarakat yang damai, adil, dan bersatu.",
+            poin: [
+              "Membangun Masjid Nabawi: difungsikan bukan hanya untuk salat berjamaah, tetapi juga pusat pendidikan, musyawarah umat, dan pelayanan sosial (Ahlus Suffah).",
+              "Mempersaudarakan kaum Muhajirin (pendatang dari Makkah) dan kaum Ansar (penduduk asli Madinah) atas dasar ukhuwah Islamiyah dan saling berbagi.",
+              "Menyusun Piagam Madinah: kesepakatan tertulis yang menjamin kebebasan beragama, keadilan hukum, dan kerja sama menjaga keamanan kota antara umat Islam dan penduduk non-muslim."
+            ],
+            hikmah: "Kerukunan dalam masyarakat majemuk terwujud melalui keadilan, musyawarah, dan penghormatan terhadap kesepakatan bersama."
+          }
+        ],
+        praktik: [
+          {
+            tipe: "sort",
+            label: "Gim 1: Fikih",
+            instruksi: "Pilah pernyataan berikut apakah termasuk Rukun/Sunah Puasa atau Hal yang Membatalkan Puasa!",
+            catA: "Rukun / Sunah Puasa",
+            catB: "Membatalkan Puasa",
+            cards: [
+              { text: "Berniat puasa pada malam hari sebelum terbit fajar", ans: "A" },
+              { text: "Makan atau minum dengan sengaja pada siang hari", ans: "B" },
+              { text: "Menyegerakan berbuka ketika waktu Magrib telah tiba", ans: "A" },
+              { text: "Memasukkan jari ke tenggorokan agar muntah dengan sengaja", ans: "B" },
+              { text: "Mengakhirkan makan sahur menjelang waktu Subuh", ans: "A" },
+              { text: "Datangnya haid pada perempuan di tengah hari saat berpuasa", ans: "B" }
+            ]
+          },
+          {
+            tipe: "order",
+            label: "Gim 2: SPI",
+            instruksi: "Susun tahapan strategis Nabi Muhammad saw. dalam membangun peradaban di Madinah!",
+            items: [
+              "Singgah di Quba dan mendirikan Masjid Quba sebagai masjid pertama",
+              "Tiba di Madinah dan membangun Masjid Nabawi secara gotong royong",
+              "Mempersaudarakan kaum Muhajirin dan kaum Ansar",
+              "Menyusun Piagam Madinah untuk kerukunan seluruh warga",
+              "Menjadikan Madinah pusat dakwah Islam yang damai dan bermartabat"
+            ]
+          }
+        ],
+        evaluasi: [
+          {
+            elemen: "Fikih",
+            tanya: "Dua hal yang menjadi rukun puasa Ramadan adalah ....",
+            opsi: ["Sahur dan berbuka", "Niat dan menahan diri dari pembatal puasa", "Tadarus dan iktikaf", "Zakat fitrah dan salat Tarawih"],
+            benar: 1,
+            bahas: "Rukun puasa terdiri dari niat pada malam hari dan menahan diri dari segala pembatal sejak fajar hingga magrib."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Puasa sunah yang dilaksanakan pada tanggal 9 Zulhijah bagi kaum muslimin yang tidak menunaikan haji adalah puasa ....",
+            opsi: ["Asyura", "Syawal", "Arafah", "Ayyamul Bidh"],
+            benar: 2,
+            bahas: "Puasa Arafah dilaksanakan pada 9 Zulhijah bertepatan dengan jemaah haji wukuf di Padang Arafah."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Apabila seseorang yang sedang berpuasa tidak sengaja makan atau minum karena lupa, maka hukum puasanya adalah ....",
+            opsi: ["Batal dan wajib diganti", "Tetap sah dan dilanjutkan", "Makruh sehingga harus berbuka", "Harus membayar fidyah"],
+            benar: 1,
+            bahas: "Makan atau minum karena benar-benar lupa tidak membatalkan puasa; ia cukup menghentikannya dan melanjutkan puasa."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Puasa sunah Ayyamul Bidh dilaksanakan setiap bulan hijriah pada tanggal ....",
+            opsi: ["1, 2, dan 3", "9 dan 10", "13, 14, dan 15", "27, 28, dan 29"],
+            benar: 2,
+            bahas: "Ayyamul Bidh berarti hari-hari cerah (purnama) pada tanggal 13, 14, dan 15 bulan hijriah."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Penduduk asli Madinah yang menyambut, melindungi, dan membantu kaum muslimin dari Makkah disebut kaum ....",
+            opsi: ["Muhajirin", "Ansar", "Quraisy", "Badui"],
+            benar: 1,
+            bahas: "Kaum Ansar (penolong) adalah penduduk Madinah yang menyambut hangat kedatangan Rasulullah saw. dan kaum Muhajirin."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Kesepakatan tertulis yang dibuat Nabi Muhammad saw. untuk mengatur hak, kewajiban, dan kerukunan warga Madinah yang beragam adalah ....",
+            opsi: ["Perjanjian Hudaibiyah", "Piagam Madinah", "Baiat Aqabah", "Deklarasi Makkah"],
+            benar: 1,
+            bahas: "Piagam Madinah (Shahifah Madinah) menjamin toleransi beragama dan keadilan hukum bagi seluruh warga Madinah."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Selain tempat salat berjamaah, Masjid Nabawi pada masa Rasulullah saw. juga berfungsi sebagai ....",
+            opsi: ["Pasar perdagangan hewan", "Pusat pendidikan, musyawarah, dan kegiatan sosial", "Istana kerajaan yang megah", "Gudang penyimpanan senjata"],
+            benar: 1,
+            bahas: "Masjid Nabawi menjadi pusat pembinaan ilmu, musyawarah umat, dan pelayanan sosial bagi fakir miskin (Ahlus Suffah)."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Sikap warga sekolah yang mencerminkan keteladanan persaudaraan kaum Muhajirin dan Ansar adalah ....",
+            opsi: ["Hanya berteman dengan teman satu daerah", "Membantu siswa pindahan beradaptasi dan berbagi dengan tulus", "Membentuk kelompok eksklusif di kelas", "Mengejek perbedaan logat teman"],
+            benar: 1,
+            bahas: "Persaudaraan Muhajirin dan Ansar mengajarkan solidaritas, empati, dan saling menolong tanpa membedakan asal-usul."
+          }
+        ]
+      },
+      {
+        id: 6,
+        kelas: "Kelas VI",
+        fase: "Fase C",
+        faseClass: "fase-c",
+        ringkasanTopik: "Makanan-Minuman Halal & Khulafaurasyidin (Abu Bakar–Umar)",
+        materi: [
+          {
+            elemen: "fikih",
+            judul: "Kriteria Makanan dan Minuman Halalan Thayyiban",
+            ringkas: "Islam memerintahkan umatnya mengonsumsi makanan dan minuman yang halal (dibolehkan syariat) lagi thayyib (baik, bersih, bergizi, dan menyehatkan).",
+            poin: [
+              "Tiga syarat kehalalan: (1) Halal zatnya (bukan benda najis/haram), (2) Halal cara memperolehnya (bukan hasil mencuri, menipu, atau korupsi), dan (3) Halal cara mengolahnya (tidak tercampur bahan haram).",
+              "Contoh makanan dan minuman yang diharamkan dalam Al-Qur'an: bangkai (kecuali bangkai ikan dan belalang), darah yang mengalir (kecuali hati dan limpa), daging babi, hewan yang disembelih tanpa menyebut nama Allah, dan minuman memabukkan (khamr).",
+              "Penerapan sehari-hari: memilih jajanan yang bersih, berlogo Halal resmi, serta memeriksa komposisi dan tanggal kedaluwarsa kemasan."
+            ],
+            hikmah: "Makanan halalan thayyiban menyehatkan tubuh, menjernihkan pikiran, dan menjadi sebab terkabulnya doa."
+          },
+          {
+            elemen: "spi",
+            judul: "Keteladanan Khalifah Abu Bakar as-Siddiq r.a.",
+            ringkas: "Abu Bakar as-Siddiq adalah sahabat terdekat Rasulullah saw. sekaligus khalifah pertama dalam Khulafaurasyidin (memerintah tahun 11–13 H / 632–634 M).",
+            poin: [
+              "Mendapat gelar As-Siddiq (yang membenarkan) karena langsung membenarkan peristiwa Isra Mikraj tanpa ragu sedikit pun.",
+              "Ketegasan menjaga kemurnian agama: menumpas kemunculan nabi-nabi palsu dan menertibkan kelompok yang enggan membayar zakat.",
+              "Jasa besar bagi Al-Qur'an: atas usulan Umar bin Khattab, beliau memerintahkan Zaid bin Tsabit mengumpulkan lembaran ayat Al-Qur'an menjadi satu mushaf setelah banyak penghafal gugur di Perang Yamamah."
+            ],
+            hikmah: "Kelembutan hati yang berpadu dengan ketegasan prinsip menjaga keutuhan umat dan kemurnian Al-Qur'an."
+          },
+          {
+            elemen: "spi",
+            judul: "Keteladanan Khalifah Umar bin Khattab r.a.",
+            ringkas: "Umar bin Khattab adalah khalifah kedua (memerintah tahun 13–23 H / 634–644 M) yang terkenal cerdas, pemberani, adil, dan sangat peduli kepada rakyat kecil.",
+            poin: [
+              "Mendapat gelar Al-Faruq karena ketegasannya membedakan antara yang hak (benar) dan yang batil (salah).",
+              "Menetapkan awal tahun Kalender Hijriah yang dihitung mulai peristiwa hijrah Rasulullah saw. ke Madinah.",
+              "Menata administrasi pemerintahan, membentuk lembaga Baitulmal (kas negara untuk kesejahteraan rakyat), serta rutin meronda malam hingga memanggul sendiri bahan makanan bagi warga yang kelaparan."
+            ],
+            hikmah: "Pemimpin sejati mendahulukan keadilan hukum, amanah dalam mengelola harta publik, dan melayani rakyat dengan tulus."
+          }
+        ],
+        praktik: [
+          {
+            tipe: "sort",
+            label: "Gim 1: Fikih",
+            instruksi: "Pilah makanan/minuman berikut ke dalam kategori Halal Thayyib atau Haram dikonsumsi!",
+            catA: "Halal Thayyib",
+            catB: "Haram Dikonsumsi",
+            cards: [
+              { text: "Daging ayam yang disembelih dengan membaca Basmalah", ans: "A" },
+              { text: "Minuman keras atau cairan yang memabukkan (khamr)", ans: "B" },
+              { text: "Ikan laut segar dan belalang yang telah mati", ans: "A" },
+              { text: "Buah mangga segar yang diambil tanpa izin dari kebun tetangga", ans: "B" },
+              { text: "Roti kemasan berlogo Halal resmi dan belum kedaluwarsa", ans: "A" },
+              { text: "Daging bangkai hewan darat yang mati tertabrak tanpa disembelih", ans: "B" }
+            ]
+          },
+          {
+            tipe: "sort",
+            label: "Gim 2: SPI",
+            instruksi: "Kelompokkan gelar dan jasa besar berikut sesuai khalifahnya: Abu Bakar as-Siddiq atau Umar bin Khattab!",
+            catA: "Abu Bakar as-Siddiq",
+            catB: "Umar bin Khattab",
+            cards: [
+              { text: "Diberi gelar As-Siddiq karena membenarkan peristiwa Isra Mikraj", ans: "A" },
+              { text: "Diberi gelar Al-Faruq karena tegas membedakan hak dan batil", ans: "B" },
+              { text: "Memerintahkan pengumpulan mushaf Al-Qur'an melalui Zaid bin Tsabit", ans: "A" },
+              { text: "Menetapkan permulaan sistem penanggalan Kalender Hijriah", ans: "B" },
+              { text: "Menumpas munculnya nabi-nabi palsu di awal masa kekhalifahan", ans: "A" },
+              { text: "Menata lembaga keuangan negara Baitulmal dan rutin meronda malam", ans: "B" }
+            ]
+          }
+        ],
+        evaluasi: [
+          {
+            elemen: "Fikih",
+            tanya: "Semua bangkai hewan diharamkan untuk dimakan, kecuali dua jenis bangkai yang dihalalkan syariat yaitu ....",
+            opsi: ["Ayam dan kelinci", "Ikan dan belalang", "Kambing dan rusa", "Burung merpati dan bebek"],
+            benar: 1,
+            bahas: "Berdasarkan hadis Nabi saw., dua bangkai yang dihalalkan adalah bangkai ikan dan bangkai belalang."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Seseorang membeli kue yang bahannya halal menggunakan uang hasil mencuri. Hukum mengonsumsi kue tersebut adalah ....",
+            opsi: ["Halal karena bahannya bergizi", "Haram karena cara memperolehnya batil", "Makruh jika dimakan sendirian", "Mubah selama tidak diketahui orang lain"],
+            benar: 1,
+            bahas: "Makanan harus memenuhi tiga syarat kehalalan: halal zatnya, halal cara memperolehnya, dan halal cara mengolahnya."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Istilah 'halalan thayyiban' dalam Al-Qur'an mengandung arti makanan yang ....",
+            opsi: ["Mahal harganya dan mewah", "Halal menurut syariat serta baik bagi kesehatan", "Cepat saji dan banyak rasanya", "Berasal dari luar negeri"],
+            benar: 1,
+            bahas: "Thayyib berarti baik, bersih, aman, bergizi, dan tidak membahayakan kesehatan tubuh."
+          },
+          {
+            elemen: "Fikih",
+            tanya: "Langkah bijak siswa saat membeli jajanan kemasan di toko adalah ....",
+            opsi: ["Memilih bungkus yang paling mencolok", "Memeriksa label Halal dan tanggal kedaluwarsa", "Membeli tanpa melihat komposisi", "Mengikuti teman tanpa bertanya"],
+            benar: 1,
+            bahas: "Memeriksa label Halal resmi dan tanggal kedaluwarsa menjamin aspek halal dan thayyib."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Sahabat yang dipercaya Khalifah Abu Bakar as-Siddiq untuk memimpin pengumpulan tulisan ayat-ayat Al-Qur'an menjadi mushaf adalah ....",
+            opsi: ["Bilal bin Rabah", "Zaid bin Tsabit", "Khalid bin Walid", "Salman al-Farisi"],
+            benar: 1,
+            bahas: "Zaid bin Tsabit adalah penulis wahyu pada masa Nabi yang ditunjuk menghimpun mushaf Al-Qur'an."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Gelar 'Al-Faruq' diberikan kepada Khalifah Umar bin Khattab karena beliau memiliki sifat ....",
+            opsi: ["Sangat pandai berdagang", "Tegas memisahkan antara kebenaran dan kebatilan", "Gemar menulis syair Arab", "Sangat pendiam di hadapan umum"],
+            benar: 1,
+            bahas: "Al-Faruq berarti pembeda antara yang hak dan yang batil."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Penetapan awal tahun Kalender Hijriah pada masa Khalifah Umar bin Khattab didasarkan pada peristiwa ....",
+            opsi: ["Kelahiran Nabi Muhammad saw.", "Turunnya wahyu pertama di Gua Hira", "Hijrah Nabi Muhammad saw. dari Makkah ke Madinah", "Peristiwa Fathu Makkah"],
+            benar: 2,
+            bahas: "Umar bin Khattab menetapkan peristiwa hijrah ke Madinah sebagai tonggak awal tahun 1 Hijriah."
+          },
+          {
+            elemen: "SPI",
+            tanya: "Sikap ketua kelas yang meneladani kepemimpinan Khalifah Umar bin Khattab r.a. adalah ....",
+            opsi: ["Membela teman dekat meskipun bersalah", "Berlaku adil kepada seluruh teman tanpa membeda-bedakan", "Menggunakan kas kelas untuk keperluan pribadi", "Membiarkan teman yang kesulitan belajar"],
+            benar: 1,
+            bahas: "Keteladanan utama Umar bin Khattab adalah keadilan hukum, amanah mengelola kas umum, dan kepedulian sosial."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       MANAJEMEN STATE & PENYIMPANAN LOKAL
+       ========================================================================== */
+    const STORAGE_KEY = "mpi_pai_sd_sem1_v2";
+    let appState = {
+      gradeId: null,
+      tab: "materi",
+      filter: "all",
+      activeGameIdx: 0,
+      progress: loadProgress()
+    };
+
+    // State sementara sesi gim, materi, & evaluasi
+    let currentRenderedMateri = [];
+    let sortTimer = null;
+    let speakTimer = null;
+    let orderState = { selected: [], pool: [], checked: false, isCorrect: false };
+    let sortState = { idx: 0, score: 0, feedback: null, done: false };
+    let quizState = { questions: [], idx: 0, answered: false, chosen: null, scoreFikih: 0, scoreSpi: 0, done: false };
+
+    function loadProgress() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.progress));
+      } catch {}
+      updateTotalStarsBadge();
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Atur ulang seluruh capaian bintang dari Kelas I sampai Kelas VI?")) return;
+      appState.progress = {};
+      saveProgress();
+      renderHome();
+    }
+
+    function getGradeStars(gradeId) {
+      const p = appState.progress[gradeId] || {};
+      return (p.g0 ? 1 : 0) + (p.g1 ? 1 : 0) + (p.quiz ? 1 : 0);
+    }
+
+    function updateTotalStarsBadge() {
+      let total = 0;
+      CURRICULUM.forEach(g => { total += getGradeStars(g.id); });
+      document.getElementById("totalStars").textContent = `${total}/18`;
+    }
+
+    function scrollTopViewport() {
+      const vp = document.getElementById("viewport");
+      if (vp) vp.scrollTop = 0;
+    }
+
+    /* ==========================================================================
+       WEB SPEECH API (PEMBACA TEKS RAMAH ANAK & ANTI-STUCK ANDROID)
+       ========================================================================== */
+    let speakingIndex = null;
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function toggleSpeak(idx) {
+      if (!("speechSynthesis" in window)) {
+        alert("Peramban di perangkat ini belum mendukung fitur baca suara otomatis.");
+        return;
+      }
+      clearTimeout(speakTimer);
+      window.speechSynthesis.cancel();
+
+      if (speakingIndex === idx) {
+        speakingIndex = null;
+        renderMateri();
+        return;
+      }
+      const m = currentRenderedMateri[idx];
+      if (!m) return;
+
+      const translitPart = m.translit ? `${m.translit}. ` : "";
+      const fullText = `${m.judul}. ${m.ringkas} ${translitPart}${m.poin.join(" ")} Hikmah: ${m.hikmah}`;
+
+      speakingIndex = idx;
+      renderMateri();
+
+      speakTimer = setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(fullText);
+        utter.lang = "id-ID";
+        utter.rate = 0.95;
+
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("id"));
+        if (idVoice) utter.voice = idVoice;
+
+        const resetBtn = () => {
+          speakingIndex = null;
+          if (appState.gradeId && appState.tab === "materi") renderMateri();
+        };
+        utter.onend = resetBtn;
+        utter.onerror = resetBtn;
+        window.speechSynthesis.speak(utter);
+      }, 60);
+    }
+
+    function stopSpeech() {
+      clearTimeout(speakTimer);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      speakingIndex = null;
+    }
+
+    /* ==========================================================================
+       NAVIGASI ANTAR LAYAR & TAB
+       ========================================================================== */
+    function goHome() {
+      stopSpeech();
+      clearTimeout(sortTimer);
+      appState.gradeId = null;
+      document.getElementById("btnBack").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("topbarSub").textContent = "Kurikulum PAI SD • Sem. 1";
+      document.getElementById("topbarTitle").textContent = "Rumah MPI Fikih & SPI";
+      scrollTopViewport();
+      renderHome();
+    }
+
+    function openGrade(id) {
+      stopSpeech();
+      clearTimeout(sortTimer);
+      appState.gradeId = id;
+      appState.tab = "materi";
+      appState.filter = "all";
+      appState.activeGameIdx = 0;
+
+      const g = CURRICULUM.find(item => item.id === id);
+      document.getElementById("btnBack").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      document.getElementById("topbarSub").textContent = `${g.fase} • Semester 1`;
+      document.getElementById("topbarTitle").textContent = `${g.kelas} — Fikih & SPI`;
+
+      updateBottomNavUI();
+      scrollTopViewport();
+      renderMateri();
+    }
+
+    function switchTab(tabName) {
+      stopSpeech();
+      clearTimeout(sortTimer);
+      appState.tab = tabName;
+      updateBottomNavUI();
+      scrollTopViewport();
+
+      if (tabName === "materi") {
+        renderMateri();
+      } else if (tabName === "praktik") {
+        initGame(appState.activeGameIdx);
+      } else if (tabName === "evaluasi") {
+        initQuiz();
+      }
+    }
+
+    function updateBottomNavUI() {
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === appState.tab);
+      });
+    }
+
+    /* ==========================================================================
+       RENDER BERANDA (MENU KELAS I - VI)
+       ========================================================================== */
+    function renderHome() {
+      const vp = document.getElementById("viewport");
+      const cardsHtml = CURRICULUM.map(g => {
+        const stars = getGradeStars(g.id);
+        return `
+          <button class="grade-card" onclick="openGrade(${g.id})">
+            <div class="grade-top">
+              <div class="grade-icon ${g.faseClass}">${g.id}</div>
+              <div class="grade-stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+            </div>
+            <div>
+              <div class="grade-name">${g.kelas} (${g.fase})</div>
+              <div class="grade-topics">${g.ringkasanTopik}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      vp.innerHTML = `
+        <section class="hero-banner">
+          <svg class="bg-pattern" viewBox="0 0 100 100" fill="none">
+            <polygon points="50,5 63,37 95,50 63,63 50,95 37,63 5,50 37,37" stroke="white" stroke-width="4"/>
+            <circle cx="50" cy="50" r="18" stroke="white" stroke-width="4"/>
+          </svg>
+          <span class="hero-badge">SD Negeri 1 Godegan • Mode Ponsel</span>
+          <h2>MPI Terintegrasi Fikih & SPI</h2>
+          <p>Belajar interaktif Semester 1 sesuai CP 020/2026: baca materi bersuara, mainkan simulasi, dan raih bintang evaluasi.</p>
+        </section>
+
+        <div class="section-label">
+          <span>Pilih Jenjang Kelas (Semester 1)</span>
+          <span>6 Modul</span>
+        </div>
+
+        <div class="grade-grid">${cardsHtml}</div>
+
+        <div class="reset-wrap">
+          <button class="btn-reset-link" onclick="resetAllProgress()">Atur Ulang Progres Bintang</button>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER TAB 1: MATERI TERINTEGRASI
+       ========================================================================== */
+    function setFilter(f) {
+      stopSpeech();
+      appState.filter = f;
+      renderMateri();
+    }
+
+    function renderMateri() {
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      currentRenderedMateri = g.materi.filter(m => appState.filter === "all" || m.elemen === appState.filter);
+
+      const cardsHtml = currentRenderedMateri.map((m, idx) => {
+        const isSpeaking = speakingIndex === idx;
+        const arabicBlock = m.arab ? `
+          <div class="arabic-box">
+            <div class="arabic-text" lang="ar">${m.arab}</div>
+            ${m.translit ? `<div class="arabic-translit">${m.translit}</div>` : ""}
+          </div>
+        ` : "";
+
+        return `
+          <article class="study-card">
+            <div class="card-header-row">
+              <span class="elem-badge ${m.elemen === "fikih" ? "badge-fikih" : "badge-spi"}">
+                ${m.elemen === "fikih" ? "📘 Elemen Fikih" : "🕌 Elemen SPI"}
+              </span>
+              <button class="btn-tts ${isSpeaking ? "speaking" : ""}" onclick="toggleSpeak(${idx})">
+                ${isSpeaking ? "⏹ Berhenti" : "🔊 Dengarkan"}
+              </button>
+            </div>
+            <h3>${m.judul}</h3>
+            <p>${m.ringkas}</p>
+            ${arabicBlock}
+            <ul class="point-list">
+              ${m.poin.map(p => `<li>${p}</li>`).join("")}
+            </ul>
+            <div class="wisdom-box">
+              <strong>💡 Inti Hikmah & Keteladanan</strong>
+              ${m.hikmah}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("viewport").innerHTML = `
+        <div class="filter-row">
+          <button class="filter-pill ${appState.filter === "all" ? "active" : ""}" onclick="setFilter('all')">Semua Materi (${g.materi.length})</button>
+          <button class="filter-pill ${appState.filter === "fikih" ? "active" : ""}" onclick="setFilter('fikih')">📘 Fikih</button>
+          <button class="filter-pill ${appState.filter === "spi" ? "active" : ""}" onclick="setFilter('spi')">🕌 Sejarah (SPI)</button>
+        </div>
+        ${cardsHtml}
+        <button class="btn-primary" onclick="switchTab('praktik')">Lanjut ke Simulasi Praktik →</button>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER TAB 2: PRAKTIK INTERAKTIF (TAP-TO-ORDER & TAP-SORT)
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initGame(gameIdx) {
+      clearTimeout(sortTimer);
+      appState.activeGameIdx = gameIdx;
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      const game = g.praktik[gameIdx];
+
+      if (game.tipe === "order") {
+        let shuffled = shuffleArray(game.items);
+        if (shuffled.every((v, i) => v === game.items[i])) shuffled.reverse();
+        orderState = { selected: [], pool: shuffled, checked: false, isCorrect: false };
+      } else {
+        sortState = { idx: 0, score: 0, feedback: null, done: false };
+      }
+      scrollTopViewport();
+      renderPraktik();
+    }
+
+    function selectPoolItem(poolIdx) {
+      if (orderState.checked && orderState.isCorrect) return;
+      orderState.checked = false;
+      const item = orderState.pool.splice(poolIdx, 1)[0];
+      orderState.selected.push(item);
+      renderPraktik();
+    }
+
+    function unselectSlotItem(slotIdx) {
+      if (orderState.checked && orderState.isCorrect) return;
+      orderState.checked = false;
+      const item = orderState.selected.splice(slotIdx, 1)[0];
+      orderState.pool.push(item);
+      renderPraktik();
+    }
+
+    function checkOrderGame() {
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      const game = g.praktik[appState.activeGameIdx];
+      const allRight = orderState.selected.every((val, i) => val === game.items[i]);
+      orderState.checked = true;
+      orderState.isCorrect = allRight;
+
+      if (allRight) {
+        if (!appState.progress[g.id]) appState.progress[g.id] = {};
+        appState.progress[g.id][`g${appState.activeGameIdx}`] = true;
+        saveProgress();
+      }
+      renderPraktik();
+    }
+
+    function handleSortChoice(choice) {
+      if (sortState.feedback) return;
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      const game = g.praktik[appState.activeGameIdx];
+      const currentCard = game.cards[sortState.idx];
+      const ok = currentCard.ans === choice;
+
+      if (ok) sortState.score++;
+      const labelBenar = currentCard.ans === "A" ? game.catA : game.catB;
+      sortState.feedback = {
+        ok,
+        msg: ok ? `Tepat sekali! Termasuk kategori ${labelBenar}.` : `Kurang tepat. Jawaban yang benar: ${labelBenar}.`
+      };
+      renderPraktik();
+
+      clearTimeout(sortTimer);
+      sortTimer = setTimeout(() => {
+        sortState.feedback = null;
+        if (sortState.idx + 1 < game.cards.length) {
+          sortState.idx++;
+        } else {
+          sortState.done = true;
+          if (sortState.score >= Math.ceil(game.cards.length * 0.7)) {
+            if (!appState.progress[g.id]) appState.progress[g.id] = {};
+            appState.progress[g.id][`g${appState.activeGameIdx}`] = true;
+            saveProgress();
+          }
+        }
+        if (appState.tab === "praktik") renderPraktik();
+      }, 1150);
+    }
+
+    function renderPraktik() {
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      const game = g.praktik[appState.activeGameIdx];
+      const p = appState.progress[g.id] || {};
+
+      let bodyHtml = "";
+      if (game.tipe === "order") {
+        const total = game.items.length;
+        let slotsHtml = "";
+        for (let i = 0; i < total; i++) {
+          const val = orderState.selected[i];
+          let statusCls = val ? "filled" : "";
+          if (orderState.checked && val) {
+            statusCls += val === game.items[i] ? " correct" : " wrong";
+          }
+          slotsHtml += `
+            <div class="slot-row ${statusCls}" onclick="${val ? `unselectSlotItem(${i})` : ""}">
+              <div class="slot-num">${i + 1}</div>
+              <div class="slot-text">${val || "Ketuk pilihan di bawah untuk mengisi nomor ini..."}</div>
+              ${val && !orderState.isCorrect ? `<span class="slot-remove" title="Batalkan pilihan">✕</span>` : ""}
+            </div>
+          `;
+        }
+
+        const poolHtml = orderState.pool.map((item, idx) => `
+          <button class="pool-btn" onclick="selectPoolItem(${idx})">+ ${item}</button>
+        `).join("");
+
+        let fbHtml = "";
+        if (orderState.checked) {
+          fbHtml = orderState.isCorrect
+            ? `<div class="feedback-banner fb-ok">★ Luar biasa! Urutan sudah tepat seluruhnya dan bintang praktik berhasil diraih.</div>`
+            : `<div class="feedback-banner fb-err">Masih ada urutan yang tertukar (ditandai merah). Ketuk kotak merah untuk mengembalikannya dan perbaiki urutan.</div>`;
+        }
+
+        bodyHtml = `
+          <div class="game-instruction">${game.instruksi}</div>
+          <div class="order-slots">${slotsHtml}</div>
+          <div class="pool-list">${poolHtml}</div>
+          ${orderState.selected.length === total && !orderState.isCorrect
+            ? `<button class="btn-primary" onclick="checkOrderGame()">Periksa Urutan Jawaban</button>`
+            : ""}
+          ${orderState.isCorrect
+            ? `<button class="btn-secondary" onclick="initGame(${appState.activeGameIdx})">Mainkan Ulang Gim Ini</button>`
+            : ""}
+          ${fbHtml}
+        `;
+      } else {
+        if (!sortState.done) {
+          const card = game.cards[sortState.idx];
+          const isLocked = Boolean(sortState.feedback);
+          bodyHtml = `
+            <div class="game-instruction">${game.instruksi}</div>
+            <div class="sort-progress">
+              <span>Kartu ${sortState.idx + 1} dari ${game.cards.length}</span>
+              <span>Benar: ${sortState.score}</span>
+            </div>
+            <div class="sort-prompt-card">${card.text}</div>
+            <div class="sort-actions">
+              <button class="btn-sort btn-sort-a" ${isLocked ? "disabled" : ""} onclick="handleSortChoice('A')">${game.catA}</button>
+              <button class="btn-sort btn-sort-b" ${isLocked ? "disabled" : ""} onclick="handleSortChoice('B')">${game.catB}</button>
+            </div>
+            ${sortState.feedback
+              ? `<div class="feedback-banner ${sortState.feedback.ok ? "fb-ok" : "fb-err"}">${sortState.feedback.msg}</div>`
+              : ""}
+          `;
+        } else {
+          const lulus = sortState.score >= Math.ceil(game.cards.length * 0.7);
+          bodyHtml = `
+            <div class="result-card">
+              <div style="font-size:36px;">${lulus ? "🌟" : "💪"}</div>
+              <h3>Simulasi Selesai!</h3>
+              <div class="result-score">${sortState.score}/${game.cards.length}</div>
+              <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
+                ${lulus
+                  ? "Hebat! Kamu berhasil memilah konsep dengan tepat dan meraih bintang praktik."
+                  : "Ayo coba lagi agar minimal 5 kartu terpilah dengan benar untuk meraih bintang!"}
+              </p>
+              <button class="btn-primary" onclick="initGame(${appState.activeGameIdx})">Ulangi Simulasi</button>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById("viewport").innerHTML = `
+        <div class="game-switcher">
+          <button class="game-tab-btn ${appState.activeGameIdx === 0 ? "active" : ""}" onclick="initGame(0)">
+            ${g.praktik[0].label} ${p.g0 ? "★" : ""}
+          </button>
+          <button class="game-tab-btn ${appState.activeGameIdx === 1 ? "active" : ""}" onclick="initGame(1)">
+            ${g.praktik[1].label} ${p.g1 ? "★" : ""}
+          </button>
+        </div>
+        <div class="game-box">${bodyHtml}</div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER TAB 3: EVALUASI TERINTEGRASI (8 SOAL DENGAN OPSI TERACAK)
+       ========================================================================== */
+    function initQuiz() {
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      const randomizedQuestions = g.evaluasi.map(q => {
+        const correctText = q.opsi[q.benar];
+        const shuffledOpsi = shuffleArray(q.opsi);
+        return {
+          ...q,
+          opsi: shuffledOpsi,
+          benar: shuffledOpsi.indexOf(correctText)
+        };
+      });
+
+      quizState = {
+        questions: randomizedQuestions,
+        idx: 0,
+        answered: false,
+        chosen: null,
+        scoreFikih: 0,
+        scoreSpi: 0,
+        done: false
+      };
+      scrollTopViewport();
+      renderQuiz();
+    }
+
+    function answerQuiz(optIdx) {
+      if (quizState.answered) return;
+      const q = quizState.questions[quizState.idx];
+
+      quizState.answered = true;
+      quizState.chosen = optIdx;
+      if (optIdx === q.benar) {
+        if (q.elemen === "Fikih") quizState.scoreFikih++;
+        else quizState.scoreSpi++;
+      }
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      if (quizState.idx + 1 < quizState.questions.length) {
+        quizState.idx++;
+        quizState.answered = false;
+        quizState.chosen = null;
+      } else {
+        quizState.done = true;
+        const totalBenar = quizState.scoreFikih + quizState.scoreSpi;
+        if (totalBenar >= 6) {
+          if (!appState.progress[g.id]) appState.progress[g.id] = {};
+          appState.progress[g.id].quiz = true;
+          saveProgress();
+        }
+      }
+      scrollTopViewport();
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const g = CURRICULUM.find(item => item.id === appState.gradeId);
+      const totalQ = quizState.questions.length;
+
+      if (quizState.done) {
+        const totalBenar = quizState.scoreFikih + quizState.scoreSpi;
+        const nilai = Math.round((totalBenar / totalQ) * 100);
+        const lulus = totalBenar >= 6;
+
+        document.getElementById("viewport").innerHTML = `
+          <div class="game-box result-card">
+            <span class="elem-badge ${lulus ? "badge-fikih" : "badge-spi"}">
+              ${lulus ? "★ Bintang Evaluasi Diraih" : "Latihan Lagi Yuk"}
+            </span>
+            <h3 style="margin-top:10px;">Hasil Evaluasi ${g.kelas}</h3>
+            <div class="result-score">${nilai}</div>
+            <p style="font-size:13px; color:var(--muted);">Menjawab benar ${totalBenar} dari ${totalQ} soal terintegrasi</p>
+
+            <div class="score-breakdown">
+              <div class="breakdown-item">
+                <span>Skor Fikih</span>
+                <strong>${quizState.scoreFikih} / 4</strong>
+              </div>
+              <div class="breakdown-item">
+                <span>Skor SPI</span>
+                <strong>${quizState.scoreSpi} / 4</strong>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="initQuiz()">Ulangi Evaluasi</button>
+            <button class="btn-secondary" onclick="goHome()">Pilih Kelas Lain</button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizState.questions[quizState.idx];
+      const pct = ((quizState.idx + 1) / totalQ) * 100;
+      const letters = ["A", "B", "C", "D"];
+
+      const optsHtml = q.opsi.map((text, idx) => {
+        let cls = "";
+        if (quizState.answered) {
+          if (idx === q.benar) cls = "correct";
+          else if (idx === quizState.chosen) cls = "wrong";
+        }
+        return `
+          <button class="opt-btn ${cls}" onclick="answerQuiz(${idx})">
+            <span class="opt-letter">${letters[idx]}.</span>
+            <span>${text}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("viewport").innerHTML = `
+        <div class="game-box">
+          <div class="quiz-meta">
+            <span>Soal ${quizState.idx + 1} / ${totalQ}</span>
+            <span class="elem-badge ${q.elemen === "Fikih" ? "badge-fikih" : "badge-spi"}">${q.elemen}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="quiz-question">${q.tanya}</div>
+          <div class="option-list">${optsHtml}</div>
+          ${quizState.answered ? `
+            <div class="feedback-banner ${quizState.chosen === q.benar ? "fb-ok" : "fb-err"}">
+              <strong>${quizState.chosen === q.benar ? "Benar!" : "Kurang Tepat."}</strong> ${q.bahas}
+            </div>
+            <button class="btn-primary" onclick="nextQuizQuestion()">
+              ${quizState.idx + 1 < totalQ ? "Soal Berikutnya →" : "Lihat Hasil Akhir"}
+            </button>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // Inisialisasi Aplikasi
+    updateTotalStarsBadge();
+    renderHome();
+  </script>
+</body>
+</html>
