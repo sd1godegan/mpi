@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Identitas Lingkungan Kita - Pendidikan Pancasila Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        editorial: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        krem: '#FAF6EE',
+                        zamrud: '#14532D',
+                        terracotta: '#C2410C',
+                        kobalt: '#1D4ED8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang jurnal kertas hangat dengan grid peta halus */
+        body {
+            background-color: #FAF6EE;
+            background-image:
+                linear-gradient(to right, rgba(20, 83, 45, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(20, 83, 45, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #1C1917;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Bingkai jurnal tegas & bersih tanpa bayangan menggelembung */
+        .journal-frame {
+            border: 2px solid #14532D;
+            box-shadow: 4px 4px 0px #14532D;
+        }
+
+        .journal-frame-terracotta {
+            border: 2px solid #C2410C;
+            box-shadow: 4px 4px 0px #C2410C;
+        }
+
+        .journal-frame-kobalt {
+            border: 2px solid #1D4ED8;
+            box-shadow: 4px 4px 0px #1D4ED8;
+        }
+
+        /* Tombol majalah bersih dengan geser presisi saat ditekan */
+        .mag-btn {
+            transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+        }
+        .mag-btn:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+        }
+        .mag-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+        }
+        .mag-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Transisi halaman jurnal yang halus */
+        .page-fade {
+            animation: pageFade 0.28s ease-out forwards;
+        }
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mode Sorot Info pada teks bacaan lapangan */
+        .sorot-budaya {
+            background-color: #FFEDD5;
+            border-bottom: 2.5px solid #C2410C;
+            color: #7C2D12;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+
+        .sorot-rukun {
+            background-color: #DBEAFE;
+            border-bottom: 2.5px solid #1D4ED8;
+            color: #1E3A8A;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- =====================================================================
+         HEADER JURNAL EDITORIAL ATAS
+    ====================================================================== -->
+    <header class="bg-[#FAF6EE]/95 backdrop-blur-sm border-b-2 border-[#14532D] sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Judul Terbitan Jurnal -->
+                <button onclick="navigateSection('sampul')" class="flex items-center gap-3 text-left focus:outline-none">
+                    <span class="px-2.5 py-1 bg-[#14532D] text-[#FAF6EE] font-editorial font-extrabold text-xs tracking-wider uppercase rounded">
+                        EDISI 04
+                    </span>
+                    <div>
+                        <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#C2410C]">
+                            Pendidikan Pancasila • Kelas 4 SD • Kurikulum Merdeka
+                        </span>
+                        <h1 class="font-editorial font-extrabold text-base sm:text-lg text-[#14532D] leading-tight">
+                            Jurnal Identitas Lingkungan Kita
+                        </h1>
+                    </div>
+                </button>
+
+                <!-- Penghitung Bintang Lapangan + Navigasi + Suara -->
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <!-- Bintang Lapangan -->
+                    <div class="bg-[#FEF3C7] border-2 border-[#14532D] px-3 py-1.5 rounded-lg flex items-center gap-1.5" title="Bintang yang dikumpulkan di Zona Praktik Lapangan">
+                        <span class="text-sm">★</span>
+                        <span class="font-editorial font-extrabold text-xs sm:text-sm text-[#14532D]">
+                            <span id="header-star-count">0</span>/6
+                        </span>
+                    </div>
+
+                    <button onclick="navigateSection('sampul')" id="top-nav-sampul" class="top-nav-btn mag-btn px-3 py-1.5 rounded-lg border-2 border-[#14532D] text-xs font-extrabold bg-[#14532D] text-[#FAF6EE]">
+                        Peta Sampul
+                    </button>
+                    <button onclick="navigateSection('panduan')" id="top-nav-panduan" class="top-nav-btn mag-btn hidden md:inline-block px-3 py-1.5 rounded-lg border-2 border-[#14532D] text-xs font-extrabold bg-white text-[#14532D] hover:bg-[#ECFDF5]">
+                        Panduan & TP
+                    </button>
+                    <button onclick="navigateSection('materi')" id="top-nav-materi" class="top-nav-btn mag-btn hidden sm:inline-block px-3 py-1.5 rounded-lg border-2 border-[#14532D] text-xs font-extrabold bg-white text-[#14532D] hover:bg-[#ECFDF5]">
+                        Materi (3)
+                    </button>
+                    <button onclick="navigateSection('praktik')" id="top-nav-praktik" class="top-nav-btn mag-btn hidden sm:inline-block px-3 py-1.5 rounded-lg border-2 border-[#C2410C] text-xs font-extrabold bg-white text-[#C2410C] hover:bg-[#FFF7ED]">
+                        Praktik Lapangan
+                    </button>
+                    <button onclick="navigateSection('kuis')" id="top-nav-kuis" class="top-nav-btn mag-btn hidden sm:inline-block px-3 py-1.5 rounded-lg border-2 border-[#1D4ED8] text-xs font-extrabold bg-white text-[#1D4ED8] hover:bg-[#EFF6FF]">
+                        Kuis (10)
+                    </button>
+
+                    <!-- Tombol Narasi Suara Bahasa Indonesia (id-ID) -->
+                    <button onclick="toggleNarration()" id="btn-narasi" class="mag-btn px-3 py-1.5 rounded-lg border-2 border-[#14532D] text-xs font-extrabold bg-[#14532D] text-[#FAF6EE] hover:bg-[#166534] flex items-center gap-1" title="Dengarkan narasi Bahasa Indonesia">
+                        <span id="narasi-icon">🔊</span>
+                        <span id="narasi-text">Suara</span>
+                    </button>
+
+                    <!-- Tombol Efek Suara Interaksi -->
+                    <button onclick="toggleSfx()" id="btn-sfx" class="mag-btn w-8 h-8 rounded-lg border-2 border-[#14532D] bg-white text-[#14532D] font-extrabold text-xs flex items-center justify-center" title="Efek suara interaksi">
+                        🔔
+                    </button>
+                </div>
+            </div>
+
+            <!-- Garis Progres Halaman Jurnal -->
+            <div class="mt-2.5 flex items-center gap-3">
+                <div class="flex-grow bg-[#E7E5E4] h-2 rounded-full overflow-hidden border border-[#14532D]/40">
+                    <div id="journal-progress-fill" class="bg-[#14532D] h-full transition-all duration-300" style="width: 20%;"></div>
+                </div>
+                <span id="journal-progress-label" class="text-[11px] font-extrabold text-[#14532D] whitespace-nowrap">
+                    Halaman 1 / 5
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         AREA KONTEN UTAMA JURNAL
+    ====================================================================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =================================================================
+             1. HALAMAN SAMPUL GAYA JURNAL PETA LINGKUNGAN SEKITAR
+        ================================================================== -->
+        <section id="sec-sampul" class="journal-section page-fade space-y-6">
+            <!-- Tata Letak Asimetris Editorial: Kolom Utama Peta & Kolom Samping Catatan Redaksi -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- Kolom Kiri (7/12): Halaman Sampul Peta Lingkungan -->
+                <div class="lg:col-span-7 bg-white rounded-2xl journal-frame p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-[#14532D]/30">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-[#C2410C]">
+                                Peta Lingkungan • RT / RW / Desa / Kelurahan
+                            </span>
+                            <span class="text-xs font-extrabold bg-[#FAF6EE] border border-[#14532D] text-[#14532D] px-2.5 py-0.5 rounded">
+                                Kelas 4 SD
+                            </span>
+                        </div>
+
+                        <h2 class="font-editorial font-extrabold text-2xl sm:text-4xl text-[#14532D] leading-tight mb-3">
+                            Mengenal Identitas Masyarakat di Lingkungan Tempat Tinggal
+                        </h2>
+                        <p class="text-sm sm:text-base text-stone-700 font-semibold leading-relaxed mb-5">
+                            Setiap tetangga di sekitar rumah kita memiliki cerita dan identitas unik: asal suku bangsa, bahasa daerah, pakaian atau tradisi lokal, hingga pekerjaan sehari-hari. Yuk, catat keberagamannya dan jaga kerukunan bersama!
+                        </p>
+                    </div>
+
+                    <!-- Ilustrasi SVG Peta Lingkungan RT/RW & Rumah Warga yang Bersih -->
+                    <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl p-3">
+                        <svg viewBox="0 0 420 175" class="w-full h-auto" aria-label="Ilustrasi Peta Lingkungan Tempat Tinggal dengan Rumah Warga, Balai RT, Pohon Rindang, dan Jalan Penghubung">
+                            <!-- Latar Peta Kertas Hangat -->
+                            <rect x="0" y="0" width="420" height="175" rx="10" fill="#FAF6EE" />
+                            <!-- Garis Kontur Peta Halus -->
+                            <path d="M18 32 Q110 18 195 36 T398 28" fill="none" stroke="#BBF7D0" stroke-width="2" stroke-dasharray="4 4" />
+                            <path d="M22 145 Q140 160 250 138 T396 148" fill="none" stroke="#FED7AA" stroke-width="2" stroke-dasharray="4 4" />
+
+                            <!-- Jalan Lingkungan Penghubung (Menghubungkan Rumah, Balai, dan Taman) -->
+                            <path d="M35 112 L165 112 L235 68 L385 68" fill="none" stroke="#E7E5E4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M35 112 L165 112 L235 68 L385 68" fill="none" stroke="#14532D" stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- Rumah Warga 1 (Atap Terracotta) -->
+                            <g transform="translate(46, 72)">
+                                <polygon points="0,24 28,4 56,24" fill="#C2410C" stroke="#14532D" stroke-width="2" />
+                                <rect x="6" y="24" width="44" height="28" fill="#FFFFFF" stroke="#14532D" stroke-width="2" />
+                                <rect x="22" y="34" width="12" height="18" fill="#FDE68A" stroke="#14532D" stroke-width="1.5" />
+                            </g>
+
+                            <!-- Balai Pertemuan RT / RW (Atap Biru Kobalt) -->
+                            <g transform="translate(154, 74)">
+                                <polygon points="0,22 34,2 68,22" fill="#1D4ED8" stroke="#14532D" stroke-width="2" />
+                                <rect x="6" y="22" width="56" height="28" fill="#FFFFFF" stroke="#14532D" stroke-width="2" />
+                                <rect x="15" y="30" width="10" height="10" fill="#DBEAFE" stroke="#14532D" stroke-width="1.5" />
+                                <rect x="43" y="30" width="10" height="10" fill="#DBEAFE" stroke="#14532D" stroke-width="1.5" />
+                            </g>
+
+                            <!-- Rumah Warga 2 (Atap Hijau Zamrud) -->
+                            <g transform="translate(292, 30)">
+                                <polygon points="0,22 28,4 56,22" fill="#14532D" stroke="#14532D" stroke-width="2" />
+                                <rect x="6" y="22" width="44" height="26" fill="#FFFFFF" stroke="#14532D" stroke-width="2" />
+                                <rect x="14" y="30" width="10" height="10" fill="#DCFCE7" stroke="#14532D" stroke-width="1.5" />
+                                <rect x="32" y="30" width="10" height="10" fill="#DCFCE7" stroke="#14532D" stroke-width="1.5" />
+                            </g>
+
+                            <!-- Pohon Rindang & Penanda Pin Lokasi -->
+                            <circle cx="122" cy="136" r="14" fill="#16A34A" stroke="#14532D" stroke-width="2" />
+                            <rect x="120" y="148" width="4" height="10" fill="#78350F" />
+
+                            <circle cx="272" cy="118" r="15" fill="#15803D" stroke="#14532D" stroke-width="2" />
+                            <rect x="270" y="131" width="4" height="11" fill="#78350F" />
+
+                            <!-- Pin Lokasi Peta -->
+                            <path d="M354 110 C345 98, 363 98, 354 110 Z" fill="#C2410C" />
+                            <circle cx="354" cy="96" r="8" fill="#C2410C" stroke="#14532D" stroke-width="2" />
+                            <circle cx="354" cy="96" r="3" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5/12): Navigasi Cepat 5 Bagian Jurnal -->
+                <div class="lg:col-span-5 bg-[#ECFDF5] rounded-2xl journal-frame p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block bg-[#14532D] text-[#FAF6EE] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded mb-3">
+                            Daftar Isi Jurnal
+                        </div>
+                        <h3 class="font-editorial font-extrabold text-xl text-[#14532D] mb-2">
+                            Navigasi Cepat 5 Bagian
+                        </h3>
+                        <p class="text-xs sm:text-sm text-stone-700 font-semibold mb-4">
+                            Pilih bagian jurnal yang ingin kamu buka:
+                        </p>
+
+                        <div class="space-y-2.5">
+                            <button onclick="navigateSection('sampul')" class="mag-btn w-full text-left bg-white hover:bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-editorial font-bold text-sm text-[#14532D]">1. Halaman Sampul Peta</span>
+                                <span class="text-xs font-extrabold text-[#14532D]">AKTIF</span>
+                            </button>
+
+                            <button onclick="navigateSection('panduan')" class="mag-btn w-full text-left bg-white hover:bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-editorial font-bold text-sm text-[#14532D]">2. Petunjuk & Tujuan (TP)</span>
+                                <span class="text-sm font-extrabold text-[#14532D]">→</span>
+                            </button>
+
+                            <button onclick="navigateSection('materi')" class="mag-btn w-full text-left bg-white hover:bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-editorial font-bold text-sm text-[#14532D]">3. Materi Interaktif (3 Bagian)</span>
+                                <span class="text-sm font-extrabold text-[#14532D]">→</span>
+                            </button>
+
+                            <button onclick="navigateSection('praktik')" class="mag-btn w-full text-left bg-white hover:bg-[#FFF7ED] border-2 border-[#C2410C] rounded-xl px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-editorial font-bold text-sm text-[#C2410C]">4. Zona Praktik Lapangan</span>
+                                <span class="text-sm font-extrabold text-[#C2410C]">→</span>
+                            </button>
+
+                            <button onclick="navigateSection('kuis')" class="mag-btn w-full text-left bg-white hover:bg-[#EFF6FF] border-2 border-[#1D4ED8] rounded-xl px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-editorial font-bold text-sm text-[#1D4ED8]">5. Kuis Evaluasi (10 Soal)</span>
+                                <span class="text-sm font-extrabold text-[#1D4ED8]">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateSection('panduan')" class="mag-btn mt-5 w-full bg-[#C2410C] hover:bg-[#9A3412] text-white border-2 border-[#14532D] font-editorial font-extrabold py-3 rounded-xl text-sm sm:text-base text-center">
+                        Mulai Membaca Jurnal →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. HALAMAN PETUNJUK PENGGUNAAN & TUJUAN PEMBELAJARAN (TP)
+        ================================================================== -->
+        <section id="sec-panduan" class="journal-section page-fade hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Kolom Kiri (7/12): Tujuan Pembelajaran (TP) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl journal-frame p-6 sm:p-8">
+                    <span class="inline-block bg-[#ECFDF5] border border-[#14532D] text-[#14532D] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded mb-2">
+                        Tujuan Pembelajaran • Kelas 4 SD
+                    </span>
+                    <h2 class="font-editorial font-extrabold text-2xl sm:text-3xl text-[#14532D] mb-3">
+                        Apa yang Akan Kita Pelajari?
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone-700 font-semibold mb-5">
+                        Melalui jurnal ini, kamu akan belajar mengenal identitas warga di sekitar tempat tinggalmu agar hidup makin rukun:
+                    </p>
+
+                    <div class="space-y-3.5">
+                        <div class="p-4 rounded-xl bg-[#FAF6EE] border-2 border-[#14532D]">
+                            <div class="font-editorial font-extrabold text-sm sm:text-base text-[#14532D] mb-1">
+                                TP 1 • Mengenal Keberagaman Identitas Warga
+                            </div>
+                            <p class="text-xs sm:text-sm text-stone-700 font-semibold">
+                                Mengidentifikasi keberagaman suku bangsa, bahasa daerah, pakaian atau rumah adat, tradisi lokal, serta pekerjaan warga di RT, RW, desa, atau kelurahan.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#FFF7ED] border-2 border-[#C2410C]">
+                            <div class="font-editorial font-extrabold text-sm sm:text-base text-[#C2410C] mb-1">
+                                TP 2 • Menghargai Peran & Profesi di Lingkungan
+                            </div>
+                            <p class="text-xs sm:text-sm text-stone-700 font-semibold">
+                                Memahami bahwa setiap pekerjaan warga—seperti petani, pedagang, guru, penjahit, perawat, dan pengrajin—saling membantu memenuhi kebutuhan masyarakat.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#EFF6FF] border-2 border-[#1D4ED8]">
+                            <div class="font-editorial font-extrabold text-sm sm:text-base text-[#1D4ED8] mb-1">
+                                TP 3 • Membiasakan Sikap Rukun di RT / RW / Desa / Kelurahan
+                            </div>
+                            <p class="text-xs sm:text-sm text-stone-700 font-semibold">
+                                Menunjukkan sikap saling menghargai, menyapa ramah, membantu tetangga, dan ikut kerja bakti tanpa membeda-bedakan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5/12): Petunjuk Penggunaan -->
+                <div class="lg:col-span-5 bg-white rounded-2xl journal-frame-terracotta p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-[#FFF7ED] border border-[#C2410C] text-[#C2410C] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded mb-2">
+                            Petunjuk Penggunaan
+                        </span>
+                        <h3 class="font-editorial font-extrabold text-xl text-stone-900 mb-4">
+                            Cara Menjelajah Jurnal
+                        </h3>
+
+                        <ol class="space-y-3 text-xs sm:text-sm text-stone-700 font-semibold list-decimal list-inside">
+                            <li class="bg-[#FAF6EE] p-3 rounded-xl border border-stone-300">
+                                <strong class="text-[#14532D]">Baca 3 Bagian Materi:</strong> Klik tab materi untuk mengenal identitas warga, budaya & profesi, serta sikap rukun di lingkungan.
+                            </li>
+                            <li class="bg-[#FAF6EE] p-3 rounded-xl border border-stone-300">
+                                <strong class="text-[#C2410C]">Gunakan Sorot Info & Suara:</strong> Aktifkan mode sorot warna atau tekan tombol <strong>Suara</strong> untuk mendengarkan bacaan bahasa Indonesia.
+                            </li>
+                            <li class="bg-[#FAF6EE] p-3 rounded-xl border border-stone-300">
+                                <strong class="text-[#1D4ED8]">Kumpulkan 6 Bintang:</strong> Kerjakan aktivitas mencocokkan dan studi kasus warga di <strong>Zona Praktik Lapangan</strong>.
+                            </li>
+                            <li class="bg-[#FAF6EE] p-3 rounded-xl border border-stone-300">
+                                <strong class="text-[#14532D]">Selesaikan Kuis 10 Soal:</strong> Jawab soal nomor 1 sampai 10, lihat skor 0–100, dan pelajari pembahasannya.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <button onclick="navigateSection('materi')" class="mag-btn mt-6 w-full bg-[#14532D] hover:bg-[#166534] text-[#FAF6EE] border-2 border-[#14532D] font-editorial font-extrabold py-3 rounded-xl text-sm sm:text-base">
+                        Lanjut ke Materi Interaktif →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. MATERI INTERAKTIF (3 BAGIAN)
+        ================================================================== -->
+        <section id="sec-materi" class="journal-section page-fade hidden space-y-6">
+            <div class="bg-white rounded-2xl journal-frame p-5 sm:p-8">
+                <!-- Header & 3 Tombol Bagian Materi -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b-2 border-[#14532D]/20">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+                            Catatan Lapangan • 3 Bagian Materi
+                        </span>
+                        <h2 class="font-editorial font-extrabold text-2xl sm:text-3xl text-[#14532D]">
+                            Identitas Masyarakat di Lingkungan Tempat Tinggal
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchMateriPart(1)" id="btn-part-1" class="mag-btn px-3.5 py-2 rounded-lg border-2 border-[#14532D] text-xs sm:text-sm font-extrabold bg-[#14532D] text-[#FAF6EE]">
+                            1. Identitas Warga Sekitar
+                        </button>
+                        <button onclick="switchMateriPart(2)" id="btn-part-2" class="mag-btn px-3.5 py-2 rounded-lg border-2 border-[#C2410C] text-xs sm:text-sm font-extrabold bg-white text-[#C2410C]">
+                            2. Budaya & Profesi
+                        </button>
+                        <button onclick="switchMateriPart(3)" id="btn-part-3" class="mag-btn px-3.5 py-2 rounded-lg border-2 border-[#1D4ED8] text-xs sm:text-sm font-extrabold bg-white text-[#1D4ED8]">
+                            3. Rukun di RT/RW/Desa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =============================================================
+                     BAGIAN 1: MENGENAL IDENTITAS WARGA SEKITAR
+                ============================================================== -->
+                <div id="materi-part-1" class="materi-part page-fade space-y-5">
+                    <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-editorial font-extrabold text-lg sm:text-xl text-[#14532D] mb-1">
+                                Apa Itu Identitas Masyarakat di Lingkungan Tempat Tinggal?
+                            </h3>
+                            <p class="text-xs sm:text-sm text-stone-700 font-semibold leading-relaxed">
+                                Di RT, RW, desa, atau kelurahan, warga berasal dari latar belakang yang beragam. Klik setiap kartu identitas di bawah untuk membaca penjelasan yang mudah dipahami!
+                            </p>
+                        </div>
+                        <button onclick="speakCurrentMateriPart()" class="mag-btn px-3.5 py-2 rounded-lg border-2 border-[#14532D] bg-white text-[#14532D] text-xs font-extrabold flex-shrink-0">
+                            🔊 Bacakan Bagian 1
+                        </button>
+                    </div>
+
+                    <div id="identitas-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button onclick="switchMateriPart(2)" class="mag-btn px-5 py-2.5 rounded-xl border-2 border-[#C2410C] bg-[#C2410C] text-white font-editorial font-extrabold text-sm">
+                            Lanjut ke Bagian 2: Budaya & Profesi →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =============================================================
+                     BAGIAN 2: KEBERAGAMAN BUDAYA & PROFESI DI LINGKUNGAN
+                ============================================================== -->
+                <div id="materi-part-2" class="materi-part page-fade hidden space-y-6">
+                    <!-- Mode Sorot Info Budaya & Profesi -->
+                    <div class="bg-[#FFF7ED] border-2 border-[#C2410C] rounded-xl p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div>
+                                <h3 class="font-editorial font-extrabold text-lg sm:text-xl text-[#C2410C]">
+                                    Catatan Budaya Lokal & Pekerjaan Warga
+                                </h3>
+                                <p class="text-xs sm:text-sm text-stone-700 font-semibold">
+                                    Gunakan tombol <strong>Sorot Info</strong> untuk menandai unsur budaya dan peran profesi pada catatan lapangan di bawah.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="toggleHighlightMode('budaya')" id="btn-sorot-budaya" class="mag-btn px-3 py-1.5 rounded-lg border-2 border-[#C2410C] bg-white text-[#C2410C] text-xs font-extrabold">
+                                    🖍️ Sorot Budaya Lokal
+                                </button>
+                                <button onclick="toggleHighlightMode('profesi')" id="btn-sorot-profesi" class="mag-btn px-3 py-1.5 rounded-lg border-2 border-[#1D4ED8] bg-white text-[#1D4ED8] text-xs font-extrabold">
+                                    💼 Sorot Peran Profesi
+                                </button>
+                                <button onclick="speakCurrentMateriPart()" class="mag-btn px-3 py-1.5 rounded-lg border-2 border-[#14532D] bg-[#14532D] text-[#FAF6EE] text-xs font-extrabold">
+                                    🔊 Bacakan Bagian 2
+                                </button>
+                            </div>
+                        </div>
+
+                        <p id="catatan-budaya-profesi" class="bg-white border border-[#C2410C]/40 rounded-xl p-4 text-sm sm:text-base leading-relaxed text-stone-800 font-semibold">
+                            <!-- Dirender oleh JavaScript agar mendukung mode sorot -->
+                        </p>
+                    </div>
+
+                    <!-- Dua Kolom: Budaya Lokal & Profesi Warga -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl p-5">
+                            <div class="flex items-center gap-3 mb-3">
+                                <!-- Ilustrasi SVG Rumah & Kain Tradisional -->
+                                <svg viewBox="0 0 56 56" class="w-12 h-12 flex-shrink-0" aria-hidden="true">
+                                    <rect x="2" y="2" width="52" height="52" rx="10" fill="#FFEDD5" stroke="#14532D" stroke-width="2" />
+                                    <polygon points="10,26 28,12 46,26" fill="#C2410C" stroke="#14532D" stroke-width="2" />
+                                    <rect x="14" y="26" width="28" height="18" fill="#FFFFFF" stroke="#14532D" stroke-width="2" />
+                                    <rect x="24" y="32" width="8" height="12" fill="#FDE68A" stroke="#14532D" stroke-width="1.5" />
+                                </svg>
+                                <h4 class="font-editorial font-extrabold text-base sm:text-lg text-[#14532D]">
+                                    Pakaian Adat, Rumah Adat & Tradisi Lokal
+                                </h4>
+                            </div>
+                            <ul class="space-y-2 text-xs sm:text-sm text-stone-700 font-semibold list-disc list-inside">
+                                <li><strong>Pakaian adat & kain daerah</strong> sering dipakai saat acara budaya, pernikahan, atau hari besar.</li>
+                                <li><strong>Rumah adat</strong> mencerminkan bentuk bangunan dan kearifan lokal tiap daerah di Indonesia.</li>
+                                <li><strong>Tradisi lokal</strong> seperti syukuran panen, pentas seni kampung, dan menyambut tamu perlu dijaga bersama.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#FAF6EE] border-2 border-[#1D4ED8] rounded-xl p-5">
+                            <div class="flex items-center gap-3 mb-3">
+                                <!-- Ilustrasi SVG Tas Kerja / Profesi Warga -->
+                                <svg viewBox="0 0 56 56" class="w-12 h-12 flex-shrink-0" aria-hidden="true">
+                                    <rect x="2" y="2" width="52" height="52" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+                                    <path d="M21 19 L21 14 L35 14 L35 19" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" />
+                                    <rect x="12" y="19" width="32" height="24" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+                                    <line x1="12" y1="30" x2="44" y2="30" stroke="#1D4ED8" stroke-width="2" />
+                                </svg>
+                                <h4 class="font-editorial font-extrabold text-base sm:text-lg text-[#1D4ED8]">
+                                    Pekerjaan / Profesi Warga Sekitar
+                                </h4>
+                            </div>
+                            <ul class="space-y-2 text-xs sm:text-sm text-stone-700 font-semibold list-disc list-inside">
+                                <li><strong>Petani & nelayan</strong> menyediakan bahan pangan segar untuk keluarga kita.</li>
+                                <li><strong>Pedagang, penjahit, & pengrajin</strong> memenuhi kebutuhan barang sehari-hari di lingkungan.</li>
+                                <li><strong>Guru, dokter/perawat, & petugas kebersihan</strong> membantu pendidikan, kesehatan, dan kebersihan warga.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between pt-2">
+                        <button onclick="switchMateriPart(1)" class="mag-btn px-4 py-2.5 rounded-xl border-2 border-[#14532D] bg-white text-[#14532D] font-editorial font-extrabold text-sm">
+                            ← Bagian 1
+                        </button>
+                        <button onclick="switchMateriPart(3)" class="mag-btn px-5 py-2.5 rounded-xl border-2 border-[#1D4ED8] bg-[#1D4ED8] text-white font-editorial font-extrabold text-sm">
+                            Lanjut ke Bagian 3: Rukun di RT/RW/Desa →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =============================================================
+                     BAGIAN 3: SIKAP RUKUN & MENGHARGAI PERBEDAAN DI RT/RW/DESA/KELURAHAN
+                ============================================================== -->
+                <div id="materi-part-3" class="materi-part page-fade hidden space-y-5">
+                    <div class="bg-[#EFF6FF] border-2 border-[#1D4ED8] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-editorial font-extrabold text-lg sm:text-xl text-[#1D4ED8] mb-1">
+                                Menjaga Kerukunan di RT, RW, Desa, dan Kelurahan
+                            </h3>
+                            <p class="text-xs sm:text-sm text-stone-700 font-semibold">
+                                Pilih ruang lingkungan di bawah untuk melihat sikap rukun dan menghargai perbedaan yang bisa kita lakukan!
+                            </p>
+                        </div>
+                        <button onclick="speakCurrentMateriPart()" class="mag-btn px-3.5 py-2 rounded-lg border-2 border-[#1D4ED8] bg-white text-[#1D4ED8] text-xs font-extrabold flex-shrink-0">
+                            🔊 Bacakan Bagian 3
+                        </button>
+                    </div>
+
+                    <!-- Pemilih Lingkungan -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectEnvArea('rtrw')" id="env-btn-rtrw" class="mag-btn px-4 py-2 rounded-lg border-2 border-[#14532D] text-xs sm:text-sm font-extrabold bg-[#14532D] text-[#FAF6EE]">
+                            Lingkungan RT / RW
+                        </button>
+                        <button onclick="selectEnvArea('desa')" id="env-btn-desa" class="mag-btn px-4 py-2 rounded-lg border-2 border-[#14532D] text-xs sm:text-sm font-extrabold bg-white text-[#14532D]">
+                            Lingkungan Desa / Kelurahan
+                        </button>
+                    </div>
+
+                    <!-- Kartu Detail Sikap Rukun -->
+                    <div id="env-area-card" class="bg-white border-2 border-[#14532D] rounded-xl p-5 sm:p-6">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+
+                    <div class="flex justify-between pt-2">
+                        <button onclick="switchMateriPart(2)" class="mag-btn px-4 py-2.5 rounded-xl border-2 border-[#14532D] bg-white text-[#14532D] font-editorial font-extrabold text-sm">
+                            ← Bagian 2
+                        </button>
+                        <button onclick="navigateSection('praktik')" class="mag-btn px-5 py-2.5 rounded-xl border-2 border-[#C2410C] bg-[#C2410C] text-white font-editorial font-extrabold text-sm">
+                            Masuk ke Zona Praktik Lapangan →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. ZONA PRAKTIK LAPANGAN (PENGHITUNG BINTANG 0/6)
+        ================================================================== -->
+        <section id="sec-praktik" class="journal-section page-fade hidden space-y-6">
+            <div class="bg-white rounded-2xl journal-frame-terracotta p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b-2 border-[#C2410C]/25">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">
+                            Aktivitas Lapangan • Kumpulkan 6 Bintang
+                        </span>
+                        <h2 class="font-editorial font-extrabold text-2xl sm:text-3xl text-stone-900">
+                            Zona Praktik Lapangan Warga
+                        </h2>
+                    </div>
+
+                    <div class="bg-[#FEF3C7] border-2 border-[#14532D] px-4 py-2 rounded-xl text-sm font-extrabold text-[#14532D] self-start sm:self-auto">
+                        Bintang Terkumpul: <span id="praktik-star-count" class="text-[#C2410C] font-editorial text-base">0</span> / 6 ★
+                    </div>
+                </div>
+
+                <!-- AKTIVITAS 1: MENCOCOKKAN IDENTITAS / SIKAP DI LINGKUNGAN (3 SOAL) -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded bg-[#14532D] text-[#FAF6EE] font-editorial font-extrabold text-xs">
+                            AKTIVITAS 1
+                        </span>
+                        <h3 class="font-editorial font-extrabold text-lg sm:text-xl text-[#14532D]">
+                            Cocokkan Identitas & Sikap di Lingkungan
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 font-semibold mb-4">
+                        Pilih label identitas atau sikap yang paling sesuai dengan keterangan di bawah ini:
+                    </p>
+
+                    <div id="match-activity-list" class="space-y-4">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- AKTIVITAS 2: STUDI KASUS WARGA SEKITAR (3 KASUS) -->
+                <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-2xl p-5 mb-6">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded bg-[#C2410C] text-white font-editorial font-extrabold text-xs">
+                            AKTIVITAS 2
+                        </span>
+                        <h3 class="font-editorial font-extrabold text-lg sm:text-xl text-[#C2410C]">
+                            Studi Kasus Warga Sekitar
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 font-semibold mb-4">
+                        Baca cerita warga di lingkungan sekitar, lalu pilih sikap terbaik yang menjaga kerukunan:
+                    </p>
+
+                    <div id="case-study-list" class="space-y-4">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="resetPraktikLapangan()" class="mag-btn px-4 py-2.5 rounded-xl border-2 border-stone-400 bg-white text-stone-700 font-extrabold text-xs sm:text-sm">
+                        🔄 Ulangi Praktik Lapangan
+                    </button>
+
+                    <button onclick="navigateSection('kuis')" class="mag-btn px-5 py-2.5 rounded-xl border-2 border-[#1D4ED8] bg-[#1D4ED8] text-white font-editorial font-extrabold text-sm">
+                        Lanjut ke Kuis Evaluasi (10 Soal) →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. KUIS EVALUASI 10 SOAL PILIHAN GANDA
+        ================================================================== -->
+        <section id="sec-kuis" class="journal-section page-fade hidden space-y-6">
+            <div class="bg-white rounded-2xl journal-frame-kobalt p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b-2 border-[#1D4ED8]/20">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8]">
+                            Evaluasi Akhir • 10 Soal Pilihan Ganda
+                        </span>
+                        <h2 class="font-editorial font-extrabold text-2xl sm:text-3xl text-stone-900">
+                            Kuis Identitas Masyarakat di Lingkungan
+                        </h2>
+                    </div>
+
+                    <div id="quiz-status-badge" class="hidden bg-[#EFF6FF] border-2 border-[#1D4ED8] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#1D4ED8]">
+                        Terjawab: <span id="quiz-answered-num">0</span> / 10
+                    </div>
+                </div>
+
+                <!-- Pembuka Kuis -->
+                <div id="quiz-start-panel" class="max-w-lg mx-auto py-4 text-center space-y-4">
+                    <div class="inline-block px-3 py-1 rounded bg-[#EFF6FF] border border-[#1D4ED8] text-[#1D4ED8] font-editorial font-extrabold text-xs">
+                        SKOR OTOMATIS 0 – 100
+                    </div>
+                    <h3 class="font-editorial font-extrabold text-xl sm:text-2xl text-[#14532D]">
+                        Siap Menjawab 10 Soal Evaluasi?
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-700 font-semibold leading-relaxed">
+                        Setiap jawaban benar bernilai <strong>10 poin</strong>. Setelah menekan tombol selesai, kamu akan melihat skor akhir dan pembahasan lengkap tiap soal.
+                    </p>
+
+                    <div class="text-left">
+                        <label for="siswa-nama" class="block text-xs font-extrabold uppercase tracking-wider text-[#14532D] mb-1.5">
+                            Nama Siswa (Opsional):
+                        </label>
+                        <input type="text" id="siswa-nama" maxlength="45" placeholder="Contoh: Nisa Rahmawati" class="w-full px-4 py-2.5 rounded-xl border-2 border-[#14532D] bg-[#FAF6EE] font-bold text-sm text-stone-800 focus:outline-none focus:bg-white">
+                    </div>
+
+                    <button onclick="beginQuiz10()" class="mag-btn px-7 py-3 rounded-xl border-2 border-[#14532D] bg-[#14532D] text-[#FAF6EE] font-editorial font-extrabold text-sm sm:text-base">
+                        Mulai Kerjakan 10 Soal →
+                    </button>
+                </div>
+
+                <!-- Area Soal Kuis (Nomor 1 - 10) -->
+                <div id="quiz-question-panel" class="hidden space-y-5">
+                    <div>
+                        <span class="block text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">
+                            Nomor Soal (1 – 10):
+                        </span>
+                        <div id="quiz-num-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                            <!-- Dirender oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl p-4 sm:p-5">
+                        <span class="inline-block bg-[#14532D] text-[#FAF6EE] text-xs font-editorial font-extrabold px-2.5 py-0.5 rounded mb-2">
+                            SOAL <span id="quiz-active-number">1</span> / 10
+                        </span>
+                        <p id="quiz-context-text" class="text-xs sm:text-sm text-stone-700 font-semibold mb-2"></p>
+                        <h3 id="quiz-prompt-text" class="font-editorial font-extrabold text-base sm:text-lg text-stone-900"></h3>
+                    </div>
+
+                    <div id="quiz-choices-box" class="space-y-2.5">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-3 pt-3 border-t-2 border-stone-200">
+                        <button onclick="goPrevQuiz()" id="btn-prev-quiz" class="mag-btn px-4 py-2 rounded-xl border-2 border-[#14532D] bg-white text-[#14532D] font-extrabold text-xs sm:text-sm" disabled>
+                            ← Sebelumnya
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="goNextQuiz()" id="btn-next-quiz" class="mag-btn px-4 py-2 rounded-xl border-2 border-[#1D4ED8] bg-white text-[#1D4ED8] font-extrabold text-xs sm:text-sm">
+                                Berikutnya →
+                            </button>
+
+                            <button onclick="checkBeforeFinishQuiz()" class="mag-btn px-5 py-2 rounded-xl border-2 border-[#14532D] bg-[#14532D] text-[#FAF6EE] font-editorial font-extrabold text-xs sm:text-sm">
+                                Selesai & Lihat Skor
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-incomplete-note" class="hidden bg-[#FEF3C7] border-2 border-[#C2410C] rounded-xl p-3.5 text-xs sm:text-sm font-bold text-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span id="quiz-incomplete-text"></span>
+                        <button onclick="submitQuiz10()" class="px-3.5 py-1.5 rounded-lg bg-[#C2410C] text-white font-extrabold text-xs whitespace-nowrap">
+                            Tetap Lihat Skor
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Skor (0 - 100) & Pembahasan Lengkap 10 Soal -->
+                <div id="quiz-summary-panel" class="hidden page-fade space-y-6">
+                    <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="space-y-1.5 text-center sm:text-left">
+                            <span class="inline-block px-3 py-0.5 rounded bg-[#14532D] text-[#FAF6EE] text-xs font-editorial font-extrabold">
+                                HASIL EVALUASI KUIS
+                            </span>
+                            <h3 id="summary-student-heading" class="font-editorial font-extrabold text-xl sm:text-2xl text-[#14532D]"></h3>
+                            <p id="summary-feedback-msg" class="text-xs sm:text-sm text-stone-700 font-semibold max-w-md"></p>
+                        </div>
+
+                        <div class="bg-white border-2 border-[#1D4ED8] rounded-2xl px-6 py-4 text-center flex-shrink-0">
+                            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#1D4ED8]">
+                                Skor Akhir
+                            </span>
+                            <span id="summary-score-display" class="font-editorial font-extrabold text-4xl sm:text-5xl text-[#14532D]">
+                                0
+                            </span>
+                            <span class="block text-xs font-bold text-stone-600 mt-1">
+                                Benar: <strong id="summary-correct-num">0</strong> dari 10 soal
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-editorial font-extrabold text-lg sm:text-xl text-[#14532D] mb-3">
+                            Pembahasan Lengkap 10 Soal
+                        </h4>
+                        <div id="quiz-explanations-list" class="space-y-3">
+                            <!-- Dirender oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="resetQuiz10()" class="mag-btn px-5 py-2.5 rounded-xl border-2 border-[#1D4ED8] bg-[#1D4ED8] text-white font-editorial font-extrabold text-sm">
+                            🔄 Ulangi Kuis 10 Soal
+                        </button>
+                        <button onclick="navigateSection('sampul')" class="mag-btn px-5 py-2.5 rounded-xl border-2 border-[#14532D] bg-white text-[#14532D] font-editorial font-extrabold text-sm">
+                            Kembali ke Peta Sampul
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER JURNAL
+    ====================================================================== -->
+    <footer class="bg-[#FAF6EE] border-t-2 border-[#14532D] py-4 px-4 mt-8">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button onclick="prevJournalPage()" id="footer-prev-btn" class="mag-btn px-3.5 py-1.5 rounded-lg border-2 border-[#14532D] bg-white text-[#14532D] font-extrabold text-xs sm:text-sm">
+                    ← Sebelumnya
+                </button>
+                <button onclick="navigateSection('sampul')" class="mag-btn px-3.5 py-1.5 rounded-lg border-2 border-[#14532D] bg-white text-[#14532D] font-extrabold text-xs sm:text-sm">
+                    Peta Sampul
+                </button>
+                <button onclick="nextJournalPage()" id="footer-next-btn" class="mag-btn px-3.5 py-1.5 rounded-lg border-2 border-[#14532D] bg-[#14532D] text-[#FAF6EE] font-extrabold text-xs sm:text-sm">
+                    Berikutnya →
+                </button>
+            </div>
+
+            <p class="text-xs font-bold text-stone-600 text-center sm:text-right">
+                Jurnal Identitas Lingkungan Kita • Pendidikan Pancasila Kelas 4 SD
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: NAVIGASI, SUARA (id-ID), MATERI, PRAKTIK & KUIS 10 SOAL
+    ====================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // 1. EFEK SUARA & NARASI SUARA BAHASA INDONESIA (id-ID)
+        // -----------------------------------------------------------------
+        let sfxActive = true;
+        let audioContextRef = null;
+        let isNarrating = false;
+
+        function getAudioContext() {
+            if (!audioContextRef) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioContextRef = new AudioCtx();
+            }
+            if (audioContextRef && audioContextRef.state === 'suspended') {
+                audioContextRef.resume().catch(() => {});
+            }
+            return audioContextRef;
+        }
+
+        function playInteractionSfx(type) {
+            if (!sfxActive) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                const t = ctx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, t);
+                    osc.frequency.exponentialRampToValueAtTime(680, t + 0.07);
+                    gain.gain.setValueAtTime(0.09, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+                    osc.start(t);
+                    osc.stop(t + 0.07);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, t);
+                    osc.frequency.setValueAtTime(659.25, t + 0.09);
+                    osc.frequency.setValueAtTime(783.99, t + 0.18);
+                    gain.gain.setValueAtTime(0.13, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+                    osc.start(t);
+                    osc.stop(t + 0.32);
+                } else if (type === 'retry') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, t);
+                    osc.frequency.linearRampToValueAtTime(200, t + 0.18);
+                    gain.gain.setValueAtTime(0.08, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+                    osc.start(t);
+                    osc.stop(t + 0.19);
+                }
+            } catch (e) {
+                // Abaikan jika audio diblokir browser
+            }
+        }
+
+        function toggleSfx() {
+            sfxActive = !sfxActive;
+            document.getElementById('btn-sfx').textContent = sfxActive ? '🔔' : '🔕';
+            if (sfxActive) playInteractionSfx('click');
+        }
+
+        function stopNarration() {
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {
+                    // Abaikan
+                }
+            }
+            isNarrating = false;
+            updateNarasiUi();
+        }
+
+        function updateNarasiUi() {
+            const icon = document.getElementById('narasi-icon');
+            const label = document.getElementById('narasi-text');
+            if (!icon || !label) return;
+            if (isNarrating) {
+                icon.textContent = '⏹️';
+                label.textContent = 'Stop';
+            } else {
+                icon.textContent = '🔊';
+                label.textContent = 'Suara';
+            }
+        }
+
+        function speakIndonesian(text) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.92;
+
+                utterance.onstart = () => {
+                    isNarrating = true;
+                    updateNarasiUi();
+                };
+                utterance.onend = () => {
+                    isNarrating = false;
+                    updateNarasiUi();
+                };
+                utterance.onerror = () => {
+                    isNarrating = false;
+                    updateNarasiUi();
+                };
+
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                isNarrating = false;
+                updateNarasiUi();
+            }
+        }
+
+        function toggleNarration() {
+            playInteractionSfx('click');
+            if (isNarrating) {
+                stopNarration();
+                return;
+            }
+
+            if (currentSection === 'materi') {
+                speakCurrentMateriPart();
+                return;
+            }
+
+            let script = '';
+            if (currentSection === 'sampul') {
+                script = 'Selamat datang di Jurnal Identitas Lingkungan Kita, Pendidikan Pancasila Kelas 4 SD. Mari mengenal keberagaman suku bangsa, bahasa daerah, budaya, pekerjaan warga, serta sikap rukun di lingkungan tempat tinggal.';
+            } else if (currentSection === 'panduan') {
+                script = 'Tujuan pembelajaran kita adalah mengenal keberagaman identitas warga, menghargai peran pekerjaan di lingkungan, dan membiasakan sikap rukun di RT, RW, desa, atau kelurahan.';
+            } else if (currentSection === 'praktik') {
+                script = 'Selamat datang di Zona Praktik Lapangan. Cocokkan identitas atau sikap di lingkungan dan selesaikan studi kasus warga sekitar untuk mengumpulkan bintang.';
+            } else if (currentSection === 'kuis') {
+                const q = quiz10Questions[currentQuizIdx];
+                script = `Soal nomor ${currentQuizIdx + 1}. ${q.context} ${q.question}`;
+            }
+
+            if (script) speakIndonesian(script);
+        }
+
+        // -----------------------------------------------------------------
+        // 2. NAVIGASI 5 HALAMAN JURNAL
+        // -----------------------------------------------------------------
+        const journalPages = ['sampul', 'panduan', 'materi', 'praktik', 'kuis'];
+        let currentSection = 'sampul';
+
+        function navigateSection(secId) {
+            playInteractionSfx('click');
+            stopNarration();
+            currentSection = secId;
+
+            document.querySelectorAll('.journal-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('sec-' + secId);
+            if (target) target.classList.remove('hidden');
+
+            // Perbarui status tombol navigasi atas
+            document.querySelectorAll('.top-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-[#14532D]', 'text-[#FAF6EE]');
+                if (!btn.classList.contains('bg-white')) {
+                    btn.classList.add('bg-white', 'text-[#14532D]');
+                }
+            });
+
+            const idx = journalPages.indexOf(secId);
+            const pct = Math.round(((idx + 1) / journalPages.length) * 100);
+            document.getElementById('journal-progress-fill').style.width = pct + '%';
+            document.getElementById('journal-progress-label').textContent = `Halaman ${idx + 1} / ${journalPages.length}`;
+
+            document.getElementById('footer-prev-btn').disabled = (idx <= 0);
+            document.getElementById('footer-next-btn').disabled = (idx >= journalPages.length - 1);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevJournalPage() {
+            const idx = journalPages.indexOf(currentSection);
+            if (idx > 0) navigateSection(journalPages[idx - 1]);
+        }
+
+        function nextJournalPage() {
+            const idx = journalPages.indexOf(currentSection);
+            if (idx < journalPages.length - 1) navigateSection(journalPages[idx + 1]);
+        }
+
+        // -----------------------------------------------------------------
+        // 3. MATERI INTERAKTIF (3 BAGIAN)
+        // -----------------------------------------------------------------
+        let currentMateriPart = 1;
+
+        function switchMateriPart(partNum) {
+            playInteractionSfx('click');
+            stopNarration();
+            currentMateriPart = partNum;
+
+            for (let i = 1; i <= 3; i++) {
+                const pane = document.getElementById('materi-part-' + i);
+                const btn = document.getElementById('btn-part-' + i);
+                if (i === partNum) {
+                    pane.classList.remove('hidden');
+                    btn.classList.remove('bg-white', 'text-[#14532D]', 'text-[#C2410C]', 'text-[#1D4ED8]');
+                    btn.classList.add('bg-[#14532D]', 'text-[#FAF6EE]');
+                } else {
+                    pane.classList.add('hidden');
+                    btn.classList.remove('bg-[#14532D]', 'text-[#FAF6EE]');
+                    btn.classList.add('bg-white');
+                    if (i === 1) btn.classList.add('text-[#14532D]');
+                    if (i === 2) btn.classList.add('text-[#C2410C]');
+                    if (i === 3) btn.classList.add('text-[#1D4ED8]');
+                }
+            }
+        }
+
+        // Bagian 1: Kartu Identitas Warga Sekitar
+        const identitasItems = [
+            {
+                id: 'suku',
+                title: "Suku Bangsa",
+                tag: "Asal Daerah",
+                ringkas: "Kelompok masyarakat dengan sejarah, budaya, dan asal daerah yang beragam di Indonesia.",
+                contoh: "Di satu RT bisa ada warga bersuku Sunda, Jawa, Batak, Minang, Bugis, Bali, atau Papua yang hidup berdampingan."
+            },
+            {
+                id: 'bahasa',
+                title: "Bahasa Daerah",
+                tag: "Sapaan & Percakapan",
+                ringkas: "Bahasa khas daerah tertentu yang sering dipakai di rumah atau acara adat, sementara bahasa Indonesia menyatukan kita semua.",
+                contoh: "Menyapa dengan ramah menggunakan bahasa daerah saat bertamu, lalu memakai bahasa Indonesia agar semua teman mengerti."
+            },
+            {
+                id: 'budaya',
+                title: "Pakaian Adat, Rumah Adat & Tradisi Lokal",
+                tag: "Warisan Budaya",
+                ringkas: "Ciri khas budaya setempat seperti busana adat, bentuk rumah tradisional, makanan khas, dan tradisi warga.",
+                contoh: "Menampilkan tarian daerah atau ikut meramaikan pawai budaya kampung saat peringatan hari besar."
+            },
+            {
+                id: 'profesi',
+                title: "Pekerjaan / Profesi Warga Sekitar",
+                tag: "Peran Sehari-hari",
+                ringkas: "Kegiatan kerja yang dilakukan warga untuk memenuhi kebutuhan hidup sekaligus membantu masyarakat.",
+                contoh: "Petani menanam padi, penjahit menjahit seragam, guru mengajar di sekolah, dan petugas kebersihan merawat lingkungan."
+            }
+        ];
+
+        function renderIdentitasCards() {
+            const wrap = document.getElementById('identitas-cards-grid');
+            wrap.innerHTML = identitasItems.map(item => `
+                <div onclick="toggleIdentitasCard('${item.id}')" class="cursor-pointer bg-[#FAF6EE] hover:bg-white border-2 border-[#14532D] rounded-xl p-4 sm:p-5 transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="inline-block bg-white border border-[#14532D] text-[#14532D] text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded mb-1.5">
+                                ${item.tag}
+                            </span>
+                            <h4 class="font-editorial font-extrabold text-base sm:text-lg text-[#14532D]">
+                                ${item.title}
+                            </h4>
+                        </div>
+                        <span id="id-sign-${item.id}" class="font-editorial font-extrabold text-base text-[#C2410C]">+</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-stone-700 font-semibold mt-2 leading-relaxed">
+                        ${item.ringkas}
+                    </p>
+
+                    <div id="id-example-${item.id}" class="hidden mt-3 pt-3 border-t border-dashed border-[#14532D]/40 text-xs sm:text-sm text-[#14532D] font-bold bg-[#ECFDF5] p-3 rounded-lg">
+                        Contoh di sekitar kita: ${item.contoh}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleIdentitasCard(id) {
+            playInteractionSfx('click');
+            const box = document.getElementById('id-example-' + id);
+            const sign = document.getElementById('id-sign-' + id);
+            if (!box || !sign) return;
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                sign.textContent = '−';
+            } else {
+                box.classList.add('hidden');
+                sign.textContent = '+';
+            }
+        }
+
+        // Bagian 2: Mode Sorot Budaya Lokal & Peran Profesi
+        const sorotState = { budaya: false, profesi: false };
+
+        function toggleHighlightMode(kind) {
+            playInteractionSfx('click');
+            sorotState[kind] = !sorotState[kind];
+
+            const btnBudaya = document.getElementById('btn-sorot-budaya');
+            const btnProfesi = document.getElementById('btn-sorot-profesi');
+
+            if (sorotState.budaya) {
+                btnBudaya.classList.remove('bg-white', 'text-[#C2410C]');
+                btnBudaya.classList.add('bg-[#C2410C]', 'text-white');
+            } else {
+                btnBudaya.classList.remove('bg-[#C2410C]', 'text-white');
+                btnBudaya.classList.add('bg-white', 'text-[#C2410C]');
+            }
+
+            if (sorotState.profesi) {
+                btnProfesi.classList.remove('bg-white', 'text-[#1D4ED8]');
+                btnProfesi.classList.add('bg-[#1D4ED8]', 'text-white');
+            } else {
+                btnProfesi.classList.remove('bg-[#1D4ED8]', 'text-white');
+                btnProfesi.classList.add('bg-white', 'text-[#1D4ED8]');
+            }
+
+            renderBudayaProfesiNote();
+        }
+
+        function renderBudayaProfesiNote() {
+            const bClass = sorotState.budaya ? 'sorot-budaya' : '';
+            const pClass = sorotState.profesi ? 'sorot-rukun' : '';
+
+            document.getElementById('catatan-budaya-profesi').innerHTML =
+                `Di lingkungan kita, warga melestarikan <span class="${bClass}">pakaian adat, rumah adat, dan tradisi syukuran panen</span> dengan bangga. ` +
+                `Sementara itu, berbagai pekerjaan warga seperti <span class="${pClass}">petani, pedagang, guru, penjahit, dan petugas kebersihan</span> saling melengkapi agar kebutuhan keluarga terpenuhi setiap hari.`;
+        }
+
+        // Bagian 3: Sikap Rukun di RT/RW/Desa/Kelurahan
+        const envAreaInfo = {
+            rtrw: {
+                title: "Sikap Rukun & Menghargai Perbedaan di Lingkungan RT / RW",
+                subtitle: "Tetangga dekat rumah dan kegiatan warga sehari-hari",
+                points: [
+                    "Menyapa tetangga yang berbeda suku atau bahasa daerah dengan senyum dan salam sopan.",
+                    "Ikut membantu kerja bakti membersihkan jalan RT atau merapikan pos ronda sesuai kemampuan anak.",
+                    "Menjaga ketenangan saat ada tetangga yang sedang beribadah atau beristirahat."
+                ]
+            },
+            desa: {
+                title: "Sikap Rukun & Menghargai Perbedaan di Lingkungan Desa / Kelurahan",
+                subtitle: "Kegiatan masyarakat luas, tradisi lokal, dan pelayanan warga",
+                points: [
+                    "Menghormati tradisi lokal, pentas seni, dan perayaan hari besar masyarakat desa atau kelurahan.",
+                    "Bersikap sopan dan menghargai semua warga tanpa memandang jenis pekerjaan atau asal usul.",
+                    "Membuang sampah pada tempatnya dan merawat fasilitas umum seperti balai warga, taman, dan jalan desa."
+                ]
+            }
+        };
+
+        let activeEnvArea = 'rtrw';
+
+        function selectEnvArea(areaKey) {
+            playInteractionSfx('click');
+            activeEnvArea = areaKey;
+
+            ['rtrw', 'desa'].forEach(k => {
+                const btn = document.getElementById('env-btn-' + k);
+                if (k === areaKey) {
+                    btn.classList.remove('bg-white', 'text-[#14532D]');
+                    btn.classList.add('bg-[#14532D]', 'text-[#FAF6EE]');
+                } else {
+                    btn.classList.remove('bg-[#14532D]', 'text-[#FAF6EE]');
+                    btn.classList.add('bg-white', 'text-[#14532D]');
+                }
+            });
+
+            renderEnvAreaCard();
+        }
+
+        function renderEnvAreaCard() {
+            const info = envAreaInfo[activeEnvArea];
+            const card = document.getElementById('env-area-card');
+            card.innerHTML = `
+                <div class="mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#C2410C]">${info.subtitle}</span>
+                    <h4 class="font-editorial font-extrabold text-lg sm:text-xl text-[#14532D]">${info.title}</h4>
+                </div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-stone-800 font-semibold">
+                    ${info.points.map((pt, i) => `
+                        <li class="flex items-start gap-2.5 bg-[#FAF6EE] p-3 rounded-xl border border-[#14532D]/30">
+                            <span class="w-6 h-6 rounded bg-[#14532D] text-[#FAF6EE] font-editorial font-extrabold text-xs flex items-center justify-center flex-shrink-0">${i + 1}</span>
+                            <span>${pt}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        function speakCurrentMateriPart() {
+            playInteractionSfx('click');
+            if (isNarrating) {
+                stopNarration();
+                return;
+            }
+            if (currentMateriPart === 1) {
+                speakIndonesian('Bagian 1: Mengenal Identitas Warga Sekitar. Warga di lingkungan tempat tinggal memiliki keberagaman suku bangsa, bahasa daerah, pakaian dan rumah adat, tradisi lokal, serta pekerjaan sehari-hari.');
+            } else if (currentMateriPart === 2) {
+                speakIndonesian('Bagian 2: Keberagaman Budaya dan Profesi di Lingkungan. Tradisi lokal memperkaya budaya kita, sedangkan pekerjaan warga saling melengkapi kebutuhan masyarakat.');
+            } else {
+                const info = envAreaInfo[activeEnvArea];
+                speakIndonesian(`${info.title}. ${info.points.join(' ')}`);
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 4. ZONA PRAKTIK LAPANGAN (PENGHITUNG BINTANG 0/6)
+        // -----------------------------------------------------------------
+        const collectedPraktikStars = new Set();
+
+        function updatePraktikStars() {
+            const total = collectedPraktikStars.size;
+            document.getElementById('header-star-count').textContent = total;
+            document.getElementById('praktik-star-count').textContent = total;
+        }
+
+        const matchItems3 = [
+            {
+                id: 'm1',
+                clue: "Warga di RT 03 berasal dari suku Sunda, Bugis, dan Minang, namun mereka saling menyapa dan bekerja sama membersihkan selokan.",
+                options: [
+                    "Keberagaman Suku & Sikap Rukun",
+                    "Hanya Satu Pekerjaan Warga",
+                    "Mengabaikan Tetangga Baru"
+                ],
+                correctIdx: 0,
+                reason: "Benar! Keberagaman suku bangsa tetap diiringi sikap rukun dan gotong royong."
+            },
+            {
+                id: 'm2',
+                clue: "Pak Darma menanam padi di sawah, Bu Wati menjahit seragam sekolah, dan Bu Ratna mengajar di SD.",
+                options: [
+                    "Tradisi Rumah Adat",
+                    "Keberagaman Pekerjaan / Profesi Warga",
+                    "Bahasa Daerah di Rumah"
+                ],
+                correctIdx: 1,
+                reason: "Tepat! Petani, penjahit, dan guru adalah contoh keberagaman pekerjaan warga sekitar."
+            },
+            {
+                id: 'm3',
+                clue: "Saat festival budaya kelurahan, warga mengenakan pakaian adat daerah masing-masing dengan penuh kebanggaan dan saling menghormati.",
+                options: [
+                    "Menghargai Budaya & Tradisi Lokal",
+                    "Membeda-bedakan Asal Daerah",
+                    "Membunyikan Musik Keras Saat Ibadah"
+                ],
+                correctIdx: 0,
+                reason: "Hebat! Menghargai pakaian adat dan tradisi lokal memperkuat kerukunan di lingkungan."
+            }
+        ];
+
+        const caseStudies3 = [
+            {
+                id: 'cs1',
+                story: "Di sebelah rumahmu ada keluarga baru yang berbicara dengan bahasa daerah tertentu saat berkumpul di rumah. Saat bertemu di jalan, mereka menyapamu dengan ramah.",
+                options: [
+                    "Membalas sapaan dengan ramah dan berbahasa Indonesia yang sopan",
+                    "Menertawakan logat bahasa daerah mereka",
+                    "Menutup pintu dan tidak mau menyapa"
+                ],
+                correctIdx: 0,
+                reason: "Sangat tepat! Membalas sapaan dengan ramah menunjukkan sikap menghargai perbedaan."
+            },
+            {
+                id: 'cs2',
+                story: "Ketua RW mengajak warga dan anak-anak ikut kerja bakti menanam pohon di taman RW pada hari Minggu pagi.",
+                options: [
+                    "Ikut membantu kegiatan ringan seperti menyiram tanaman atau memungut daun kering",
+                    "Membuang bungkus jajanan sembarangan di taman",
+                    "Merusak tanaman yang baru ditanam"
+                ],
+                correctIdx: 0,
+                reason: "Benar! Anak SD bisa ikut menjaga taman RW dengan tugas ringan yang aman dan bermanfaat."
+            },
+            {
+                id: 'cs3',
+                story: "Pak tukang sayur langganan di kompleks datang pagi hari saat hujan rintik agar warga tetap bisa memasak sarapan.",
+                options: [
+                    "Bersikap sopan, menghargai pekerjaannya, dan tidak menawar dengan kasar",
+                    "Mengejek pekerjaan penjual sayur",
+                    "Membiarkan dagangannya basah tanpa permisi"
+                ],
+                correctIdx: 0,
+                reason: "Tepat sekali! Setiap pekerjaan warga patut dihargai karena membantu kebutuhan sehari-hari."
+            }
+        ];
+
+        function renderMatchActivity() {
+            const wrap = document.getElementById('match-activity-list');
+            wrap.innerHTML = matchItems3.map((item, idx) => `
+                <div class="bg-[#FAF6EE] border-2 border-[#14532D] rounded-xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase text-[#14532D]">Kartu Cocok ${idx + 1}</span>
+                        <span id="p-badge-${item.id}" class="text-xs font-bold text-stone-500">Belum mendapat bintang</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-stone-800 mb-3">"${item.clue}"</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="p-opts-${item.id}">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkPraktikChoice('${item.id}', ${oIdx})" class="mag-btn text-left px-3.5 py-2.5 rounded-lg border-2 border-[#14532D] bg-white hover:bg-[#ECFDF5] text-xs font-extrabold text-[#14532D]">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="p-fb-${item.id}" class="hidden mt-3 p-3 rounded-lg text-xs sm:text-sm font-bold"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderCaseStudies() {
+            const wrap = document.getElementById('case-study-list');
+            wrap.innerHTML = caseStudies3.map((cs, idx) => `
+                <div class="bg-white border-2 border-[#C2410C] rounded-xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase text-[#C2410C]">Studi Kasus ${idx + 1}</span>
+                        <span id="p-badge-${cs.id}" class="text-xs font-bold text-stone-500">Belum mendapat bintang</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-stone-800 mb-3">${cs.story}</p>
+                    <div class="space-y-2" id="p-opts-${cs.id}">
+                        ${cs.options.map((opt, oIdx) => `
+                            <button onclick="checkPraktikChoice('${cs.id}', ${oIdx})" class="mag-btn w-full text-left px-4 py-2.5 rounded-lg border-2 border-stone-300 bg-[#FAF6EE] hover:bg-[#FFF7ED] hover:border-[#C2410C] text-xs sm:text-sm font-bold text-stone-800">
+                                ${String.fromCharCode(65 + oIdx)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="p-fb-${cs.id}" class="hidden mt-3 p-3 rounded-lg text-xs sm:text-sm font-bold"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkPraktikChoice(id, chosenIdx) {
+            const allItems = [...matchItems3, ...caseStudies3];
+            const item = allItems.find(d => d.id === id);
+            const fb = document.getElementById('p-fb-' + id);
+            const badge = document.getElementById('p-badge-' + id);
+            const optsBox = document.getElementById('p-opts-' + id);
+
+            fb.classList.remove('hidden', 'bg-[#ECFDF5]', 'text-[#14532D]', 'border', 'border-[#14532D]', 'bg-[#FEF2F2]', 'text-[#991B1B]', 'border-[#DC2626]');
+
+            if (chosenIdx === item.correctIdx) {
+                playInteractionSfx('success');
+                fb.classList.add('bg-[#ECFDF5]', 'text-[#14532D]', 'border', 'border-[#14532D]');
+                fb.textContent = `★ ${item.reason}`;
+                badge.textContent = '✓ +1 Bintang';
+                badge.className = 'text-xs font-extrabold text-[#14532D]';
+
+                collectedPraktikStars.add(id);
+                updatePraktikStars();
+
+                Array.from(optsBox.children).forEach((btn, i) => {
+                    btn.disabled = true;
+                    if (i === chosenIdx) {
+                        btn.classList.remove('bg-white', 'bg-[#FAF6EE]', 'text-[#14532D]', 'text-stone-800');
+                        btn.classList.add('bg-[#14532D]', 'text-[#FAF6EE]', 'border-[#14532D]');
+                    } else {
+                        btn.classList.add('opacity-45');
+                    }
+                });
+            } else {
+                playInteractionSfx('retry');
+                fb.classList.add('bg-[#FEF2F2]', 'text-[#991B1B]', 'border', 'border-[#DC2626]');
+                fb.textContent = 'Belum tepat. Coba pilih jawaban yang paling mencerminkan sikap rukun dan menghargai identitas warga!';
+            }
+        }
+
+        function resetPraktikLapangan() {
+            playInteractionSfx('click');
+            collectedPraktikStars.clear();
+            updatePraktikStars();
+            renderMatchActivity();
+            renderCaseStudies();
+        }
+
+        // -----------------------------------------------------------------
+        // 5. KUIS EVALUASI 10 SOAL PILIHAN GANDA
+        // -----------------------------------------------------------------
+        const quiz10Questions = [
+            {
+                context: "Di lingkungan RT tempat tinggalmu, ada warga yang berasal dari berbagai suku bangsa dan daerah.",
+                question: "Sikap yang paling baik saat bertemu tetangga yang berbeda suku bangsa adalah...",
+                options: [
+                    "Menyapa dengan ramah dan berteman rukun",
+                    "Menjauhi mereka karena berbeda asal daerah",
+                    "Mengejek logat bicara mereka",
+                    "Hanya mau menyapa tetangga yang satu suku"
+                ],
+                correctIndex: 0,
+                explanation: "Menyapa dengan ramah dan berteman rukun menjaga persaudaraan antarwarga di lingkungan tempat tinggal."
+            },
+            {
+                context: "Di rumah, kakak dan adik berbicara memakai bahasa daerah bersama nenek, sedangkan saat bermain bersama teman dari daerah lain mereka memakai bahasa Indonesia.",
+                question: "Mengapa bahasa Indonesia penting digunakan saat berbicara dengan teman dari daerah berbeda?",
+                options: [
+                    "Agar semua teman saling memahami maksud pembicaraan dengan mudah",
+                    "Supaya bahasa daerah tidak pernah dipakai lagi",
+                    "Agar teman dari daerah lain merasa bingung",
+                    "Karena bahasa daerah dilarang di lingkungan"
+                ],
+                correctIndex: 0,
+                explanation: "Bahasa Indonesia membantu komunikasi agar semua warga dan teman dari berbagai daerah dapat saling mengerti."
+            },
+            {
+                context: "Saat peringatan hari jadi desa atau kelurahan, warga mengadakan pentas seni dan pameran pakaian adat serta makanan daerah.",
+                question: "Bagaimana sikap kita menyaksikan keberagaman budaya lokal tersebut?",
+                options: [
+                    "Menghargai, menonton dengan tertib, dan ikut melestarikannya",
+                    "Mengganggu jalannya pentas seni warga",
+                    "Mencela pakaian adat daerah lain",
+                    "Membuang sampah sembarangan di lokasi acara"
+                ],
+                correctIndex: 0,
+                explanation: "Menghargai dan menjaga tradisi lokal menumbuhkan rasa cinta budaya dan kerukunan di desa atau kelurahan."
+            },
+            {
+                context: "Di sekitar tempat tinggal kita ada warga yang bekerja sebagai petani, pedagang, guru, penjahit, dan petugas kebersihan.",
+                question: "Pernyataan yang benar tentang keberagaman pekerjaan warga sekitar adalah...",
+                options: [
+                    "Setiap pekerjaan saling membantu memenuhi kebutuhan masyarakat",
+                    "Hanya satu jenis pekerjaan yang paling penting",
+                    "Pekerjaan kebersihan tidak perlu dihargai",
+                    "Warga tidak saling membutuhkan satu sama lain"
+                ],
+                correctIndex: 0,
+                explanation: "Berbagai profesi di lingkungan sekitar saling melengkapi sehingga kebutuhan warga dapat terpenuhi."
+            },
+            {
+                context: "Di RW 05 diadakan kerja bakti membersihkan saluran air sebelum musim hujan tiba.",
+                question: "Contoh peran yang dapat dilakukan anak SD dalam kerja bakti lingkungan adalah...",
+                options: [
+                    "Membantu memungut sampah daun kering di tepi jalan yang aman",
+                    "Melempar batu ke kaca rumah tetangga",
+                    "Bermain air kotor di saluran air yang tersumbat",
+                    "Mengganggu warga yang sedang bekerja"
+                ],
+                correctIndex: 0,
+                explanation: "Anak SD dapat membantu dengan tugas ringan yang aman, seperti memungut sampah kering atau menyiram tanaman."
+            },
+            {
+                context: "Sebuah rumah adat memiliki bentuk atap yang khas dan diwariskan turun-temurun oleh masyarakat setempat.",
+                question: "Rumah adat merupakan salah satu bentuk...",
+                options: [
+                    "Identitas budaya masyarakat di daerah tertentu",
+                    "Alat transportasi modern",
+                    "Peralatan tulis di sekolah",
+                    "Peraturan lalu lintas di jalan raya"
+                ],
+                correctIndex: 0,
+                explanation: "Rumah adat merupakan bagian dari identitas dan warisan budaya masyarakat daerah."
+            },
+            {
+                context: "Seorang tetangga yang berprofesi sebagai pedagang buah sedang menata dagangannya di depan kios.",
+                question: "Sikap menghargai pekerjaan warga sekitar pada situasi tersebut adalah...",
+                options: [
+                    "Berbicara dengan sopan, mengantre tertib, dan tidak merusak dagangan",
+                    "Mengambil buah tanpa izin",
+                    "Menertawakan kios yang sederhana",
+                    "Menghalangi jalan masuk kios"
+                ],
+                correctIndex: 0,
+                explanation: "Bersikap sopan dan tertib saat berbelanja adalah cara sederhana menghargai usaha dan pekerjaan warga."
+            },
+            {
+                context: "Di kelurahan tempat tinggalmu, ada warga yang sedang melaksanakan ibadah keagamaan pada hari tertentu.",
+                question: "Sikap rukun yang harus kita tunjukkan adalah...",
+                options: [
+                    "Menjaga ketenangan dan menghormati warga yang sedang beribadah",
+                    "Membunyikan suara bising di dekat tempat ibadah",
+                    "Melarang tetangga menjalankan ibadahnya",
+                    "Mengajak teman mengejek kegiatan ibadah tersebut"
+                ],
+                correctIndex: 0,
+                explanation: "Menjaga ketenangan dan saling menghormati merupakan kunci kerukunan di RT, RW, desa, maupun kelurahan."
+            },
+            {
+                context: "Budi dan teman-temannya tinggal di lingkungan yang warganya berasal dari berbagai latar belakang budaya.",
+                question: "Apa manfaat hidup rukun di tengah masyarakat yang beragam identitasnya?",
+                options: [
+                    "Lingkungan menjadi aman, nyaman, dan penuh persaudaraan",
+                    "Sering terjadi pertengkaran antarwarga",
+                    "Warga saling curiga satu sama lain",
+                    "Kegiatan bersama menjadi terhambat"
+                ],
+                correctIndex: 0,
+                explanation: "Sikap saling menghargai dan rukun membuat lingkungan tempat tinggal terasa aman, damai, dan akrab."
+            },
+            {
+                context: "Kamu menemukan buku cerita milik adik tetangga yang terjatuh di jalan setapak RT.",
+                question: "Tindakan yang paling mencerminkan sikap peduli dan rukun di lingkungan adalah...",
+                options: [
+                    "Mengambil buku tersebut dan mengembalikannya dengan sopan",
+                    "Menyembunyikannya agar tidak diketahui siapa pun",
+                    "Meninggalkannya hingga terkena hujan",
+                    "Menyobek halaman bukunya"
+                ],
+                correctIndex: 0,
+                explanation: "Mengembalikan barang milik tetangga dengan sopan menunjukkan sikap jujur, peduli, dan rukun."
+            }
+        ];
+
+        let quizStudentName = '';
+        let currentQuizIdx = 0;
+        let quizSelectedAnswers = new Array(quiz10Questions.length).fill(null);
+
+        function beginQuiz10() {
+            playInteractionSfx('click');
+            stopNarration();
+            const input = document.getElementById('siswa-nama');
+            quizStudentName = input ? input.value.trim() : '';
+
+            document.getElementById('quiz-start-panel').classList.add('hidden');
+            document.getElementById('quiz-question-panel').classList.remove('hidden');
+            document.getElementById('quiz-status-badge').classList.remove('hidden');
+
+            renderQuizNumberGrid();
+            renderActiveQuizQuestion();
+        }
+
+        function renderQuizNumberGrid() {
+            const wrap = document.getElementById('quiz-num-buttons');
+            wrap.innerHTML = quiz10Questions.map((_, idx) => {
+                const isCurrent = (idx === currentQuizIdx);
+                const isAnswered = (quizSelectedAnswers[idx] !== null);
+
+                let cls = 'bg-white text-stone-700 border-stone-300 hover:bg-[#EFF6FF]';
+                if (isCurrent) {
+                    cls = 'bg-[#1D4ED8] text-white border-[#1D4ED8]';
+                } else if (isAnswered) {
+                    cls = 'bg-[#ECFDF5] text-[#14532D] border-[#14532D]';
+                }
+
+                return `
+                    <button onclick="jumpToQuizNum(${idx})" class="mag-btn py-2 rounded-lg border-2 font-editorial font-extrabold text-xs sm:text-sm ${cls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const count = quizSelectedAnswers.filter(a => a !== null).length;
+            document.getElementById('quiz-answered-num').textContent = count;
+        }
+
+        function jumpToQuizNum(idx) {
+            playInteractionSfx('click');
+            currentQuizIdx = idx;
+            document.getElementById('quiz-incomplete-note').classList.add('hidden');
+            renderQuizNumberGrid();
+            renderActiveQuizQuestion();
+        }
+
+        function renderActiveQuizQuestion() {
+            const q = quiz10Questions[currentQuizIdx];
+            document.getElementById('quiz-active-number').textContent = currentQuizIdx + 1;
+            document.getElementById('quiz-context-text').textContent = q.context;
+            document.getElementById('quiz-prompt-text').textContent = `${currentQuizIdx + 1}. ${q.question}`;
+
+            const box = document.getElementById('quiz-choices-box');
+            box.innerHTML = q.options.map((opt, idx) => {
+                const chosen = (quizSelectedAnswers[currentQuizIdx] === idx);
+                const rowCls = chosen
+                    ? 'bg-[#14532D] text-[#FAF6EE] border-[#14532D]'
+                    : 'bg-white text-stone-800 border-stone-300 hover:bg-[#FAF6EE] hover:border-[#14532D]';
+                const letterCls = chosen
+                    ? 'bg-[#FAF6EE] text-[#14532D]'
+                    : 'bg-[#FAF6EE] text-[#14532D] border border-[#14532D]';
+
+                return `
+                    <button onclick="pickQuizAnswer(${idx})" class="mag-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 font-bold text-xs sm:text-sm flex items-center gap-3 ${rowCls}">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center font-editorial font-extrabold text-xs flex-shrink-0 ${letterCls}">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('btn-prev-quiz').disabled = (currentQuizIdx === 0);
+            document.getElementById('btn-next-quiz').disabled = (currentQuizIdx === quiz10Questions.length - 1);
+        }
+
+        function pickQuizAnswer(idx) {
+            playInteractionSfx('click');
+            quizSelectedAnswers[currentQuizIdx] = idx;
+            document.getElementById('quiz-incomplete-note').classList.add('hidden');
+            renderQuizNumberGrid();
+            renderActiveQuizQuestion();
+        }
+
+        function goPrevQuiz() {
+            if (currentQuizIdx > 0) {
+                playInteractionSfx('click');
+                currentQuizIdx--;
+                renderQuizNumberGrid();
+                renderActiveQuizQuestion();
+            }
+        }
+
+        function goNextQuiz() {
+            if (currentQuizIdx < quiz10Questions.length - 1) {
+                playInteractionSfx('click');
+                currentQuizIdx++;
+                renderQuizNumberGrid();
+                renderActiveQuizQuestion();
+            }
+        }
+
+        function checkBeforeFinishQuiz() {
+            const unanswered = quizSelectedAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                playInteractionSfx('retry');
+                document.getElementById('quiz-incomplete-text').textContent =
+                    `Masih ada ${unanswered} soal yang belum terjawab. Kamu bisa melengkapinya atau langsung melihat skor.`;
+                document.getElementById('quiz-incomplete-note').classList.remove('hidden');
+                return;
+            }
+            submitQuiz10();
+        }
+
+        function submitQuiz10() {
+            playInteractionSfx('success');
+            stopNarration();
+
+            let correctTotal = 0;
+            quiz10Questions.forEach((q, idx) => {
+                if (quizSelectedAnswers[idx] === q.correctIndex) {
+                    correctTotal++;
+                }
+            });
+
+            const score = correctTotal * 10;
+            let feedback = 'Terus berlatih mengenal identitas masyarakat dan sikap rukun di lingkungan sekitar ya!';
+            if (score >= 90) {
+                feedback = 'Luar biasa! Pemahamanmu tentang identitas masyarakat dan sikap rukun di lingkungan sangat matang.';
+            } else if (score >= 70) {
+                feedback = 'Bagus sekali! Kamu sudah memahami banyak sikap rukun dan menghargai keberagaman warga.';
+            }
+
+            document.getElementById('quiz-question-panel').classList.add('hidden');
+            document.getElementById('quiz-status-badge').classList.add('hidden');
+            document.getElementById('quiz-summary-panel').classList.remove('hidden');
+
+            document.getElementById('summary-student-heading').textContent = quizStudentName
+                ? `Hasil Belajar: ${quizStudentName}`
+                : 'Hasil Belajar: Siswa Kelas 4 SD';
+            document.getElementById('summary-feedback-msg').textContent = feedback;
+            document.getElementById('summary-score-display').textContent = score;
+            document.getElementById('summary-correct-num').textContent = correctTotal;
+
+            const expList = document.getElementById('quiz-explanations-list');
+            expList.innerHTML = quiz10Questions.map((q, idx) => {
+                const ans = quizSelectedAnswers[idx];
+                const isRight = (ans === q.correctIndex);
+                const chosenLabel = (ans !== null) ? q.options[ans] : '(Belum dijawab)';
+
+                return `
+                    <div class="p-4 rounded-xl border-2 ${isRight ? 'bg-[#ECFDF5] border-[#14532D]' : 'bg-[#FEF2F2] border-[#C2410C]'}">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="font-editorial font-extrabold text-xs sm:text-sm text-stone-900">
+                                Soal ${idx + 1}. ${q.question}
+                            </span>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-extrabold flex-shrink-0 ${isRight ? 'bg-[#14532D] text-[#FAF6EE]' : 'bg-[#C2410C] text-white'}">
+                                ${isRight ? 'Benar (+10)' : 'Perlu Diperhatikan'}
+                            </span>
+                        </div>
+                        <p class="text-xs text-stone-700 font-bold mb-1">
+                            Jawabanmu: ${chosenLabel}
+                        </p>
+                        ${!isRight ? `<p class="text-xs text-[#14532D] font-extrabold mb-1">Jawaban Tepat: ${q.options[q.correctIndex]}</p>` : ''}
+                        <p class="text-xs text-stone-700 font-semibold bg-white/90 p-2.5 rounded-lg border border-stone-300 mt-1.5">
+                            <strong>Pembahasan:</strong> ${q.explanation}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz10() {
+            playInteractionSfx('click');
+            currentQuizIdx = 0;
+            quizSelectedAnswers = new Array(quiz10Questions.length).fill(null);
+            document.getElementById('quiz-incomplete-note').classList.add('hidden');
+            document.getElementById('quiz-summary-panel').classList.add('hidden');
+            document.getElementById('quiz-question-panel').classList.remove('hidden');
+            document.getElementById('quiz-status-badge').classList.remove('hidden');
+            renderQuizNumberGrid();
+            renderActiveQuizQuestion();
+        }
+
+        // -----------------------------------------------------------------
+        // 6. INISIALISASI HALAMAN
+        // -----------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateSection('sampul');
+            renderIdentitasCards();
+            renderBudayaProfesiNote();
+            renderEnvAreaCard();
+            renderMatchActivity();
+            renderCaseStudies();
+            updatePraktikStars();
+        });
+    </script>
+</body>
+</html>
