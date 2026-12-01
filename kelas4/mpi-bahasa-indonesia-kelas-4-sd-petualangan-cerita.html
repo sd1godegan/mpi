@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Memahami Cerita & Pesan Baik - Bahasa Indonesia Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Quicksand (Ramah Anak & Mudah Dibaca) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        cerah: {
+                            biru: '#38BDF8',
+                            biruTua: '#0284C7',
+                            kuning: '#FACC15',
+                            kuningTua: '#EAB308',
+                            hijau: '#4ADE80',
+                            hijauTua: '#16A34A',
+                            oranye: '#FB923C',
+                            oranyeTua: '#EA580C',
+                            ungu: '#C084FC',
+                            unguTua: '#9333EA',
+                            pink: '#F472B6',
+                            latar: '#F0F9FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Gaya Ramah Anak & Animasi Lembut */
+        body {
+            background-color: #E0F2FE;
+            background-image: radial-gradient(#BAE6FD 2px, transparent 2px);
+            background-size: 28px 28px;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Efek Tombol 3D Khas Game Edukasi */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Animasi Muncul Halaman */
+        .fade-slide-in {
+            animation: fadeSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animasi Mengambang untuk Maskot/Ikon */
+        .float-anim {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Sorotan Teks Cerita */
+        .hl-tokoh {
+            background-color: #FEF08A;
+            border-bottom: 3px solid #EAB308;
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 800;
+            color: #854D0E;
+            transition: all 0.3s ease;
+        }
+        .hl-latar {
+            background-color: #BAE6FD;
+            border-bottom: 3px solid #0284C7;
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 800;
+            color: #075985;
+            transition: all 0.3s ease;
+        }
+        .hl-watak {
+            background-color: #FBCFE8;
+            border-bottom: 3px solid #DB2777;
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 800;
+            color: #9D174D;
+            transition: all 0.3s ease;
+        }
+        .hl-pesan {
+            background-color: #BBF7D0;
+            border-bottom: 3px solid #16A34A;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 800;
+            color: #166534;
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Scrollbar untuk kotak bacaan */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60A5FA;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- HEADER / BAR NAVIGASI ATAS -->
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-sky-300 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo & Judul Singkat -->
+            <button onclick="goToSection('beranda')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition-transform">
+                    📚
+                </div>
+                <div>
+                    <span class="block text-xs font-extrabold uppercase tracking-wider text-sky-600">Bahasa Indonesia • Kelas 4 SD</span>
+                    <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-800 leading-tight">Petualangan Cerita & Pesan Baik</h1>
+                </div>
+            </button>
+
+            <!-- Menu Navigasi Cepat & Kontrol Suara -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="goToSection('beranda')" id="nav-beranda" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-100 text-sky-700 hover:bg-sky-200 transition flex items-center gap-1" title="Ke Beranda">
+                    <span>🏠</span><span class="hidden md:inline">Beranda</span>
+                </button>
+                <button onclick="goToSection('petunjuk')" id="nav-petunjuk" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-800 transition flex items-center gap-1" title="Petunjuk">
+                    <span>🧭</span><span class="hidden md:inline">Petunjuk</span>
+                </button>
+                <button onclick="goToSection('tujuan')" id="nav-tujuan" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800 transition flex items-center gap-1" title="Tujuan Belajar">
+                    <span>🎯</span><span class="hidden md:inline">Tujuan</span>
+                </button>
+                <button onclick="goToSection('materi')" id="nav-materi" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-800 transition flex items-center gap-1" title="Materi Seru">
+                    <span>📖</span><span class="hidden md:inline">Materi</span>
+                </button>
+                <button onclick="goToSection('latihan')" id="nav-latihan" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-orange-100 hover:text-orange-800 transition flex items-center gap-1" title="Latihan Interaktif">
+                    <span>🧩</span><span class="hidden md:inline">Latihan</span>
+                </button>
+                <button onclick="goToSection('kuis')" id="nav-kuis" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-800 transition flex items-center gap-1" title="Kuis Akhir">
+                    <span>🏆</span><span class="hidden md:inline">Kuis</span>
+                </button>
+
+                <!-- Tombol Mute / Unmute Efek Suara -->
+                <button onclick="toggleSound()" id="btn-sound" class="ml-1 w-10 h-10 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 flex items-center justify-center text-lg transition" title="Matikan / Nyalakan Efek Suara">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =========================================================
+             1. HALAMAN SAMPUL (BERANDA)
+        ========================================================== -->
+        <section id="sec-beranda" class="page-section fade-slide-in">
+            <div class="bg-white rounded-3xl border-4 border-sky-300 shadow-xl overflow-hidden">
+                <!-- Banner Atas Dekoratif -->
+                <div class="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 p-6 sm:p-10 text-white relative overflow-hidden">
+                    <!-- Dekorasi Lingkaran Latar -->
+                    <div class="absolute -top-10 -right-10 w-44 h-44 bg-white/10 rounded-full"></div>
+                    <div class="absolute -bottom-12 -left-10 w-36 h-36 bg-yellow-300/20 rounded-full"></div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                        <!-- Ilustrasi SVG Ramah Anak -->
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 flex-shrink-0 bg-white/20 backdrop-blur-sm rounded-3xl p-4 flex items-center justify-center border-2 border-white/40 float-anim">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                                <!-- Buku Terbuka -->
+                                <path d="M25 135 Q62 120 100 135 Q138 120 175 135 L175 160 Q138 145 100 160 Q62 145 25 160 Z" fill="#FDE047"/>
+                                <path d="M30 65 Q65 52 100 68 L100 148 Q65 133 30 146 Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+                                <path d="M170 65 Q135 52 100 68 L100 148 Q135 133 170 146 Z" fill="#F8FAFC" stroke="#BAE6FD" stroke-width="3"/>
+                                <!-- Garis Tulisan -->
+                                <line x1="45" y1="88" x2="85" y2="92" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="45" y1="104" x2="88" y2="108" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="45" y1="120" x2="75" y2="123" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="115" y1="92" x2="155" y2="88" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="115" y1="108" x2="150" y2="104" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Bintang & Hati Kebaikan Keluar dari Buku -->
+                                <circle cx="100" cy="40" r="18" fill="#FACC15"/>
+                                <text x="100" y="47" font-size="22" text-anchor="middle">🌟</text>
+                                <text x="65" y="48" font-size="18" text-anchor="middle">✨</text>
+                                <text x="135" y="48" font-size="18" text-anchor="middle">💡</text>
+                            </svg>
+                        </div>
+
+                        <!-- Teks Judul & Sambutan -->
+                        <div class="text-center md:text-left">
+                            <span class="inline-block bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-3">
+                                Bahasa Indonesia • Kelas 4 SD (Kurikulum Merdeka)
+                            </span>
+                            <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl leading-tight mb-3 drop-shadow">
+                                Petualangan Memahami Cerita & Pesan Baik
+                            </h2>
+                            <p class="text-sky-100 text-base sm:text-lg font-medium max-w-xl leading-relaxed">
+                                Halo, teman-teman hebat! Mari berpetualang membaca cerita seru, mengenal tokoh-tokohnya, dan menemukan nasihat baik di dalamnya!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Tombol Utama -->
+                <div class="p-6 sm:p-8 bg-sky-50/60">
+                    <p class="text-center text-slate-600 font-bold mb-5 text-sm sm:text-base">
+                        👇 Pilih menu di bawah ini untuk memulai petualangan belajarmu:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Tombol Petunjuk -->
+                        <button onclick="goToSection('petunjuk')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 rounded-2xl p-5 flex items-center gap-4 text-left border-2 border-amber-500">
+                            <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">🧭</div>
+                            <div>
+                                <div class="font-display font-black text-lg">1. Petunjuk</div>
+                                <div class="text-xs font-bold text-amber-900/80">Cara menggunakan aplikasi ini</div>
+                            </div>
+                        </button>
+
+                        <!-- Tombol Tujuan Belajar -->
+                        <button onclick="goToSection('tujuan')" class="btn-3d bg-emerald-400 hover:bg-emerald-300 text-emerald-950 rounded-2xl p-5 flex items-center gap-4 text-left border-2 border-emerald-500">
+                            <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">🎯</div>
+                            <div>
+                                <div class="font-display font-black text-lg">2. Tujuan Belajar</div>
+                                <div class="text-xs font-bold text-emerald-900/80">Target hebat yang akan dicapai</div>
+                            </div>
+                        </button>
+
+                        <!-- Tombol Materi Seru -->
+                        <button onclick="goToSection('materi')" class="btn-3d bg-sky-400 hover:bg-sky-300 text-sky-950 rounded-2xl p-5 flex items-center gap-4 text-left border-2 border-sky-500">
+                            <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">📖</div>
+                            <div>
+                                <div class="font-display font-black text-lg">3. Materi Seru</div>
+                                <div class="text-xs font-bold text-sky-950/80">Belajar unsur & pesan cerita</div>
+                            </div>
+                        </button>
+
+                        <!-- Tombol Latihan Interaktif -->
+                        <button onclick="goToSection('latihan')" class="btn-3d bg-orange-400 hover:bg-orange-300 text-orange-950 rounded-2xl p-5 flex items-center gap-4 text-left border-2 border-orange-500 sm:col-span-1 lg:col-span-1">
+                            <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">🧩</div>
+                            <div>
+                                <div class="font-display font-black text-lg">4. Latihan Seru</div>
+                                <div class="text-xs font-bold text-orange-950/80">Permainan detektif cerita</div>
+                            </div>
+                        </button>
+
+                        <!-- Tombol Kuis Akhir -->
+                        <button onclick="goToSection('kuis')" class="btn-3d bg-purple-400 hover:bg-purple-300 text-purple-950 rounded-2xl p-5 flex items-center gap-4 text-left border-2 border-purple-500 sm:col-span-2 lg:col-span-2">
+                            <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-3xl shadow-inner flex-shrink-0">🏆</div>
+                            <div>
+                                <div class="font-display font-black text-lg">5. Kuis Akhir & Bintang Prestasi</div>
+                                <div class="text-xs font-bold text-purple-950/80">Uji pemahamanmu dan raih nilai 100!</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. PETUNJUK PENGGUNAAN
+        ========================================================== -->
+        <section id="sec-petunjuk" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b-2 border-amber-100">
+                    <span class="text-4xl">🧭</span>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Panduan Belajar</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Petunjuk Penggunaan</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 font-semibold mb-6 text-base">
+                    Sebelum mulai belajar, yuk kenali fungsi tombol-tombol yang ada di layar agar petualanganmu lancar!
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-200 flex items-center justify-center text-2xl flex-shrink-0">🏠</div>
+                        <div>
+                            <h3 class="font-extrabold text-sky-900 text-base">Tombol Beranda</h3>
+                            <p class="text-sm text-slate-600 mt-1">Kembali ke halaman sampul utama kapan saja kamu mau.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-200 flex items-center justify-center text-2xl flex-shrink-0">⬅️ ➡️</div>
+                        <div>
+                            <h3 class="font-extrabold text-amber-900 text-base">Tombol Sebelumnya & Selanjutnya</h3>
+                            <p class="text-sm text-slate-600 mt-1">Berpindah ke halaman materi sebelumnya atau melanjutkan ke bagian berikutnya.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-200 flex items-center justify-center text-2xl flex-shrink-0">🔊</div>
+                        <div>
+                            <h3 class="font-extrabold text-emerald-900 text-base">Tombol Suara & Dengarkan Cerita</h3>
+                            <p class="text-sm text-slate-600 mt-1">Menyalakan/mematikan efek suara klik serta mendengarkan pembacaan teks cerita.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-200 flex items-center justify-center text-2xl flex-shrink-0">🖍️</div>
+                        <div>
+                            <h3 class="font-extrabold text-purple-900 text-base">Tombol Sorot Unsur Cerita</h3>
+                            <p class="text-sm text-slate-600 mt-1">Memberi warna khusus pada tokoh, latar, watak, dan pesan baik di dalam teks cerita.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-3 text-amber-950 font-bold text-sm">
+                    <span class="text-2xl">💡</span>
+                    <span>Tips Belajar: Ikuti urutan mulai dari Tujuan Belajar, Materi Seru, Latihan, lalu akhiri dengan Kuis Akhir ya!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. TUJUAN PEMBELAJARAN
+        ========================================================== -->
+        <section id="sec-tujuan" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-3xl border-4 border-emerald-300 shadow-xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b-2 border-emerald-100">
+                    <span class="text-4xl">🎯</span>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Kurikulum Merdeka • Fase B (Kelas 4)</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Tujuan Pembelajaran</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 font-semibold mb-6 text-base">
+                    Setelah menyelesaikan petualangan belajar hari ini, kamu diharapkan mampu:
+                </p>
+
+                <div class="space-y-4 mb-6">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:scale-[1.01] transition-transform">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0 shadow">1</div>
+                        <div>
+                            <h3 class="font-extrabold text-emerald-950 text-base sm:text-lg">Mengenali Unsur-Unsur Penting dalam Cerita</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Menemukan siapa saja <strong>tokoh</strong>, bagaimana <strong>watak (sifat)</strong> tokoh, di mana dan kapan <strong>latar</strong> kejadiannya, serta urutan <strong>peristiwa</strong> dalam cerita.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:scale-[1.01] transition-transform">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0 shadow">2</div>
+                        <div>
+                            <h3 class="font-extrabold text-sky-950 text-base sm:text-lg">Memahami Isi Teks Cerita dengan Tepat</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Menjawab pertanyaan seputar kejadian penting yang dialami tokoh dari awal hingga akhir cerita.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 hover:scale-[1.01] transition-transform">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0 shadow">3</div>
+                        <div>
+                            <h3 class="font-extrabold text-amber-950 text-base sm:text-lg">Menemukan Pesan Baik / Nasihat (Amanat)</h3>
+                            <p class="text-sm text-slate-600 mt-0.5">Menyimpulkan pelajaran berharga dan sikap baik yang bisa ditiru dalam kehidupan sehari-hari di rumah maupun di sekolah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="goToSection('materi')" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold px-6 py-3.5 rounded-2xl text-base inline-flex items-center gap-2 border-2 border-emerald-600">
+                        <span>Yuk, Mulai Masuk ke Materi Seru!</span>
+                        <span>🚀</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. MATERI PEMBELAJARAN INTERAKTIF
+        ========================================================== -->
+        <section id="sec-materi" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-3xl border-4 border-sky-300 shadow-xl p-5 sm:p-8">
+                <!-- Header Materi & Tab Sub-Bagian -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-sky-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">📖</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Materi Pembelajaran</span>
+                            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Memahami Cerita & Pesan Baik</h2>
+                        </div>
+                    </div>
+
+                    <!-- Tab Navigasi Sub-Materi -->
+                    <div class="flex flex-wrap gap-2 bg-sky-50 p-1.5 rounded-2xl border border-sky-200">
+                        <button onclick="setMateriTab(1)" id="tab-materi-1" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-white shadow">
+                            1. Unsur Cerita
+                        </button>
+                        <button onclick="setMateriTab(2)" id="tab-materi-2" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-700 hover:bg-sky-100">
+                            2. Cara Cari Pesan
+                        </button>
+                        <button onclick="setMateriTab(3)" id="tab-materi-3" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-sky-700 hover:bg-sky-100">
+                            3. Ayo Baca Cerita!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 1: APA ITU UNSUR CERITA? (KARTU INTERAKTIF) -->
+                <div id="submateri-1" class="submateri-pane fade-slide-in">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 mb-5 flex items-center gap-3">
+                        <span class="text-2xl">👆</span>
+                        <p class="text-sm sm:text-base font-bold text-sky-900">
+                            Klik setiap kartu di bawah ini untuk membuka rahasia 4 unsur utama dalam sebuah cerita!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <!-- Kartu 1: Tokoh -->
+                        <div onclick="toggleCardDetail('card-tokoh')" class="cursor-pointer bg-amber-50 hover:bg-amber-100/80 border-3 border-amber-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-3xl bg-white w-12 h-12 rounded-xl flex items-center justify-center shadow-sm">🦁</span>
+                                    <div>
+                                        <h3 class="font-display font-black text-lg text-amber-900">1. Tokoh Cerita</h3>
+                                        <span class="text-xs font-bold text-amber-700">Klik untuk buka penjelasan</span>
+                                    </div>
+                                </div>
+                                <span id="icon-card-tokoh" class="text-xl font-black text-amber-600">➕</span>
+                            </div>
+                            <div id="card-tokoh" class="hidden mt-4 pt-3 border-t-2 border-amber-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Pengertian:</strong> Pelaku atau pemeran yang mengalami peristiwa dalam cerita. Tokoh bisa berupa manusia maupun hewan (dalam cerita fabel).</p>
+                                <div class="bg-white p-3 rounded-xl border border-amber-200">
+                                    <span class="font-extrabold text-amber-800">Contoh:</span> Kiko si Kancil, Boni si Beruang, atau Rani dan teman-temannya di kelas 4.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 2: Watak -->
+                        <div onclick="toggleCardDetail('card-watak')" class="cursor-pointer bg-pink-50 hover:bg-pink-100/80 border-3 border-pink-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-3xl bg-white w-12 h-12 rounded-xl flex items-center justify-center shadow-sm">💖</span>
+                                    <div>
+                                        <h3 class="font-display font-black text-lg text-pink-900">2. Watak (Sifat Tokoh)</h3>
+                                        <span class="text-xs font-bold text-pink-700">Klik untuk buka penjelasan</span>
+                                    </div>
+                                </div>
+                                <span id="icon-card-watak" class="text-xl font-black text-pink-600">➕</span>
+                            </div>
+                            <div id="card-watak" class="hidden mt-4 pt-3 border-t-2 border-pink-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Pengertian:</strong> Sifat atau karakter yang dimiliki oleh tokoh dalam cerita. Kita bisa mengetahuinya dari ucapan dan perbuatan tokoh.</p>
+                                <div class="bg-white p-3 rounded-xl border border-pink-200">
+                                    <span class="font-extrabold text-pink-800">Contoh:</span> Rajin menolong, jujur, penyabar, atau ada juga yang pemalas dan sombong.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 3: Latar -->
+                        <div onclick="toggleCardDetail('card-latar')" class="cursor-pointer bg-sky-50 hover:bg-sky-100/80 border-3 border-sky-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-3xl bg-white w-12 h-12 rounded-xl flex items-center justify-center shadow-sm">🏞️</span>
+                                    <div>
+                                        <h3 class="font-display font-black text-lg text-sky-900">3. Latar Tempat & Waktu</h3>
+                                        <span class="text-xs font-bold text-sky-700">Klik untuk buka penjelasan</span>
+                                    </div>
+                                </div>
+                                <span id="icon-card-latar" class="text-xl font-black text-sky-600">➕</span>
+                            </div>
+                            <div id="card-latar" class="hidden mt-4 pt-3 border-t-2 border-sky-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Pengertian:</strong> Keterangan mengenai <strong>di mana</strong> (tempat) dan <strong>kapan</strong> (waktu) peristiwa dalam cerita terjadi.</p>
+                                <div class="bg-white p-3 rounded-xl border border-sky-200">
+                                    <span class="font-extrabold text-sky-800">Contoh:</span> Di halaman sekolah pada pagi hari yang cerah, atau di tepi sungai saat sore hari.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu 4: Alur / Peristiwa -->
+                        <div onclick="toggleCardDetail('card-alur')" class="cursor-pointer bg-emerald-50 hover:bg-emerald-100/80 border-3 border-emerald-300 rounded-2xl p-5 transition shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-3xl bg-white w-12 h-12 rounded-xl flex items-center justify-center shadow-sm">🛤️</span>
+                                    <div>
+                                        <h3 class="font-display font-black text-lg text-emerald-900">4. Alur / Peristiwa</h3>
+                                        <span class="text-xs font-bold text-emerald-700">Klik untuk buka penjelasan</span>
+                                    </div>
+                                </div>
+                                <span id="icon-card-alur" class="text-xl font-black text-emerald-600">➕</span>
+                            </div>
+                            <div id="card-alur" class="hidden mt-4 pt-3 border-t-2 border-emerald-200 text-sm text-slate-700 space-y-2">
+                                <p><strong>Pengertian:</strong> Rangkaian kejadian dari awal cerita, munculnya masalah, hingga cara tokoh menyelesaikan masalah tersebut.</p>
+                                <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                                    <span class="font-extrabold text-emerald-800">Contoh:</span> Awalnya taman sekolah kotor, lalu siswa bekerja bakti bersama hingga taman menjadi bersih.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="setMateriTab(2)" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Lanjut ke Bagian 2: Cara Cari Pesan</span>
+                            <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 2: CARA MENEMUKAN PESAN / NASIHAT (AMANAT) -->
+                <div id="submateri-2" class="submateri-pane hidden fade-slide-in">
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-6">
+                        <h3 class="font-display font-black text-xl text-amber-950 mb-2 flex items-center gap-2">
+                            <span>🌟</span> Apa itu Pesan atau Nasihat (Amanat)?
+                        </h3>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <strong>Pesan cerita (amanat)</strong> adalah pelajaran baik atau nasihat berharga yang ingin disampaikan penulis kepada pembaca melalui cerita. Pesan ini bisa kita tiru dalam kehidupan sehari-hari!
+                        </p>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-800 mb-4 text-base sm:text-lg">4 Langkah Mudah Menemukan Pesan dalam Cerita:</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 shadow-sm flex gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-sky-500 text-white font-black flex items-center justify-center flex-shrink-0">1</div>
+                            <div>
+                                <h5 class="font-extrabold text-sky-900">Baca Cerita Sampai Selesai</h5>
+                                <p class="text-sm text-slate-600 mt-1">Jangan terburu-buru! Bacalah cerita dari paragraf pertama hingga paragraf terakhir agar paham jalan ceritanya.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-pink-200 rounded-2xl p-4 shadow-sm flex gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-pink-500 text-white font-black flex items-center justify-center flex-shrink-0">2</div>
+                            <div>
+                                <h5 class="font-extrabold text-pink-900">Perhatikan Sikap & Perbuatan Tokoh</h5>
+                                <p class="text-sm text-slate-600 mt-1">Amati perbuatan baik yang dilakukan tokoh (misalnya jujur, rajin, suka menolong) dan perbuatan yang kurang baik.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-amber-200 rounded-2xl p-4 shadow-sm flex gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-amber-500 text-white font-black flex items-center justify-center flex-shrink-0">3</div>
+                            <div>
+                                <h5 class="font-extrabold text-amber-900">Lihat Akibat dari Perbuatan Tokoh</h5>
+                                <p class="text-sm text-slate-600 mt-1">Apa yang terjadi setelah tokoh berbuat baik atau buruk? Biasanya perbuatan baik membawa kebahagiaan dan keberhasilan.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 shadow-sm flex gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white font-black flex items-center justify-center flex-shrink-0">4</div>
+                            <div>
+                                <h5 class="font-extrabold text-emerald-900">Simpulkan Pelajaran Baiknya</h5>
+                                <p class="text-sm text-slate-600 mt-1">Tuliskan nasihatnya dengan kalimat ajakan yang baik, contohnya: <em>"Kita harus selalu menjaga kebersihan lingkungan."</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="setMateriTab(1)" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>⬅️</span>
+                            <span>Sebelumnya</span>
+                        </button>
+                        <button onclick="setMateriTab(3)" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Lanjut ke Bagian 3: Ayo Baca Cerita!</span>
+                            <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 3: AYO MEMBACA CERITA PENDEK + SOROT UNSUR + NARASI AUDIO -->
+                <div id="submateri-3" class="submateri-pane hidden fade-slide-in">
+                    <!-- Panel Kontrol Interaktif Cerita -->
+                    <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase text-indigo-600">Fitur Interaktif Cerita</span>
+                                <p class="text-sm font-bold text-slate-700">Gunakan tombol di samping untuk mendengarkan atau menyorot unsur cerita!</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <!-- Tombol Audio Narasi -->
+                                <button onclick="toggleStorySpeech()" id="btn-speech" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                                    <span id="speech-icon">🔊</span>
+                                    <span id="speech-label">Dengarkan Cerita</span>
+                                </button>
+
+                                <!-- Tombol Sorot Unsur -->
+                                <button onclick="toggleStoryHighlight()" id="btn-highlight" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                                    <span>🖍️</span>
+                                    <span id="highlight-label">Sorot Unsur Cerita</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Legenda Warna Sorotan (Muncul saat sorotan aktif) -->
+                        <div id="highlight-legend" class="hidden mt-3 pt-3 border-t border-indigo-200 flex flex-wrap gap-2 text-xs font-bold">
+                            <span class="hl-tokoh">Kuning = Tokoh</span>
+                            <span class="hl-latar">Biru = Latar Tempat/Waktu</span>
+                            <span class="hl-watak">Merah Muda = Watak/Sikap</span>
+                            <span class="hl-pesan">Hijau = Pesan Baik</span>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Bacaan Cerita -->
+                    <article class="bg-amber-50/60 border-3 border-amber-200 rounded-3xl p-5 sm:p-7 shadow-inner mb-6">
+                        <div class="text-center mb-5">
+                            <span class="inline-block bg-amber-200 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2">Fabel Persahabatan & Kerja Sama</span>
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Semut Merah dan Jembatan Ranting</h3>
+                        </div>
+
+                        <div id="story-text-container" class="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
+                            <p>
+                                <span data-hl="hl-latar">Pada suatu pagi yang cerah di tepi Sungai Jernih</span>, sekelompok semut kecil sedang bersiap mencari makanan. Pemimpin mereka bernama <span data-hl="hl-tokoh">Momo</span>. <span data-hl="hl-tokoh">Momo</span> dikenal sebagai semut yang <span data-hl="hl-watak">sabar, peduli, dan selalu mengajak teman-temannya bekerja sama</span>.
+                            </p>
+                            <p>
+                                Tidak jauh dari sana, ada <span data-hl="hl-tokoh">Tiko si Tupai</span> yang sedang melompat-lompat riang di atas dahan pohon. Tiba-tiba, angin bertiup kencang. Sebuah ranting besar jatuh melintang tepat di jalan yang biasa dilalui keluarga semut. Jalan menuju kebun buah pun tertutup rapat!
+                            </p>
+                            <p>
+                                "Wah, ranting ini berat sekali. Bagaimana kita bisa lewat?" keluh <span data-hl="hl-tokoh">Lili</span>, salah satu semut kecil. <span data-hl="hl-tokoh">Momo</span> tersenyum ramah dan berkata, "Jangan khawatir, teman-teman. Jika kita mengangkatnya bersama-sama, pekerjaan berat pasti terasa ringan."
+                            </p>
+                            <p>
+                                Melihat para semut berusaha keras, <span data-hl="hl-tokoh">Tiko si Tupai</span> segera turun dari pohon. Dengan <span data-hl="hl-watak">sigap dan tulus hati</span>, <span data-hl="hl-tokoh">Tiko</span> ikut membantu menggeser ujung ranting yang besar itu. Berkat kekompakan <span data-hl="hl-tokoh">Momo</span>, pasukan semut, dan <span data-hl="hl-tokoh">Tiko</span>, ranting tersebut berhasil dipindahkan ke tepi sungai dan berubah menjadi jembatan kecil yang aman dilewati.
+                            </p>
+                            <p>
+                                <span data-hl="hl-pesan">Sejak hari itu, seluruh penghuni hutan belajar bahwa dengan bekerja sama dan saling menolong, kesulitan sebesar apa pun dapat diatasi dengan mudah.</span>
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Ringkasan Analisis Cerita -->
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 mb-6">
+                        <h4 class="font-display font-black text-lg text-emerald-950 mb-3 flex items-center gap-2">
+                            <span>🔍</span> Yuk, Kita Bedah Isi Cerita di Atas!
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <span class="font-extrabold text-amber-700 block">🦁 Tokoh Cerita:</span>
+                                <span>Momo (pemimpin semut), Lili, pasukan semut, dan Tiko si Tupai.</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <span class="font-extrabold text-sky-700 block">🏞️ Latar Tempat & Waktu:</span>
+                                <span>Di tepi Sungai Jernih pada pagi hari yang cerah.</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <span class="font-extrabold text-pink-700 block">💖 Watak Tokoh:</span>
+                                <span>Momo sabar dan peduli, sedangkan Tiko suka menolong dan tulus hati.</span>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <span class="font-extrabold text-emerald-700 block">🌟 Pesan Baik (Amanat):</span>
+                                <span>Pekerjaan berat akan terasa ringan jika dikerjakan dengan bekerja sama dan saling tolong-menolong.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="setMateriTab(2)" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>⬅️</span>
+                            <span>Sebelumnya</span>
+                        </button>
+                        <button onclick="goToSection('latihan')" class="btn-3d bg-orange-500 hover:bg-orange-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Lanjut ke Latihan Interaktif!</span>
+                            <span>🧩</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. LATIHAN INTERAKTIF (DETEKTIF CERITA & MENCOCOKKAN)
+        ========================================================== -->
+        <section id="sec-latihan" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-3xl border-4 border-orange-300 shadow-xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-orange-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🧩</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Aktivitas Belajar</span>
+                            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Latihan Detektif Cerita</h2>
+                        </div>
+                    </div>
+                    <div class="bg-orange-100 text-orange-900 font-extrabold px-4 py-2 rounded-2xl text-sm self-start sm:self-auto">
+                        Skor Latihan: <span id="latihan-score" class="text-orange-600 text-lg">0</span> / 4
+                    </div>
+                </div>
+
+                <!-- BAGIAN A: MENCOCOKKAN UNSUR CERITA -->
+                <div class="mb-8">
+                    <h3 class="font-display font-black text-lg sm:text-xl text-slate-800 mb-2 flex items-center gap-2">
+                        <span class="bg-orange-500 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm">A</span>
+                        <span>Tebak Unsur Cerita yang Tepat!</span>
+                    </h3>
+                    <p class="text-sm text-slate-600 font-semibold mb-4">
+                        Bacalah potongan kalimat dari cerita di sebelah kiri, lalu pilih jenis unsur cerita yang sesuai di sebelah kanan!
+                    </p>
+
+                    <div id="matching-container" class="space-y-3">
+                        <!-- Item latihan akan dirender lewat JavaScript -->
+                    </div>
+                </div>
+
+                <!-- BAGIAN B: DETEKTIF PESAN BAIK -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-6">
+                    <h3 class="font-display font-black text-lg sm:text-xl text-amber-950 mb-2 flex items-center gap-2">
+                        <span class="bg-amber-500 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm">B</span>
+                        <span>Detektif Pesan Baik (Studi Kasus Singkat)</span>
+                    </h3>
+                    <div class="bg-white p-4 rounded-xl border border-amber-200 text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                        "Saat jam istirahat, Dito tidak sengaja menjatuhkan kotak pensil milik Edo hingga isinya berhamburan di lantai kelas. Dito segera meminta maaf dengan jujur, membantu merapikan semua pensil Edo, dan mengembalikannya dengan sopan. Edo pun memaafkan Dito dan mereka kembali bermain bersama."
+                    </div>
+                    <p class="font-extrabold text-slate-800 text-sm sm:text-base mb-3">
+                        Menurutmu, apa pesan baik (nasihat) utama dari cerita singkat di atas?
+                    </p>
+                    <div id="detektif-options" class="grid grid-cols-1 gap-2.5">
+                        <!-- Opsi dirender lewat JS -->
+                    </div>
+                    <div id="detektif-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-bold"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="resetLatihan()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                        <span>🔄</span>
+                        <span>Ulangi Latihan</span>
+                    </button>
+
+                    <button onclick="goToSection('kuis')" class="btn-3d bg-purple-500 hover:bg-purple-400 text-white font-extrabold px-6 py-3 rounded-xl text-sm sm:text-base flex items-center gap-2">
+                        <span>Siap Mengerjakan Kuis Akhir!</span>
+                        <span>🏆</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. KUIS EVALUASI AKHIR (5 SOAL PILIHAN GANDA)
+        ========================================================== -->
+        <section id="sec-kuis" class="page-section hidden fade-slide-in">
+            <div class="bg-white rounded-3xl border-4 border-purple-300 shadow-xl p-5 sm:p-8">
+                <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-purple-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🏆</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Evaluasi Pemahaman</span>
+                            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Kuis Akhir Petualangan Cerita</h2>
+                        </div>
+                    </div>
+                    <div id="quiz-progress-badge" class="bg-purple-100 text-purple-900 font-extrabold px-4 py-2 rounded-2xl text-sm">
+                        Soal <span id="quiz-current-num">1</span> / 5
+                    </div>
+                </div>
+
+                <!-- TAMPILAN SOAL KUIS -->
+                <div id="quiz-active-box">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-purple-100 h-3 rounded-full overflow-hidden mb-6">
+                        <div id="quiz-progress-bar" class="bg-purple-500 h-full transition-all duration-300" style="width: 20%;"></div>
+                    </div>
+
+                    <!-- Kotak Teks Bacaan Soal -->
+                    <div class="bg-purple-50/70 border-2 border-purple-200 rounded-2xl p-4 sm:p-5 mb-5">
+                        <span class="inline-block bg-purple-200 text-purple-900 text-xs font-extrabold px-2.5 py-0.5 rounded-lg mb-2">Bacalah teks cerita berikut dengan saksama:</span>
+                        <p id="quiz-passage" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium"></p>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <h3 id="quiz-question" class="font-display font-black text-lg sm:text-xl text-slate-800 mb-4"></h3>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="quiz-options" class="space-y-3 mb-6"></div>
+
+                    <!-- Tombol Navigasi Soal Kuis -->
+                    <div class="flex justify-between items-center">
+                        <button onclick="prevQuizQuestion()" id="btn-quiz-prev" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5" disabled>
+                            <span>⬅️</span>
+                            <span>Soal Sebelumnya</span>
+                        </button>
+
+                        <button onclick="nextQuizQuestion()" id="btn-quiz-next" class="btn-3d bg-purple-500 hover:bg-purple-400 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-1.5" disabled>
+                            <span id="btn-quiz-next-text">Soal Berikutnya</span>
+                            <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAMPILAN HASIL & PEMBAHASAN KUIS -->
+                <div id="quiz-result-box" class="hidden fade-slide-in">
+                    <div class="bg-gradient-to-br from-purple-500 to-indigo-600 text-white rounded-3xl p-6 sm:p-8 text-center mb-6 shadow-lg">
+                        <div id="result-emoji" class="text-6xl mb-3 float-anim">🌟</div>
+                        <h3 class="font-display font-black text-2xl sm:text-3xl mb-1">Hebat! Kamu Menyelesaikan Kuis!</h3>
+                        <p class="text-purple-100 text-sm sm:text-base mb-4">Inilah hasil skor belajarmu hari ini:</p>
+
+                        <div class="inline-block bg-white text-purple-900 rounded-3xl px-8 py-4 shadow-md mb-4">
+                            <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Nilai Akhir Kamu</span>
+                            <span id="result-score-value" class="font-display font-black text-5xl text-purple-600">100</span>
+                        </div>
+
+                        <p id="result-motivation" class="font-bold text-base sm:text-lg max-w-xl mx-auto text-amber-200"></p>
+                    </div>
+
+                    <!-- Pembahasan Singkat Tiap Soal -->
+                    <div class="mb-6">
+                        <h4 class="font-display font-black text-xl text-slate-800 mb-3 flex items-center gap-2">
+                            <span>📋</span>
+                            <span>Pembahasan Jawaban Kuis</span>
+                        </h4>
+                        <div id="quiz-review-list" class="space-y-3"></div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="restartQuiz()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold px-6 py-3 rounded-2xl text-base flex items-center gap-2 border-2 border-amber-500">
+                            <span>🔄</span>
+                            <span>Ulangi Kuis</span>
+                        </button>
+                        <button onclick="goToSection('beranda')" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-6 py-3 rounded-2xl text-base flex items-center gap-2 border-2 border-sky-600">
+                            <span>🏠</span>
+                            <span>Kembali ke Beranda</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER / NAVIGASI BAWAH KONSISTEN -->
+    <footer class="bg-white border-t-4 border-sky-200 py-4 px-4 mt-8">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Tombol Navigasi Bawah -->
+            <div class="flex items-center gap-2">
+                <button onclick="navigatePrevSection()" id="footer-btn-prev" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>⬅️</span>
+                    <span>Sebelumnya</span>
+                </button>
+                <button onclick="goToSection('beranda')" class="btn-3d bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>🏠</span>
+                    <span>Beranda</span>
+                </button>
+                <button onclick="navigateNextSection()" id="footer-btn-next" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>Selanjutnya</span>
+                    <span>➡️</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500 font-bold text-center sm:text-right">
+                MPI Bahasa Indonesia Kelas 4 SD • Kurikulum Merdeka
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT LOGIKA INTERAKTIF, SUARA & KUIS
+    ========================================================== -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. EFEK SUARA MENGGUNAKAN WEB AUDIO API (TANPA FILE EKSTERNAL)
+        // ---------------------------------------------------------
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    // Nada ceria naik (C5 -> E5 -> G5)
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'wrong') {
+                    // Nada lembut turun
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.linearRampToValueAtTime(200, now + 0.22);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {
+                // Abaikan jika browser membatasi audio otomatis
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ---------------------------------------------------------
+        // 2. NAVIGASI ANTAR HALAMAN UTAMA
+        // ---------------------------------------------------------
+        const sectionsOrder = ['beranda', 'petunjuk', 'tujuan', 'materi', 'latihan', 'kuis'];
+        let currentSection = 'beranda';
+
+        function goToSection(sectionId) {
+            playSound('click');
+            stopStorySpeech(); // Hentikan pembacaan suara jika pindah halaman
+
+            currentSection = sectionId;
+
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Tampilkan section tujuan
+            const target = document.getElementById('sec-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Perbarui gaya menu atas
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                pill.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                pill.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activePill = document.getElementById('nav-' + sectionId);
+            if (activePill) {
+                activePill.classList.remove('bg-slate-100', 'text-slate-600');
+                activePill.classList.add('bg-sky-500', 'text-white', 'shadow');
+            }
+
+            // Perbarui tombol Sebelumnya & Selanjutnya di footer
+            const idx = sectionsOrder.indexOf(sectionId);
+            const btnPrev = document.getElementById('footer-btn-prev');
+            const btnNext = document.getElementById('footer-btn-next');
+            if (btnPrev) btnPrev.disabled = (idx <= 0);
+            if (btnNext) btnNext.disabled = (idx >= sectionsOrder.length - 1);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigatePrevSection() {
+            const idx = sectionsOrder.indexOf(currentSection);
+            if (idx > 0) {
+                goToSection(sectionsOrder[idx - 1]);
+            }
+        }
+
+        function navigateNextSection() {
+            const idx = sectionsOrder.indexOf(currentSection);
+            if (idx < sectionsOrder.length - 1) {
+                goToSection(sectionsOrder[idx + 1]);
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 3. INTERAKSI MATERI (TAB, KARTU UNSUR, SOROT CERITA & NARASI)
+        // ---------------------------------------------------------
+        function setMateriTab(tabNumber) {
+            playSound('click');
+            stopStorySpeech();
+
+            for (let i = 1; i <= 3; i++) {
+                const pane = document.getElementById('submateri-' + i);
+                const btn = document.getElementById('tab-materi-' + i);
+                if (i === tabNumber) {
+                    pane.classList.remove('hidden');
+                    btn.classList.remove('text-sky-700', 'hover:bg-sky-100');
+                    btn.classList.add('bg-sky-500', 'text-white', 'shadow');
+                } else {
+                    pane.classList.add('hidden');
+                    btn.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                    btn.classList.add('text-sky-700', 'hover:bg-sky-100');
+                }
+            }
+        }
+
+        function toggleCardDetail(cardId) {
+            playSound('click');
+            const detail = document.getElementById(cardId);
+            const icon = document.getElementById('icon-' + cardId);
+            if (detail.classList.contains('hidden')) {
+                detail.classList.remove('hidden');
+                icon.textContent = '➖';
+            } else {
+                detail.classList.add('hidden');
+                icon.textContent = '➕';
+            }
+        }
+
+        // Sorot Unsur Cerita
+        let isHighlighted = false;
+        function toggleStoryHighlight() {
+            playSound('click');
+            isHighlighted = !isHighlighted;
+            const spans = document.querySelectorAll('#story-text-container span[data-hl]');
+            const legend = document.getElementById('highlight-legend');
+            const label = document.getElementById('highlight-label');
+
+            spans.forEach(sp => {
+                const cls = sp.getAttribute('data-hl');
+                if (isHighlighted) {
+                    sp.classList.add(cls);
+                } else {
+                    sp.classList.remove(cls);
+                }
+            });
+
+            if (isHighlighted) {
+                legend.classList.remove('hidden');
+                label.textContent = 'Sembunyikan Sorotan';
+            } else {
+                legend.classList.add('hidden');
+                label.textContent = 'Sorot Unsur Cerita';
+            }
+        }
+
+        // Web Speech API (Pembacaan Teks Bahasa Indonesia dengan Fallback Aman)
+        let isSpeaking = false;
+        function toggleStorySpeech() {
+            playSound('click');
+            if (isSpeaking) {
+                stopStorySpeech();
+                return;
+            }
+
+            const storyContainer = document.getElementById('story-text-container');
+            const textToRead = "Semut Merah dan Jembatan Ranting. " + storyContainer.innerText;
+
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(textToRead);
+                    utterance.lang = 'id-ID';
+                    utterance.rate = 0.92; // Kecepatan ramah anak SD
+                    utterance.pitch = 1.05;
+
+                    utterance.onstart = () => {
+                        isSpeaking = true;
+                        updateSpeechButtonUI(true);
+                    };
+                    utterance.onend = () => {
+                        isSpeaking = false;
+                        updateSpeechButtonUI(false);
+                    };
+                    utterance.onerror = () => {
+                        isSpeaking = false;
+                        updateSpeechButtonUI(false);
+                        showInlineNotice("Fitur suara otomatis belum didukung di perangkat ini. Yuk, baca ceritanya bersama-sama!");
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (err) {
+                    showInlineNotice("Fitur suara otomatis tidak tersedia di peramban ini. Yuk, baca ceritanya dengan suara lantang!");
+                }
+            } else {
+                showInlineNotice("Peramban ini belum mendukung pembaca suara otomatis. Yuk, baca ceritanya secara mandiri!");
+            }
+        }
+
+        function stopStorySpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            updateSpeechButtonUI(false);
+        }
+
+        function updateSpeechButtonUI(active) {
+            const btn = document.getElementById('btn-speech');
+            const icon = document.getElementById('speech-icon');
+            const label = document.getElementById('speech-label');
+            if (!btn) return;
+
+            if (active) {
+                btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400');
+                btn.classList.add('bg-rose-500', 'hover:bg-rose-400');
+                icon.textContent = '⏹️';
+                label.textContent = 'Hentikan Suara';
+            } else {
+                btn.classList.remove('bg-rose-500', 'hover:bg-rose-400');
+                btn.classList.add('bg-emerald-500', 'hover:bg-emerald-400');
+                icon.textContent = '🔊';
+                label.textContent = 'Dengarkan Cerita';
+            }
+        }
+
+        function showInlineNotice(msg) {
+            const legend = document.getElementById('highlight-legend');
+            legend.classList.remove('hidden');
+            legend.innerHTML = `<span class="text-indigo-800 bg-white px-3 py-1.5 rounded-xl border border-indigo-200">ℹ️ ${msg}</span>`;
+        }
+
+        // ---------------------------------------------------------
+        // 4. LATIHAN INTERAKTIF (MENCOCOKKAN & DETEKTIF PESAN)
+        // ---------------------------------------------------------
+        const matchingQuestions = [
+            {
+                id: 'm1',
+                snippet: '"Di halaman sekolah pada pagi hari yang cerah, anak-anak kelas 4 berkumpul."',
+                correct: 'Latar Tempat & Waktu',
+                options: ['Tokoh Cerita', 'Latar Tempat & Waktu', 'Pesan Baik'],
+                explanation: 'Tepat! "Di halaman sekolah" adalah latar tempat, dan "pagi hari" adalah latar waktu.'
+            },
+            {
+                id: 'm2',
+                snippet: '"Bima selalu jujur mengembalikan uang kembalian belanja kepada ibunya."',
+                correct: 'Watak (Sifat Tokoh)',
+                options: ['Watak (Sifat Tokoh)', 'Latar Tempat & Waktu', 'Alur Cerita'],
+                explanation: 'Hebat! Kalimat tersebut menunjukkan watak atau sifat Bima yang jujur.'
+            },
+            {
+                id: 'm3',
+                snippet: '"Kita harus menyayangi hewan peliharaan dan merawatnya dengan penuh tanggung jawab."',
+                correct: 'Pesan Baik (Amanat)',
+                options: ['Tokoh Cerita', 'Latar Waktu', 'Pesan Baik (Amanat)'],
+                explanation: 'Benar sekali! Itu adalah nasihat atau pelajaran baik yang bisa kita tiru.'
+            }
+        ];
+
+        const detektifOptionsData = [
+            {
+                text: 'Kita sebaiknya berhati-hati agar tidak pernah membawa kotak pensil ke sekolah.',
+                isCorrect: false,
+                feedback: 'Kurang tepat. Membawa kotak pensil ke sekolah boleh saja, perhatikan sikap baik yang dilakukan Dito saat berbuat salah ya!'
+            },
+            {
+                text: 'Jika melakukan kesalahan tanpa sengaja, kita harus berani meminta maaf dan membantu memperbaikinya.',
+                isCorrect: true,
+                feedback: 'Luar biasa! Kamu detektif cerita yang hebat! Dito menunjukkan sikap bertanggung jawab dengan meminta maaf dan merapikan pensil Edo.'
+            },
+            {
+                text: 'Kita harus marah kepada teman yang menjatuhkan barang milik kita.',
+                isCorrect: false,
+                feedback: 'Belum tepat. Dalam cerita, Edo justru memaafkan Dito dengan lapang dada sehingga mereka bisa bermain bersama lagi.'
+            }
+        ];
+
+        let latihanAnswered = { m1: false, m2: false, m3: false, detektif: false };
+        let latihanCorrectCount = 0;
+
+        function renderLatihan() {
+            const container = document.getElementById('matching-container');
+            container.innerHTML = '';
+
+            matchingQuestions.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-4';
+                card.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="font-bold text-slate-800 text-sm sm:text-base">
+                            <span class="text-orange-600 font-black mr-1">${index + 1}.</span> ${item.snippet}
+                        </div>
+                        <div class="flex flex-wrap gap-2 flex-shrink-0" id="opts-${item.id}">
+                            ${item.options.map(opt => `
+                                <button onclick="checkMatching('${item.id}', '${opt}')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white border-2 border-orange-300 text-orange-900 hover:bg-orange-100 transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div id="fb-${item.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Render Detektif Pesan
+            const detContainer = document.getElementById('detektif-options');
+            detContainer.innerHTML = detektifOptionsData.map((opt, idx) => `
+                <button onclick="checkDetektif(${idx})" id="det-btn-${idx}" class="text-left p-3.5 rounded-xl bg-white border-2 border-amber-300 hover:bg-amber-100/70 font-bold text-sm text-slate-800 transition flex items-start gap-2.5">
+                    <span class="bg-amber-200 text-amber-900 font-black px-2.5 py-0.5 rounded-lg text-xs mt-0.5">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt.text}</span>
+                </button>
+            `).join('');
+
+            updateLatihanScoreUI();
+        }
+
+        function checkMatching(qId, selectedOpt) {
+            const qData = matchingQuestions.find(q => q.id === qId);
+            const fbEl = document.getElementById('fb-' + qId);
+            const optsWrap = document.getElementById('opts-' + qId);
+
+            fbEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (selectedOpt === qData.correct) {
+                playSound('correct');
+                fbEl.classList.add('bg-emerald-100', 'text-emerald-900');
+                fbEl.innerHTML = `✅ ${qData.explanation}`;
+
+                if (!latihanAnswered[qId]) {
+                    latihanAnswered[qId] = true;
+                    latihanCorrectCount++;
+                    updateLatihanScoreUI();
+                }
+
+                // Kunci tombol setelah benar
+                Array.from(optsWrap.children).forEach(btn => {
+                    btn.disabled = true;
+                    if (btn.textContent.trim() === selectedOpt) {
+                        btn.classList.remove('bg-white', 'border-orange-300', 'text-orange-900');
+                        btn.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+                    } else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            } else {
+                playSound('wrong');
+                fbEl.classList.add('bg-rose-100', 'text-rose-900');
+                fbEl.innerHTML = `❌ Belum pas, coba perhatikan lagi kata kunci pada kalimat tersebut ya!`;
+            }
+        }
+
+        function checkDetektif(idx) {
+            const opt = detektifOptionsData[idx];
+            const fbEl = document.getElementById('detektif-feedback');
+            fbEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (opt.isCorrect) {
+                playSound('correct');
+                fbEl.classList.add('bg-emerald-100', 'text-emerald-900');
+                fbEl.innerHTML = `🌟 ${opt.feedback}`;
+
+                if (!latihanAnswered.detektif) {
+                    latihanAnswered.detektif = true;
+                    latihanCorrectCount++;
+                    updateLatihanScoreUI();
+                }
+
+                detektifOptionsData.forEach((_, i) => {
+                    const b = document.getElementById('det-btn-' + i);
+                    b.disabled = true;
+                    if (i === idx) {
+                        b.classList.remove('bg-white', 'border-amber-300');
+                        b.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+                    } else {
+                        b.classList.add('opacity-45');
+                    }
+                });
+            } else {
+                playSound('wrong');
+                fbEl.classList.add('bg-rose-100', 'text-rose-900');
+                fbEl.innerHTML = `💡 ${opt.feedback}`;
+            }
+        }
+
+        function updateLatihanScoreUI() {
+            document.getElementById('latihan-score').textContent = latihanCorrectCount;
+        }
+
+        function resetLatihan() {
+            playSound('click');
+            latihanAnswered = { m1: false, m2: false, m3: false, detektif: false };
+            latihanCorrectCount = 0;
+            const fbDet = document.getElementById('detektif-feedback');
+            fbDet.classList.add('hidden');
+            renderLatihan();
+        }
+
+        // ---------------------------------------------------------
+        // 5. KUIS EVALUASI AKHIR (5 SOAL PILIHAN GANDA + PEMBAHASAN)
+        // ---------------------------------------------------------
+        const quizData = [
+            {
+                passage: "Setiap sore, Nisa membantu kakek menyiram tanaman sayur di kebun belakang rumah. Awalnya, Nisa merasa lelah karena harus membawa ember air bolak-balik. Namun, kakek menyemangatinya dengan sabar. Sebulan kemudian, sayur bayam dan tomat tumbuh subur dan siap dipanen bersama keluarga.",
+                question: "Di manakah latar tempat peristiwa dalam cerita tersebut terjadi?",
+                options: [
+                    "Di halaman sekolah saat jam istirahat",
+                    "Di kebun belakang rumah pada sore hari",
+                    "Di tepi sungai saat pagi hari",
+                    "Di ruang kelas bersama teman-teman"
+                ],
+                correctIndex: 1,
+                explanation: "Pada kalimat pertama disebutkan dengan jelas bahwa Nisa membantu kakek di kebun belakang rumah setiap sore."
+            },
+            {
+                passage: "Kiki si Kelinci menemukan sebuah dompet kecil berisi biji kenari di jalan setapak hutan. Meskipun perutnya sedang lapar, Kiki tidak memakannya. Ia segera berkeliling hutan mencari pemiliknya hingga bertemu Ibu Tupai yang sedang kebingungan mencari dompetnya.",
+                question: "Berdasarkan perbuatannya dalam cerita, bagaimanakah watak Kiki si Kelinci?",
+                options: [
+                    "Pemalas dan suka tidur",
+                    "Sombong dan tidak peduli",
+                    "Jujur dan suka menolong",
+                    "Ceroboh dan pelupa"
+                ],
+                correctIndex: 2,
+                explanation: "Kiki tidak mengambil barang yang bukan miliknya meskipun lapar, dan mau mengembalikannya kepada pemiliknya. Ini bukti watak jujur dan suka menolong."
+            },
+            {
+                passage: "Raka sering menunda-nunda mengerjakan tugas piket kelas. Akibatnya, saat bel masuk berbunyi, kelas masih kotor dan berantakan. Raka merasa malu karena teman-temannya menjadi tidak nyaman belajar. Sejak hari itu, Raka berjanji datang lebih pagi untuk melaksanakan tugas piket dengan tertib.",
+                question: "Apa akibat yang dialami Raka karena menunda tugas piket kelas?",
+                options: [
+                    "Raka mendapat pujian dari guru",
+                    "Kelas menjadi sangat bersih dan harum",
+                    "Kelas masih kotor saat bel masuk sehingga Raka merasa malu",
+                    "Teman-teman Raka ikut pulang lebih cepat"
+                ],
+                correctIndex: 2,
+                explanation: "Akibat menunda pekerjaan, kelas masih berantakan saat pelajaran dimulai dan membuat Raka merasa malu."
+            },
+            {
+                passage: "Di sebuah kolam yang jernih, hidup seekor ikan kecil bernama Bimo dan sahabatnya, Kura-Kura. Suatu hari, Bimo melihat sampah plastik mengapung di dekat rumah Kura-Kura. Mereka berdua segera bekerja sama mendorong sampah plastik itu ke pinggir kolam agar air tetap bersih dan sehat.",
+                question: "Pesan baik (amanat) yang dapat kita teladani dari cerita Bimo dan Kura-Kura adalah...",
+                options: [
+                    "Kita harus menjaga kebersihan lingkungan air agar tetap sehat",
+                    "Kita boleh membuang sampah plastik di kolam yang luas",
+                    "Ikan kecil tidak boleh berteman dengan kura-kura",
+                    "Membersihkan lingkungan hanya tugas orang dewasa"
+                ],
+                correctIndex: 0,
+                explanation: "Cerita ini mengajarkan kita untuk peduli dan bekerja sama menjaga kebersihan lingkungan agar semua makhluk hidup tetap sehat."
+            },
+            {
+                passage: "Sinta meminjam buku cerita bergambar milik Tari. Tanpa sengaja, sampul buku itu terlipat saat dimasukkan ke dalam tas. Keesokan harinya, Sinta merapikan sampul buku itu, menyampulnya dengan plastik bening yang rapi, dan meminta maaf kepada Tari dengan tulus.",
+                question: "Jika kamu menjadi Sinta, sikap terpuji apa yang diajarkan dalam cerita tersebut?",
+                options: [
+                    "Menyembunyikan buku yang rusak agar tidak ketahuan",
+                    "Menyalahkan teman lain saat barang pinjaman terlipat",
+                    "Bertanggung jawab merawat barang pinjaman dan meminta maaf jika berbuat salah",
+                    "Tidak perlu mengembalikan buku yang sudah dipinjam"
+                ],
+                correctIndex: 2,
+                explanation: "Pesan utama cerita adalah sikap tanggung jawab terhadap barang yang dipinjam serta keberanian meminta maaf dengan tulus."
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let userQuizAnswers = new Array(quizData.length).fill(null);
+
+        function renderQuizQuestion() {
+            const q = quizData[currentQuizIdx];
+            document.getElementById('quiz-current-num').textContent = currentQuizIdx + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizData.length) * 100}%`;
+
+            document.getElementById('quiz-passage').textContent = q.passage;
+            document.getElementById('quiz-question').textContent = `${currentQuizIdx + 1}. ${q.question}`;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => {
+                const isSelected = (userQuizAnswers[currentQuizIdx] === idx);
+                const baseStyle = isSelected
+                    ? 'bg-purple-500 border-purple-700 text-white shadow-md'
+                    : 'bg-white border-purple-200 hover:bg-purple-50 text-slate-800';
+                const badgeStyle = isSelected
+                    ? 'bg-white text-purple-700'
+                    : 'bg-purple-100 text-purple-800';
+
+                return `
+                    <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center gap-3 ${baseStyle}">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm flex-shrink-0 ${badgeStyle}">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Tombol Sebelumnya & Selanjutnya
+            document.getElementById('btn-quiz-prev').disabled = (currentQuizIdx === 0);
+            const btnNext = document.getElementById('btn-quiz-next');
+            const btnNextText = document.getElementById('btn-quiz-next-text');
+
+            btnNext.disabled = (userQuizAnswers[currentQuizIdx] === null);
+            btnNextText.textContent = (currentQuizIdx === quizData.length - 1) ? 'Selesai & Lihat Nilai' : 'Soal Berikutnya';
+        }
+
+        function selectQuizOption(optIdx) {
+            playSound('click');
+            userQuizAnswers[currentQuizIdx] = optIdx;
+            renderQuizQuestion();
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuizIdx > 0) {
+                playSound('click');
+                currentQuizIdx--;
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (userQuizAnswers[currentQuizIdx] === null) return;
+
+            if (currentQuizIdx < quizData.length - 1) {
+                playSound('click');
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            playSound('correct');
+            let correctCount = 0;
+            quizData.forEach((q, idx) => {
+                if (userQuizAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            const finalScore = correctCount * 20;
+
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            document.getElementById('quiz-progress-badge').classList.add('hidden');
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+
+            document.getElementById('result-score-value').textContent = finalScore;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const motEl = document.getElementById('result-motivation');
+
+            if (finalScore === 100) {
+                emojiEl.textContent = '👑';
+                motEl.textContent = 'Sempurna! Kamu Juara Detektif Cerita! Semua isi cerita dan pesan baiknya berhasil kamu pahami dengan luar biasa!';
+            } else if (finalScore >= 80) {
+                emojiEl.textContent = '🌟';
+                motEl.textContent = 'Hebat sekali! Pemahamanmu tentang unsur dan nasihat dalam cerita sudah sangat bagus. Pertahankan semangat belajarmu!';
+            } else if (finalScore >= 60) {
+                emojiEl.textContent = '👍';
+                motEl.textContent = 'Bagus! Kamu sudah memahami sebagian besar isi cerita. Yuk, baca kembali pembahasan di bawah agar makin paham!';
+            } else {
+                emojiEl.textContent = '💪';
+                motEl.textContent = 'Jangan menyerah, tetap semangat belajar! Yuk, pelajari lagi bagian Materi Seru dan coba ulangi kuisnya ya!';
+            }
+
+            // Render Pembahasan
+            const reviewList = document.getElementById('quiz-review-list');
+            reviewList.innerHTML = quizData.map((q, idx) => {
+                const userAnsIdx = userQuizAnswers[idx];
+                const isRight = (userAnsIdx === q.correctIndex);
+
+                return `
+                    <div class="p-4 rounded-2xl border-2 ${isRight ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="font-extrabold text-slate-800 text-sm sm:text-base">Soal ${idx + 1}: ${q.question}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-black flex-shrink-0 ${isRight ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                                ${isRight ? 'Benar (+20)' : 'Kurang Tepat'}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mb-1">
+                            <strong>Jawabanmu:</strong> ${q.options[userAnsIdx]}
+                        </p>
+                        ${!isRight ? `<p class="text-xs sm:text-sm text-emerald-800 font-bold mb-1"><strong>Jawaban Benar:</strong> ${q.options[q.correctIndex]}</p>` : ''}
+                        <p class="text-xs sm:text-sm text-slate-600 bg-white/80 p-2.5 rounded-xl border border-slate-200 mt-2">
+                            💡 <strong>Pembahasan:</strong> ${q.explanation}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            currentQuizIdx = 0;
+            userQuizAnswers = new Array(quizData.length).fill(null);
+
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            document.getElementById('quiz-progress-badge').classList.remove('hidden');
+
+            renderQuizQuestion();
+        }
+
+        // ---------------------------------------------------------
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        // ---------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            goToSection('beranda');
+            renderLatihan();
+            renderQuizQuestion();
+        });
+    </script>
+</body>
+</html>
