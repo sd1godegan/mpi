@@ -1250,8 +1250,12 @@ function parseKelas(v) {
   return SEMUA_KELAS.filter(k => set.has(k));
 }
 
+/** Sasaran khusus guru (kolom Kelas = "Guru"): bukan materi siswa. */
+function untukGuru(v) { return String(v == null ? '' : v).split(/[,;]+/).some(t => t.trim().toLowerCase() === 'guru'); }
+
 /** {num, text} untuk tampilan: "4" / "Kelas 4", "4–6" / "Kelas 4, 5, 6", "∞" / "Semua Kelas". */
 function kelasTampil(v) {
+  if (untukGuru(v)) return { num: 'G', text: 'Untuk Guru' };
   const l = parseKelas(v);
   if (!l.length) return { num: String(v || '–'), text: v ? 'Kelas ' + v : 'Lainnya' };
   if (l.length === 1) return { num: l[0], text: 'Kelas ' + l[0] };
@@ -1816,7 +1820,9 @@ function buildSidebar() {
   const guruSet = new Set();
   const countKelas = {};
 
+  let nGuru = 0;
   for (const r of state.all) {
+    if (untukGuru(r.k)) nGuru++;
     for (const k of parseKelas(r.k)) { kelasSet.add(k); countKelas[k] = (countKelas[k] || 0) + 1; }
     if (r.m) mapelSet.add(r.m);
     if (r.g) guruSet.add(r.g);
@@ -1832,7 +1838,7 @@ function buildSidebar() {
   btnAll.innerHTML = `
     <span class="num">∞</span>
     <span class="lbl">Semua Kelas</span>
-    <span class="cnt">${state.all.length}</span>
+    <span class="cnt">${state.all.length - nGuru}</span>
   `;
   el.navKelas.appendChild(btnAll);
 
@@ -1849,6 +1855,18 @@ function buildSidebar() {
       `;
       el.navKelas.appendChild(b);
     });
+
+  if (nGuru) {
+    const g = document.createElement('button');
+    g.dataset.kelas = 'guru';
+    if (currentKelas === 'guru') g.classList.add('active');
+    g.innerHTML = `
+      <span class="num">G</span>
+      <span class="lbl">Untuk Guru</span>
+      <span class="cnt">${nGuru}</span>
+    `;
+    el.navKelas.appendChild(g);
+  }
 
   const currentMapel = el.filterMapel.value;
   el.filterMapel.innerHTML = '<option value="">Semua Mapel</option>';
@@ -1919,7 +1937,9 @@ function recompute() {
   state.tokens = tokenize(q);
 
   const out = state.all.filter(r => {
-    if (kf && parseKelas(r.k).indexOf(kf) === -1) return false;
+    if (kf === 'guru') { if (!untukGuru(r.k)) return false; }
+    else if (kf) { if (parseKelas(r.k).indexOf(kf) === -1) return false; }
+    else if (untukGuru(r.k)) return false;   // "Semua Kelas" = materi siswa saja
     if (mf && r.m !== mf) return false;
     return matchesTokens(r, state.tokens);
   });
