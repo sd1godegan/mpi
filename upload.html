@@ -380,7 +380,8 @@ textarea.input{resize:vertical;min-height:80px}
           <div class="kelas-grid" id="kelasGrid" role="group" aria-label="Pilih kelas"></div>
           <label class="chk kelas-all"><input type="checkbox" id="kelasAll"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Semua kelas</span></label>
         </div>
-        <div class="kelas-hint" id="kelasHint">Pilih minimal satu kelas.</div>
+        <label class="chk kelas-guru" style="margin-top:.5rem"><input type="checkbox" id="kelasGuru"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Untuk Guru <small style="font-weight:500;opacity:.8">(alat bantu guru, tidak tampil di halaman siswa)</small></span></label>
+        <div class="kelas-hint" id="kelasHint">Pilih minimal satu kelas atau &ldquo;Untuk Guru&rdquo;.</div>
       </div>
 
       <div class="field">
@@ -592,22 +593,27 @@ KELAS.forEach(k => {
   l.innerHTML = `<input type="checkbox" value="${k}"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Kelas ${k}</span>`;
   kelasGrid.appendChild(l);
 });
-const kelasDipilih = () => [...kelasGrid.querySelectorAll('input:checked')].map(i => i.value);
+const untukGuru = v => (Array.isArray(v) ? v.join(',') : String(v == null ? '' : v)).split(/[,;]+/).some(t => t.trim().toLowerCase() === 'guru');
+const kelasDipilih = () => $('kelasGuru').checked ? ['Guru'] : [...kelasGrid.querySelectorAll('input:checked')].map(i => i.value);
 
 function syncKelas() {
-  const kl = kelasDipilih();
-  $('kelasAll').checked = kl.length === KELAS.length;
-  $('kelasHint').textContent = !kl.length ? 'Pilih minimal satu kelas.'
+  const kl = kelasDipilih(), g = kl[0] === 'Guru';
+  $('kelasAll').checked = !g && kl.length === KELAS.length;
+  $('kelasHint').textContent = !kl.length ? 'Pilih minimal satu kelas atau "Untuk Guru".'
+    : g ? 'Untuk Guru · disimpan di folder guru, tidak muncul di halaman siswa'
     : kl.length === 1 ? `Kelas ${kl[0]}`
     : kl.length === KELAS.length ? 'Semua kelas (1–6) · disimpan di folder umum'
     : `Kelas ${kl.join(', ')} · disimpan di folder umum`;
   updateLinkPreview();
 }
 function setKelas(list) {
-  kelasGrid.querySelectorAll('input').forEach(i => { i.checked = list.includes(i.value); });
+  const g = untukGuru(list);
+  $('kelasGuru').checked = g;
+  kelasGrid.querySelectorAll('input').forEach(i => { i.checked = !g && list.includes(i.value); });
   syncKelas();
 }
-kelasGrid.addEventListener('change', syncKelas);
+kelasGrid.addEventListener('change', () => { if (kelasGrid.querySelector('input:checked')) $('kelasGuru').checked = false; syncKelas(); });
+$('kelasGuru').addEventListener('change', e => { if (e.target.checked) kelasGrid.querySelectorAll('input').forEach(i => { i.checked = false; }); syncKelas(); });
 $('kelasAll').addEventListener('change', e => setKelas(e.target.checked ? KELAS : []));
 
 /* ---------- Pratinjau link ---------- */
@@ -622,7 +628,7 @@ function updateLinkPreview() {
     return;
   }
   const fn = sanitizeFilename(fileMPI.name);
-  const folder = kl.length === 1 ? `kelas${kl[0]}` : 'umum';
+  const folder = kl[0] === 'Guru' ? 'guru' : kl.length === 1 ? `kelas${kl[0]}` : 'umum';
   $('linkText').textContent = `${folder}/${fn}`;
   window._genLink = `${folder}/${fn}`;
   window._genFilename = fn;
@@ -662,7 +668,7 @@ async function initEdit(link) {
       const o = document.createElement('option'); o.value = item.m; o.textContent = item.m; $('mapel').appendChild(o);
     }
     $('mapel').value = item.m || '';
-    setKelas(parseKelas(item.k));
+    setKelas(untukGuru(item.k) ? ['Guru'] : parseKelas(item.k));
     if (item.t) { $('curThumbImg').src = item.t; $('curThumb').classList.add('show'); }
     $('againBtn').style.display = 'none';
     updateLinkPreview();
@@ -696,7 +702,7 @@ function tanganiGagal(err, btn, prog, pbar) {
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const kl = kelasDipilih();
-  if (!kl.length) { alert('Pilih minimal satu kelas'); return; }
+  if (!kl.length) { alert('Pilih minimal satu kelas atau "Untuk Guru"'); return; }
   if (!EDIT && !fileMPI) { alert('Pilih file MPI dulu'); return; }
   if (!EDIT && !window._genLink) { alert('Pilih file dan kelas dulu'); return; }
 
