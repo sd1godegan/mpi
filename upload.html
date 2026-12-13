@@ -144,6 +144,40 @@ select{
 }
 textarea.input{resize:vertical;min-height:80px}
 
+.kelas-box{border:1.5px solid var(--border);border-radius:10px;background:var(--surface-2);padding:.7rem}
+.kelas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.chk{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+  min-height:44px;padding:.5rem .6rem;border-radius:10px;
+  border:1.5px solid var(--border);background:var(--surface);
+  font-size:.86rem;font-weight:600;color:var(--text-soft);
+  cursor:pointer;user-select:none;transition:all .15s var(--ease);
+}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk:has(input:checked){background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.chk:has(input:focus-visible){box-shadow:0 0 0 3px var(--primary-ring)}
+.chk .tick{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--border);display:grid;place-items:center;flex-shrink:0;color:transparent;transition:all .15s}
+.chk:has(input:checked) .tick{background:var(--primary);border-color:var(--primary);color:#fff}
+.chk .tick svg{width:11px;height:11px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kelas-all{margin-top:.5rem;width:100%;justify-content:center}
+.kelas-hint{margin-top:.45rem;font-size:.75rem;color:var(--muted)}
+.edit-note{display:none;margin-bottom:1rem;padding:.65rem .85rem;border-radius:10px;background:var(--primary-soft);color:var(--text-soft);font-size:.8rem;line-height:1.5}
+.edit-note.show{display:block}
+.cur-thumb{margin-top:.6rem;display:none;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.cur-thumb.show{display:block}
+.cur-thumb img{width:100%;max-height:180px;object-fit:cover;display:block}
+.cur-thumb .cap{padding:.35rem .7rem;font-size:.72rem;color:var(--muted);background:var(--surface-2)}
+.btn-danger{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  width:100%;margin-top:.65rem;padding:.75rem;border-radius:10px;
+  background:transparent;color:var(--err);border:1.5px solid var(--err);
+  font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s var(--ease);
+}
+.btn-danger:hover{background:#F5E0E4}
+[data-theme="dark"] .btn-danger:hover{background:#3A2A32}
+.btn-danger[hidden]{display:none}
+
 .drop{
   border:1.5px dashed var(--border);border-radius:12px;
   padding:1.5rem 1rem;text-align:center;
@@ -304,13 +338,14 @@ textarea.input{resize:vertical;min-height:80px}
 <div class="wrap">
   <div class="panel" id="panelForm">
     <div class="panel-head">
-      <h2>Tambah MPI Baru</h2>
-      <p class="sub">Pilih file HTML, isi informasi, lalu klik Upload.</p>
+      <h2 id="formTitle">Tambah MPI Baru</h2>
+      <p class="sub" id="formSub">Pilih file HTML, isi informasi, lalu klik Upload.</p>
     </div>
 
+    <div class="edit-note" id="editNote"></div>
     <form id="form">
       <div class="field">
-        <label>File MPI (.html) <span class="req">*</span></label>
+        <label id="lblMPI">File MPI (.html) <span class="req">*</span></label>
         <div class="drop" id="dropMPI">
           <input type="file" id="fileMPI" accept=".html,.htm">
           <div class="drop-ic">
@@ -323,7 +358,7 @@ textarea.input{resize:vertical;min-height:80px}
       </div>
 
       <div class="field">
-        <label>Screenshot MPI <span class="opt">(opsional, biar menarik)</span></label>
+        <label id="lblThumb">Screenshot MPI <span class="opt">(opsional, biar menarik)</span></label>
         <div class="drop" id="dropThumb">
           <input type="file" id="fileThumb" accept="image/*">
           <div class="drop-ic">
@@ -336,19 +371,16 @@ textarea.input{resize:vertical;min-height:80px}
         <div class="preview" id="thumbPreview">
           <img id="thumbImg" alt="Preview">
         </div>
+        <div class="cur-thumb" id="curThumb"><img id="curThumbImg" alt=""><div class="cap">Gambar saat ini (pilih gambar baru untuk menggantinya)</div></div>
       </div>
 
       <div class="field">
-        <label for="kelas">Kelas <span class="req">*</span></label>
-        <select id="kelas" required>
-          <option value="">-- Pilih Kelas --</option>
-          <option value="1">Kelas 1</option>
-          <option value="2">Kelas 2</option>
-          <option value="3">Kelas 3</option>
-          <option value="4">Kelas 4</option>
-          <option value="5">Kelas 5</option>
-          <option value="6">Kelas 6</option>
-        </select>
+        <label>Kelas <span class="req">*</span> <span class="opt">(boleh lebih dari satu)</span></label>
+        <div class="kelas-box">
+          <div class="kelas-grid" id="kelasGrid" role="group" aria-label="Pilih kelas"></div>
+          <label class="chk kelas-all"><input type="checkbox" id="kelasAll"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Semua kelas</span></label>
+        </div>
+        <div class="kelas-hint" id="kelasHint">Pilih minimal satu kelas.</div>
       </div>
 
       <div class="field">
@@ -380,7 +412,11 @@ textarea.input{resize:vertical;min-height:80px}
         <button type="submit" class="submit-btn" id="submitBtn">
           <span class="spinner-sm"></span>
           <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>
-          <span>Upload MPI</span>
+          <span id="submitLabel">Upload MPI</span>
+        </button>
+        <button type="button" class="btn-danger" id="deleteBtn" hidden>
+          <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6"/></svg>
+          Hapus MPI ini
         </button>
 
         <div class="progress" id="progress">
@@ -395,14 +431,14 @@ textarea.input{resize:vertical;min-height:80px}
     <div class="success-ic">
       <svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
     </div>
-    <h3>MPI Berhasil Diupload!</h3>
+    <h3 id="successTitle">MPI Berhasil Diupload!</h3>
     <p id="successMsg">File sudah masuk ke katalog.</p>
     <div class="success-actions">
       <a class="btn-primary" href="index.html">
         <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
         Lihat Rumah MPI
       </a>
-      <button class="btn-secondary" onclick="resetForm()" type="button">
+      <button class="btn-secondary" id="againBtn" onclick="resetForm()" type="button">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         Upload Lagi
       </button>
@@ -532,68 +568,196 @@ $('fileThumb').addEventListener('change', e => {
   r.readAsDataURL(f);
 });
 
+/* ---------- Kelas (centang, boleh banyak) ---------- */
+const KELAS = ['1', '2', '3', '4', '5', '6'];
+
+function parseKelas(v) {
+  const raw = Array.isArray(v) ? v.join(',') : String(v == null ? '' : v);
+  const set = new Set();
+  raw.split(/[,;]+/).forEach(t => {
+    t = t.trim().toLowerCase().replace(/^kelas\s*/, '');
+    if (!t) return;
+    if (t === 'semua' || t === 'all' || t === 'umum') { KELAS.forEach(k => set.add(k)); return; }
+    const m = t.match(/^([1-6])\s*-\s*([1-6])$/);
+    if (m) { for (let i = +m[1]; i <= +m[2]; i++) set.add(String(i)); return; }
+    if (/^[1-6]$/.test(t)) set.add(t);
+  });
+  return KELAS.filter(k => set.has(k));
+}
+
+const kelasGrid = $('kelasGrid');
+KELAS.forEach(k => {
+  const l = document.createElement('label');
+  l.className = 'chk';
+  l.innerHTML = `<input type="checkbox" value="${k}"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Kelas ${k}</span>`;
+  kelasGrid.appendChild(l);
+});
+const kelasDipilih = () => [...kelasGrid.querySelectorAll('input:checked')].map(i => i.value);
+
+function syncKelas() {
+  const kl = kelasDipilih();
+  $('kelasAll').checked = kl.length === KELAS.length;
+  $('kelasHint').textContent = !kl.length ? 'Pilih minimal satu kelas.'
+    : kl.length === 1 ? `Kelas ${kl[0]}`
+    : kl.length === KELAS.length ? 'Semua kelas (1–6) · disimpan di folder umum'
+    : `Kelas ${kl.join(', ')} · disimpan di folder umum`;
+  updateLinkPreview();
+}
+function setKelas(list) {
+  kelasGrid.querySelectorAll('input').forEach(i => { i.checked = list.includes(i.value); });
+  syncKelas();
+}
+kelasGrid.addEventListener('change', syncKelas);
+$('kelasAll').addEventListener('change', e => setKelas(e.target.checked ? KELAS : []));
+
+/* ---------- Pratinjau link ---------- */
+let EDIT = null;   // diisi bila halaman dibuka sebagai ?edit=<link>
+
 function updateLinkPreview() {
-  const k = $('kelas').value;
-  if (!fileMPI || !k) { $('linkText').textContent = 'Pilih file & kelas dulu...'; return; }
+  if (EDIT) { $('linkText').textContent = EDIT.link; return; }
+  const kl = kelasDipilih();
+  if (!fileMPI || !kl.length) {
+    $('linkText').textContent = 'Pilih file & kelas dulu...';
+    window._genLink = null;
+    return;
+  }
   const fn = sanitizeFilename(fileMPI.name);
-  $('linkText').textContent = `kelas${k}/${fn}`;
-  window._genLink = `kelas${k}/${fn}`;
+  const folder = kl.length === 1 ? `kelas${kl[0]}` : 'umum';
+  $('linkText').textContent = `${folder}/${fn}`;
+  window._genLink = `${folder}/${fn}`;
   window._genFilename = fn;
 }
-$('kelas').addEventListener('change', updateLinkPreview);
+
+/* ---------- Mode ubah ---------- */
+function bolehUbah(item) {
+  const a = Auth.get() || {}, u = a.user || {};
+  if (u.role === 'admin') return true;
+  if (item.o) return String(item.o).toLowerCase() === String(a.username).toLowerCase();
+  return !!u.nama && item.g === u.nama;
+}
+
+async function initEdit(link) {
+  $('formSub').textContent = 'Memuat data MPI...';
+  $('form').style.opacity = '.5'; $('form').style.pointerEvents = 'none';
+  try {
+    const res = await fetch(`${API_URL}?action=list&limit=2000`, { cache: 'no-store' }).then(r => r.json());
+    const item = (res.data || []).find(r => r.l === link);
+    if (!item) { alert('MPI tidak ditemukan.'); location.replace('index.html'); return; }
+    if (!bolehUbah(item)) { alert('Anda hanya dapat mengubah MPI milik sendiri.'); location.replace('index.html'); return; }
+    EDIT = item;
+    document.title = 'Ubah MPI · Portal Rumah MPI';
+    $('formTitle').textContent = 'Ubah MPI';
+    $('formSub').textContent = 'Ubah informasi, atau ganti file dan gambar bila perlu.';
+    $('lblMPI').innerHTML = 'Ganti file MPI (.html) <span class="opt">(opsional)</span>';
+    $('lblThumb').innerHTML = 'Ganti screenshot <span class="opt">(opsional)</span>';
+    $('submitLabel').textContent = 'Simpan Perubahan';
+    $('deleteBtn').hidden = false;
+    $('editNote').textContent = 'Alamat tautan tidak berubah: ' + item.l + '. Siswa yang sudah menyimpan tautannya tetap bisa membuka MPI ini.';
+    $('editNote').classList.add('show');
+    $('fileNameMPI').textContent = 'Tidak diganti';
+    $('fileNameThumb').textContent = 'Tidak diganti';
+    $('judul').value = item.j || '';
+    $('deskripsi').value = item.d || '';
+    if (item.m && ![...$('mapel').options].some(o => o.value === item.m)) {
+      const o = document.createElement('option'); o.value = item.m; o.textContent = item.m; $('mapel').appendChild(o);
+    }
+    $('mapel').value = item.m || '';
+    setKelas(parseKelas(item.k));
+    if (item.t) { $('curThumbImg').src = item.t; $('curThumb').classList.add('show'); }
+    $('againBtn').style.display = 'none';
+    updateLinkPreview();
+  } catch (e) {
+    alert('Gagal memuat data: ' + e.message); location.replace('index.html'); return;
+  }
+  $('form').style.opacity = ''; $('form').style.pointerEvents = '';
+}
+
+/* ---------- Kirim ---------- */
+function tampilkanSukses(judul, pesan) {
+  setTimeout(() => {
+    $('panelForm').style.display = 'none';
+    $('successTitle').textContent = judul;
+    $('successMsg').textContent = pesan;
+    $('panelSuccess').classList.add('show');
+  }, 500);
+}
+
+function tanganiGagal(err, btn, prog, pbar) {
+  if (/login|PIN|dinonaktifkan/i.test(err.message)) {
+    Auth.clear(); alert('Sesi tidak valid. Silakan login ulang.');
+    location.replace('login.html?redirect=upload.html');
+    return;
+  }
+  alert('Gagal: ' + err.message);
+  btn.disabled = false; btn.classList.remove('loading');
+  prog.classList.remove('show'); pbar.style.width = '0%';
+}
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
-  if (!fileMPI) { alert('Pilih file MPI dulu'); return; }
-  if (!window._genLink) { alert('Pilih kelas dulu'); return; }
+  const kl = kelasDipilih();
+  if (!kl.length) { alert('Pilih minimal satu kelas'); return; }
+  if (!EDIT && !fileMPI) { alert('Pilih file MPI dulu'); return; }
+  if (!EDIT && !window._genLink) { alert('Pilih file dan kelas dulu'); return; }
 
   const btn = $('submitBtn'), prog = $('progress'), pbar = $('progressBar'), ptxt = $('progressText');
   btn.disabled = true; btn.classList.add('loading');
   prog.classList.add('show'); pbar.style.width = '10%'; ptxt.textContent = 'Membaca file...';
 
   try {
-    const mpiB64 = await readBase64(fileMPI);
+    const mpiB64 = fileMPI ? await readBase64(fileMPI) : null;
     pbar.style.width = '30%'; ptxt.textContent = 'Memproses...';
 
     let thumbB64 = null;
     if (fileThumb) {
       ptxt.textContent = 'Mengompres gambar...';
-      const c = await compressImage(fileThumb);
-      thumbB64 = c.base64;
+      thumbB64 = (await compressImage(fileThumb)).base64;
       pbar.style.width = '50%';
     }
 
-    ptxt.textContent = 'Mengunggah...'; pbar.style.width = '60%';
-    const rid = `${Auth.get().username}_${Date.now()}_${Math.random().toString(36).slice(2,10)}`;
+    ptxt.textContent = EDIT ? 'Menyimpan...' : 'Mengunggah...'; pbar.style.width = '60%';
+    const judul = $('judul').value.trim();
 
-    await API.postAuth('upload', {
-      requestId: rid,
-      filename: window._genFilename,
-      content: mpiB64,
-      thumbnailContent: thumbB64,
-      kelas: `kelas${$('kelas').value}`,
-      mapel: $('mapel').value,
-      judul: $('judul').value.trim(),
-      deskripsi: $('deskripsi').value.trim()
-    });
+    if (EDIT) {
+      const body = { link: EDIT.l, judul, mapel: $('mapel').value, kelasList: kl, deskripsi: $('deskripsi').value.trim() };
+      if (mpiB64) body.content = mpiB64;
+      if (thumbB64) body.thumbnailContent = thumbB64;
+      await API.postAuth('update', body);
+    } else {
+      const rid = `${Auth.get().username}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      await API.postAuth('upload', {
+        requestId: rid,
+        filename: window._genFilename,
+        content: mpiB64,
+        thumbnailContent: thumbB64,
+        kelasList: kl,
+        mapel: $('mapel').value,
+        judul,
+        deskripsi: $('deskripsi').value.trim()
+      });
+    }
 
     pbar.style.width = '100%'; ptxt.textContent = 'Selesai!';
     ClientCache.remove('mpi_list');
-
-    setTimeout(() => {
-      $('panelForm').style.display = 'none';
-      $('panelSuccess').classList.add('show');
-      $('successMsg').textContent = `"${$('judul').value.trim()}" sudah masuk ke Rumah MPI.`;
-    }, 500);
+    if (EDIT) tampilkanSukses('Perubahan Tersimpan!', `"${judul}" sudah diperbarui di Rumah MPI.`);
+    else tampilkanSukses('MPI Berhasil Diupload!', `"${judul}" sudah masuk ke Rumah MPI.`);
   } catch (err) {
-    if (/login|PIN|dinonaktifkan/i.test(err.message)) {
-      Auth.clear(); alert('Sesi tidak valid. Silakan login ulang.');
-      location.replace('login.html?redirect=upload.html');
-      return;
-    }
-    alert('Gagal: ' + err.message);
-    btn.disabled = false; btn.classList.remove('loading');
-    prog.classList.remove('show'); pbar.style.width = '0%';
+    tanganiGagal(err, btn, prog, pbar);
+  }
+});
+
+$('deleteBtn').addEventListener('click', async () => {
+  if (!EDIT) return;
+  if (!confirm(`Hapus "${EDIT.j}" dari Rumah MPI?\n\nBerkasnya juga ikut dihapus dan tidak bisa dikembalikan.`)) return;
+  const btn = $('submitBtn'), prog = $('progress'), pbar = $('progressBar');
+  $('deleteBtn').disabled = true; btn.disabled = true;
+  try {
+    await API.postAuth('delete', { link: EDIT.l });
+    ClientCache.remove('mpi_list');
+    tampilkanSukses('MPI Dihapus', `"${EDIT.j}" sudah dihapus dari Rumah MPI.`);
+  } catch (err) {
+    $('deleteBtn').disabled = false;
+    tanganiGagal(err, btn, prog, pbar);
   }
 });
 
@@ -603,12 +767,16 @@ function resetForm() {
   $('fileNameMPI').textContent = 'Belum ada file'; $('fileNameMPI').classList.remove('has'); $('dropMPI').classList.remove('has');
   $('fileNameThumb').textContent = 'Belum ada gambar'; $('fileNameThumb').classList.remove('has'); $('dropThumb').classList.remove('has');
   $('thumbPreview').classList.remove('show');
-  $('linkText').textContent = 'Pilih file & kelas dulu...';
   $('submitBtn').disabled = false; $('submitBtn').classList.remove('loading');
   $('progress').classList.remove('show'); $('progressBar').style.width = '0%';
   $('panelSuccess').classList.remove('show'); $('panelForm').style.display = '';
   window._genLink = null; window._genFilename = null;
+  syncKelas();
 }
+
+syncKelas();
+const _editLink = new URLSearchParams(location.search).get('edit');
+if (_editLink) initEdit(_editLink);
 </script>
 </body>
 </html>
